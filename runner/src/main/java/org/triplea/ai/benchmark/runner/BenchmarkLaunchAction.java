@@ -14,7 +14,6 @@ import games.strategy.engine.framework.startup.ui.PlayerTypes;
 import games.strategy.engine.framework.startup.ui.panels.main.game.selector.GameSelectorModel;
 import games.strategy.engine.player.Player;
 import games.strategy.net.Messengers;
-import games.strategy.net.websocket.ClientNetworkBridge;
 import games.strategy.triplea.ResourceLoader;
 import games.strategy.triplea.ui.display.HeadlessDisplay;
 import java.nio.file.Path;
@@ -106,10 +105,7 @@ final class BenchmarkLaunchAction implements LaunchAction {
   }
 
   @Override
-  public ChatModel createChatModel(
-      final String chatName,
-      final Messengers messengers,
-      final ClientNetworkBridge clientNetworkBridge) {
+  public ChatModel createChatModel(final String chatName, final Messengers messengers) {
     throw new UnsupportedOperationException("benchmark games have no chat");
   }
 
