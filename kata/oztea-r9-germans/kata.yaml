@@ -1,0 +1,4 @@
+description: Forum 4457 (RogerCooper) - Oztea 41 round 9, Berlin lost to UK/US can-opener; Germans' turn start
+start: {save: position.tsvg}
+seats: [Axis]
+limits: {rounds: 9, stop_after: Germans, min_games: 1, max_games: 1}
