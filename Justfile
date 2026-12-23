@@ -29,6 +29,8 @@ just := just_executable() + " -f " + justfile()
 overrides := "ai='" + ai + "' kata='" + kata + "' workers=" + workers + " minutes=" + minutes + " thorough=" + thorough + " heap=" + heap + " baseline='" + baseline + "'"
 # Where the runner's replay seams live; triplea before #15225 lacks them
 seams := "game-app/game-core/src/main/java/games/strategy/triplea/ai/pro/logging/ProLogUi.java"
+# The engine interface that lost its network bridge in triplea #15230; the runner needs it gone
+launch_action := "game-app/game-core/src/main/java/games/strategy/engine/framework/startup/launcher/LaunchAction.java"
 
 # Show this help message
 help:
@@ -53,25 +55,36 @@ compare +revs:
     #!/usr/bin/env bash
     set -euo pipefail
     dirs=()
+    base=''
+    runner=$(git -C '{{justfile_directory()}}' rev-parse --short=7 HEAD:runner)
+    [ -z "$(git -C '{{justfile_directory()}}' status --porcelain runner)" ] || runner+=-dirty
     for rev in {{revs}}; do
       if [[ $rev == pr/* ]]; then
         git -C '{{triplea}}' fetch -q origin "pull/${rev#pr/}/head"
         rev=FETCH_HEAD
       fi
       sha=$(git -C '{{triplea}}' rev-parse --short=7 "$rev^{commit}")
+      if [ -z "$base" ]; then
+        base=$sha
+      else
+        behind=$(git -C '{{triplea}}' rev-list --count "$sha..$base")
+        [ "$behind" = 0 ] || echo "NOTE $sha lacks $behind commit(s) of $base: the difference includes theirs. Compare with their merge base, or rebase, to see $sha alone." >&2
+      fi
       clone='{{out}}'/clones/$sha
       if [ ! -d "$clone" ]; then
         git clone -q --shared --no-checkout '{{triplea}}' "$clone"
         git -C "$clone" checkout -q --detach "$sha"
       fi
-      [ -d '{{builds}}'/"$sha" ] || {{just}} triplea="$clone" freeze "$sha"
-      dirs+=("$({{just}} {{overrides}} build="$sha" play | tee >(cat >&2) | sed -n 's/^RUN //p')")
+      name=$sha-$runner
+      [[ -f '{{builds}}'/$name/build.properties && $runner != *-dirty ]] || {{just}} triplea="$clone" freeze "$name"
+      dirs+=("$({{just}} {{overrides}} build="$name" play | tee >(cat >&2) | sed -n 's/^RUN //p')")
     done
     {{just}} triplea='{{triplea}}' tabulate "${dirs[@]}"
 
 # Freeze the runner and engine as built now, to play later with build=<name> (default: the commit)
 freeze name=`git -C {{triplea}} rev-parse --short HEAD`:
     @grep -qs setLogSink '{{triplea / seams}}' || { echo "{{triplea}} predates triplea #15225 (0408bdc8a2), whose replay seams the runner needs: cherry-pick it there" >&2; exit 1; }
+    @! grep -qs ClientNetworkBridge '{{triplea / launch_action}}' || { echo "{{triplea}} predates triplea #15230 (dd8130fef9), which this runner compiles against: freeze it with the runner from ai-benchmark 785ffd9" >&2; exit 1; }
     @{{gradle}} :runner:freeze "-PbuildName={{name}}"
     @printf 'git_sha=%s\ngit_describe=%s\ngit_dirty=%s\n' "$(git -C {{triplea}} rev-parse HEAD)" "$(git -C {{triplea}} describe --tags --always)" "$([ -z "$(git -C {{triplea}} status --porcelain --untracked-files=no)" ] && echo false || echo true)" > "{{builds / name}}/build.properties"
     @echo "FROZEN {{builds / name}}"

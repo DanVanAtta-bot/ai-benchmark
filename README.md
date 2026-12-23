@@ -32,11 +32,14 @@ just compare <rev>...             # freeze and play each triplea rev in turn, th
 just compare main pr/15228        # a PR's head against main (pr/<n> fetches it from origin)
 ```
 
-`compare` clones each rev of `triplea` under `build/clones/<sha7>/` and freezes it as `<sha7>`,
-reusing either when it exists; the other overrides apply to every run. A rev before triplea #15225
-(0408bdc8a2) lacks the replay seams the runner needs, so `freeze` refuses it; cherry-pick #15225
-onto it to play it. Runs on one box take turns: `run` and `compare` hold `build/.run.lock` while
-playing, so a second one prints `WAITING` and starts when the first ends.
+`compare` clones each rev of `triplea` under `build/clones/<sha7>/` and freezes it as
+`<sha7>-<runner tree>`, reusing either when it exists, so a changed runner gets a new build; the
+other overrides apply to every run. It prints a `NOTE` when a rev lacks commits of the first one,
+since the difference then includes theirs. A rev before triplea #15230 (dd8130fef9) won't freeze
+with this runner: check out ai-benchmark 785ffd9 for those. One before #15225 (0408bdc8a2) also
+needs #15225 cherry-picked onto it, for the replay seams. Runs on one box take turns: `run` and
+`compare` hold `build/.run.lock` while playing, so a second one prints `WAITING` and starts when the
+first ends.
 
 AIs: `Hard`, `Hard Beta`, `Fast`, `Easy` (see `AiRegistry`). Kata whose folder
 starts with `_` are internal and only run when the glob starts with `_` too.

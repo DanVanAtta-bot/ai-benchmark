@@ -10,9 +10,9 @@ just compare <base rev> <candidate rev>     # eg: just compare main pr/15228
 ```
 
 Revs resolve in `../triplea`; `pr/<n>` fetches a PR's head. Each rev is cloned and frozen under
-`build/` (reused next time) and played for `minutes` (default 20), one rev after another, then
-tabulated against the first. Overrides go before the recipe: `just kata='bw42v3-*' minutes=60
-compare main pr/15228`.
+`build/` (reused next time, unless the runner changed) and played for `minutes` (default 20), one
+rev after another, then tabulated against the first. Overrides go before the recipe: `just
+kata='bw42v3-*' minutes=60 compare main pr/15228`.
 
 The terminal shows one row per kata seat: run 1's primary-metric gap, then each later run's
 difference from it, `*` where the 95% CI excludes 0. The box scores are in `scorecard.txt`, the
@@ -23,7 +23,7 @@ wide CI means no signal, not no effect.
 of replaying the base. `just keep <run dir> <name>` stores one; commit it, and push it only when
 its `git_sha` is on a triplea remote.
 
-A triplea rev before #15225 (0408bdc8a2) won't freeze: cherry-pick #15225 onto it.
+A triplea rev before #15230 (dd8130fef9) won't freeze with this runner; see `compare` in `README.md`.
 
 ## Running one
 
