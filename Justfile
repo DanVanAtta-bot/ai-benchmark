@@ -22,8 +22,9 @@ out := clean(justfile_directory() / "build")
 builds := out / "builds"
 baseline_arg := if baseline == "" { "" } else { canonicalize(baseline) }
 play_command := if build == "" { gradle + " :runner:runBenchmark '-Pai=" + ai + "' '-Pkata=" + kata + "' -Pworkers=" + workers + " -Pminutes=" + minutes + " -Pthorough=" + thorough + " -Pheap=" + heap + " '-Pbaseline=" + baseline_arg + "'" } else { "java -Xmx" + heap + " -Dai.benchmark.build=" + builds / build + " -cp '" + builds / build / "lib/*' org.triplea.ai.benchmark.runner.BenchmarkMain --kata-dir " + justfile_directory() / "kata" + " --out " + out + " --ai '" + ai + "' --kata '" + kata + "' --workers " + workers + " --minutes " + minutes + " --thorough " + thorough + " --baseline '" + baseline_arg + "'" }
-# One run at a time on this box: a second waits for the first
+# One run at a time on this box: a second waits for the first. Held until the recipe's shell exits
 lock := out / ".run.lock"
+take_lock := "mkdir -p '" + out + "'; exec 9>'" + lock + "'; flock -n 9 || { echo 'WAITING for another benchmark run to finish (" + lock + ")' >&2; flock 9; }"
 just := just_executable() + " -f " + justfile()
 # The overrides a recipe passes on when it calls another
 overrides := "ai='" + ai + "' kata='" + kata + "' workers=" + workers + " minutes=" + minutes + " thorough=" + thorough + " heap=" + heap + " baseline='" + baseline + "'"
@@ -38,22 +39,22 @@ help:
 
 # Play {{ai}} on the kata matching {{kata}}, then print the scorecard; "*" skips "_" kata
 run:
-    @dir="$({{just}} {{overrides}} triplea='{{triplea}}' build='{{build}}' play | tee >(cat >&2) | sed -n 's/^RUN //p')"; {{gradle}} :analysis:tabulate "-PrunDirs=$dir"
-
-# Play without tabulating, holding the box's run lock; prints RUN <dir>
-[private]
-play:
     #!/usr/bin/env bash
     set -euo pipefail
-    mkdir -p '{{out}}'
-    exec 9>'{{lock}}'
-    flock -n 9 || { echo "WAITING for another benchmark run to finish ({{lock}})" >&2; flock 9; }
+    {{take_lock}}
     {{play_command}}
+    {{gradle}} :analysis:tabulate
+
+# Play without tabulating or locking: the caller holds the run lock
+[private]
+play:
+    @{{play_command}}
 
 # Freeze each triplea revision (a rev in {{triplea}}, or pr/<n> for a PR's head), play them in turn, tabulate against the first
 compare +revs:
     #!/usr/bin/env bash
     set -euo pipefail
+    {{take_lock}}
     dirs=()
     base=''
     runner=$(git -C '{{justfile_directory()}}' rev-parse --short=7 HEAD:runner)
@@ -62,6 +63,8 @@ compare +revs:
       if [[ $rev == pr/* ]]; then
         git -C '{{triplea}}' fetch -q origin "pull/${rev#pr/}/head"
         rev=FETCH_HEAD
+      elif [[ $rev == origin/* ]]; then
+        git -C '{{triplea}}' fetch -q origin
       fi
       sha=$(git -C '{{triplea}}' rev-parse --short=7 "$rev^{commit}")
       if [ -z "$base" ]; then
@@ -72,19 +75,22 @@ compare +revs:
       fi
       clone='{{out}}'/clones/$sha
       if [ ! -d "$clone" ]; then
-        git clone -q --shared --no-checkout '{{triplea}}' "$clone"
-        git -C "$clone" checkout -q --detach "$sha"
+        rm -rf "$clone.part"
+        git clone -q --shared --no-checkout '{{triplea}}' "$clone.part"
+        git -C "$clone.part" checkout -q --detach "$sha"
+        mv "$clone.part" "$clone"
       fi
       name=$sha-$runner
       [[ -f '{{builds}}'/$name/build.properties && $runner != *-dirty ]] || {{just}} triplea="$clone" freeze "$name"
-      dirs+=("$({{just}} {{overrides}} build="$name" play | tee >(cat >&2) | sed -n 's/^RUN //p')")
+      {{just}} {{overrides}} build="$name" play
+      dirs+=("$(<'{{out}}/LATEST')")
     done
     {{just}} triplea='{{triplea}}' tabulate "${dirs[@]}"
 
 # Freeze the runner and engine as built now, to play later with build=<name> (default: the commit)
 freeze name=`git -C {{triplea}} rev-parse --short HEAD`:
     @grep -qs setLogSink '{{triplea / seams}}' || { echo "{{triplea}} predates triplea #15225 (0408bdc8a2), whose replay seams the runner needs: cherry-pick it there" >&2; exit 1; }
-    @! grep -qs ClientNetworkBridge '{{triplea / launch_action}}' || { echo "{{triplea}} predates triplea #15230 (dd8130fef9), which this runner compiles against: freeze it with the runner from ai-benchmark 785ffd9" >&2; exit 1; }
+    @! grep -qs ClientNetworkBridge '{{triplea / launch_action}}' || { echo "{{triplea}} predates triplea #15230 (dd8130fef9), which this runner compiles against: freeze it with the runner from ai-benchmark da7df87 (see README.md)" >&2; exit 1; }
     @{{gradle}} :runner:freeze "-PbuildName={{name}}"
     @printf 'git_sha=%s\ngit_describe=%s\ngit_dirty=%s\n' "$(git -C {{triplea}} rev-parse HEAD)" "$(git -C {{triplea}} describe --tags --always)" "$([ -z "$(git -C {{triplea}} status --porcelain --untracked-files=no)" ] && echo false || echo true)" > "{{builds / name}}/build.properties"
     @echo "FROZEN {{builds / name}}"

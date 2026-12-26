@@ -29,17 +29,22 @@ just triplea=<dir> freeze [name]  # freeze from another triplea clone, eg a comm
 just list                         # kata found and their limits
 just tabulate <run dir>...        # compare runs from raw data; others are diffs from the first
 just compare <rev>...             # freeze and play each triplea rev in turn, then tabulate them
-just compare main pr/15228        # a PR's head against main (pr/<n> fetches it from origin)
+just compare origin/main pr/15228 # a PR's head against main (both fetched from origin)
 ```
 
 `compare` clones each rev of `triplea` under `build/clones/<sha7>/` and freezes it as
 `<sha7>-<runner tree>`, reusing either when it exists, so a changed runner gets a new build; the
-other overrides apply to every run. It prints a `NOTE` when a rev lacks commits of the first one,
-since the difference then includes theirs. A rev before triplea #15230 (dd8130fef9) won't freeze
-with this runner: check out ai-benchmark 785ffd9 for those. One before #15225 (0408bdc8a2) also
-needs #15225 cherry-picked onto it, for the replay seams. Runs on one box take turns: `run` and
-`compare` hold `build/.run.lock` while playing, so a second one prints `WAITING` and starts when the
-first ends.
+other overrides apply to every run. It fetches `origin/<branch>` and `pr/<n>` first; a local branch
+is played as it stands, so a stale `main` counts newer commits of main as the PR's. It prints a
+`NOTE` when a rev lacks commits of the first one, since the difference then includes theirs.
+
+A rev before triplea #15230 (dd8130fef9) won't freeze with this runner. For those, use the one in
+da7df87, which is not on main: `git fetch https://github.com/triplea-game/ai-benchmark pull/1/head`,
+then `git checkout da7df87`. A rev before #15225 (0408bdc8a2) also needs #15225 cherry-picked onto
+it, for the replay seams.
+
+Runs on one box take turns: `run` and `compare` hold `build/.run.lock` from start to end, so a
+second one prints `WAITING` and starts when the first ends.
 
 AIs: `Hard`, `Hard Beta`, `Fast`, `Easy` (see `AiRegistry`). Kata whose folder
 starts with `_` are internal and only run when the glob starts with `_` too.

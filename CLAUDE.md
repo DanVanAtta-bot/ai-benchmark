@@ -6,13 +6,14 @@ cover.
 ## Compare triplea revs
 
 ```
-just compare <base rev> <candidate rev>     # eg: just compare main pr/15228
+just compare <base rev> <candidate rev>     # eg: just compare origin/main pr/15228
 ```
 
-Revs resolve in `../triplea`; `pr/<n>` fetches a PR's head. Each rev is cloned and frozen under
-`build/` (reused next time, unless the runner changed) and played for `minutes` (default 20), one
-rev after another, then tabulated against the first. Overrides go before the recipe: `just
-kata='bw42v3-*' minutes=60 compare main pr/15228`.
+Revs resolve in `../triplea`; `pr/<n>` (a PR's head) and `origin/<branch>` are fetched first. Use
+`origin/main`, not `main`, which may be stale there. Each rev is cloned and frozen under `build/`
+(reused next time, unless the runner changed) and played for `minutes` (default 20), one rev after
+another, then tabulated against the first. Overrides go before the recipe: `just kata='bw42v3-*'
+minutes=60 compare origin/main pr/15228`.
 
 The terminal shows one row per kata seat: run 1's primary-metric gap, then each later run's
 difference from it, `*` where the 95% CI excludes 0. The box scores are in `scorecard.txt`, the
