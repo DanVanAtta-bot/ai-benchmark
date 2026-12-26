@@ -11,7 +11,6 @@ import games.strategy.engine.framework.ServerGame;
 import games.strategy.engine.framework.startup.ui.PlayerTypes;
 import games.strategy.net.LocalNoOpMessenger;
 import games.strategy.net.Messengers;
-import games.strategy.net.websocket.ClientNetworkBridge;
 import games.strategy.triplea.settings.ClientSetting;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -89,12 +88,7 @@ final class HeadlessEngine {
     final var launchAction = new BenchmarkLaunchAction();
     final ServerGame game =
         new ServerGame(
-            data,
-            players,
-            new HashMap<>(),
-            new Messengers(new LocalNoOpMessenger()),
-            ClientNetworkBridge.NO_OP_SENDER,
-            launchAction);
+            data, players, new HashMap<>(), new Messengers(new LocalNoOpMessenger()), launchAction);
     game.setDelegateAutosavesEnabled(false);
     game.setStopGameOnDelegateExecutionStop(true);
     data.getGameLoader().startGame(game, players, launchAction, null);

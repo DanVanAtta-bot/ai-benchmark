@@ -1,0 +1,4 @@
+description: Forum 4457 (RogerCooper) - Oztea 41 round 2 Japan purchase (AI hoarded 39 PUs, later 6 bombers)
+start: {save: position.tsvg}
+seats: [Axis]
+limits: {rounds: 2, stop_after: Japanese, min_games: 1, max_games: 1}
