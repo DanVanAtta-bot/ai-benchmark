@@ -154,7 +154,7 @@ shows which skill an AI lacks. It doesn't say how strong an AI is; full games do
 just positions                     # Hard Beta on every position, then who met which goal
 just ai=Hard kata='sealion-*' positions
 just answer=good positions         # play each position's scripted good answer instead (or bad)
-just passes                        # the table again: every AI's latest run
+just passes                        # the table again: every AI's latest run on each triplea commit
 just open-position sealion-hold    # play it yourself in the client, all sides
 just ai=Hard watch-position sealion-hold  # watch an AI play all sides
 ```

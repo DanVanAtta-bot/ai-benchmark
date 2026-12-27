@@ -60,7 +60,7 @@ positions:
     {{just}} {{overrides}} triplea='{{triplea}}' build='{{build}}' answer='{{answer}}' kata_dir=positions play
     {{just}} triplea='{{triplea}}' passes
 
-# How often each AI met each position's goal, by its latest run
+# How often each AI met each position's goal, by its latest run on each triplea commit
 passes:
     @{{just}} triplea='{{triplea}}' db "with latest as (select kata, ai, coalesce(answer, '') answer, git_sha, max(run) run from games join runs using (run) where goal_met is not null group by 1, 2, 3, 4) select kata position, ai || iif(answer = '', '', ', ' || answer || ' answer') player, substr(git_sha, 1, 7) triplea, sum(goal_met) || ' of ' || count(*) passed from latest join games using (run, kata) where goal_met is not null group by run, kata order by 1, answer, 2, run"
 
