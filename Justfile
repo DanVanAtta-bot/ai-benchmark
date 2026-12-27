@@ -64,9 +64,15 @@ positions:
 passes:
     @{{just}} triplea='{{triplea}}' db "with latest as (select kata, ai, coalesce(answer, '') answer, git_sha, max(run) run from games join runs using (run) where goal_met is not null group by 1, 2, 3, 4) select kata position, ai || iif(answer = '', '', ', ' || answer || ' answer') player, substr(git_sha, 1, 7) triplea, sum(goal_met) || ' of ' || count(*) passed from latest join games using (run, kata) where goal_met is not null group by run, kata order by 1, answer, 2, run"
 
-# Open a hand-made position in the TripleA client
-open-position name:
-    @{{gradle}} :runner:saveStart -PkataDir=positions "-Pkata={{name}}" "-Pfile={{out}}/positions/{{name}}.tsvg"
+# Play a hand-made position yourself in the TripleA client, all sides
+open-position name: (show-position name "")
+
+# Watch {{ai}} play all sides of a hand-made position in the TripleA client
+watch-position name: (show-position name ai)
+
+[private]
+show-position name player:
+    @{{gradle}} :runner:saveStart -PkataDir=positions "-Pkata={{name}}" "-Pai={{player}}" "-Pfile={{out}}/positions/{{name}}.tsvg"
     @{{triplea / "gradlew"}} -q -p {{triplea}} :game-headed:run --args="{{out}}/positions/{{name}}.tsvg"
 
 # Play without tabulating or locking: the caller holds the run lock

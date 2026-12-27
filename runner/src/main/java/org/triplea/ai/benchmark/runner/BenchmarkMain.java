@@ -36,11 +36,11 @@ import org.triplea.ai.benchmark.metrics.Metrics;
  *
  * <p>Args: {@code --kata-dir <dir> (--list | --out <dir> --ai <name> --kata <glob> [--workers <n>]
  * [--minutes <n>] [--thorough true] [--answer <name>] [--baseline <run dir>] [--triplea <dir>] |
- * --save-start <file> --kata <name>)}. No pair starts after {@code --minutes} (0: no deadline);
- * {@code --thorough} plays each kata's {@code thorough_rounds}; {@code --answer} plays each
- * position's first turn from its {@code <name>.json}; a baseline run lets {@link EarlyStop} end a
- * kata early. {@code --save-start} writes a kata's start as a save. {@link WorkerPool} starts this
- * same class with {@code --play} for each game.
+ * --save-start <file> --kata <name> [--ai <name>])}. No pair starts after {@code --minutes} (0: no
+ * deadline); {@code --thorough} plays each kata's {@code thorough_rounds}; {@code --answer} plays
+ * each position's first turn from its {@code <name>.json}; a baseline run lets {@link EarlyStop}
+ * end a kata early. {@code --save-start} writes a kata's start as a save. {@link WorkerPool} starts
+ * this same class with {@code --play} for each game.
  */
 public final class BenchmarkMain {
   /** System property naming the frozen build folder this JVM runs from, if any. */
@@ -59,7 +59,10 @@ public final class BenchmarkMain {
       return;
     }
     if (opts.containsKey("save-start")) {
-      saveStart(catalog.named(require(opts, "kata")), Path.of(opts.get("save-start")));
+      saveStart(
+          catalog.named(require(opts, "kata")),
+          Path.of(opts.get("save-start")),
+          opts.getOrDefault("ai", ""));
       System.exit(0);
     }
     if (opts.containsKey("play")) {
@@ -129,8 +132,9 @@ public final class BenchmarkMain {
     System.exit(0);
   }
 
-  /** Writes the kata's start position as a save the client can open. */
-  private static void saveStart(final Kata kata, final Path file) throws IOException {
+  /** Writes the kata's start as a save for the client; {@code ai}, if any, plays every player. */
+  private static void saveStart(final Kata kata, final Path file, final String ai)
+      throws IOException {
     HeadlessEngine.bootstrap();
     final GameData data = HeadlessEngine.load(kata);
     final PlayerTypes.Type anyAi = AiRegistry.type(AiRegistry.FIXED_REFERENCE);
@@ -140,6 +144,10 @@ public final class BenchmarkMain {
     }
     if (kata.start().position() != null) {
       StartPosition.of(kata.start().position()).apply(game);
+    }
+    if (!ai.isEmpty()) {
+      final String type = "AI:" + AiRegistry.type(ai).getLabel();
+      data.getPlayerList().getPlayers().forEach(player -> player.setWhoAmI(type));
     }
     Files.createDirectories(file.toAbsolutePath().getParent());
     try (OutputStream out = Files.newOutputStream(file)) {

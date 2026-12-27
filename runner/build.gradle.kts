@@ -47,13 +47,14 @@ tasks.register<Sync>("freeze") {
 
 tasks.register<JavaExec>("saveStart") {
     group = "ai benchmark"
-    description = "Writes a kata's start position as a save (-Pkata=, -Pfile=, -PkataDir=)."
+    description = "Writes a kata's start position as a save (-Pkata=, -Pfile=, -PkataDir=, -Pai= to let an AI play every side)."
     classpath = sourceSets["main"].runtimeClasspath
     mainClass = "org.triplea.ai.benchmark.runner.BenchmarkMain"
     args(
         "--kata-dir", kataDir,
         "--kata", providers.gradleProperty("kata").getOrElse(""),
         "--save-start", providers.gradleProperty("file").getOrElse(""),
+        "--ai", providers.gradleProperty("ai").getOrElse(""),
     )
 }
 

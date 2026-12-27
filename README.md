@@ -155,7 +155,8 @@ just positions                     # Hard Beta on every position, then who met w
 just ai=Hard kata='sealion-*' positions
 just answer=good positions         # play each position's scripted good answer instead (or bad)
 just passes                        # the table again: every AI's latest run
-just open-position sealion-hold    # look at it, or play it, in the client
+just open-position sealion-hold    # play it yourself in the client, all sides
+just ai=Hard watch-position sealion-hold  # watch an AI play all sides
 ```
 
 A position is a folder with a `kata.yaml` as below and two scripted turns, `good.json` and
