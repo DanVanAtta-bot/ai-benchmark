@@ -9,13 +9,13 @@ dependencies {
     implementation(libs.sonatype.goodies.prefs)
 }
 
-val kataDir = rootProject.layout.projectDirectory.dir("kata").asFile.absolutePath
+val kataDir = rootProject.layout.projectDirectory.dir(providers.gradleProperty("kataDir").getOrElse("kata")).asFile.absolutePath
 // A fixed path rather than the build directory, which a Gradle init script may relocate.
 val outRoot = rootProject.layout.projectDirectory.dir("build").asFile.absolutePath
 
 tasks.register<JavaExec>("runBenchmark") {
     group = "ai benchmark"
-    description = "Plays the matching kata and writes the raw data (-Pai=, -Pkata=, -Pheap=, -Pworkers=, -Pminutes=, -Pthorough=, -Pbaseline=)."
+    description = "Plays the matching kata and writes the raw data (-Pai=, -Pkata=, -Pheap=, -Pworkers=, -Pminutes=, -Pthorough=, -Pbaseline=, -Panswer=, -PkataDir=)."
     classpath = sourceSets["main"].runtimeClasspath
     mainClass = "org.triplea.ai.benchmark.runner.BenchmarkMain"
     workingDir = rootDir
@@ -29,6 +29,7 @@ tasks.register<JavaExec>("runBenchmark") {
         "--minutes", providers.gradleProperty("minutes").getOrElse("20"),
         "--thorough", providers.gradleProperty("thorough").getOrElse("false"),
         "--baseline", providers.gradleProperty("baseline").getOrElse(""),
+        "--answer", providers.gradleProperty("answer").getOrElse(""),
         "--triplea", providers.gradleProperty("triplea").getOrElse("../triplea"),
     )
 }
@@ -42,6 +43,18 @@ tasks.register<Sync>("freeze") {
     from(tasks.named("jar"))
     from(configurations.named("runtimeClasspath"))
     into(name.map { "$outRoot/builds/$it/lib" })
+}
+
+tasks.register<JavaExec>("saveStart") {
+    group = "ai benchmark"
+    description = "Writes a kata's start position as a save (-Pkata=, -Pfile=, -PkataDir=)."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass = "org.triplea.ai.benchmark.runner.BenchmarkMain"
+    args(
+        "--kata-dir", kataDir,
+        "--kata", providers.gradleProperty("kata").getOrElse(""),
+        "--save-start", providers.gradleProperty("file").getOrElse(""),
+    )
 }
 
 tasks.register<JavaExec>("listKata") {

@@ -51,7 +51,7 @@ final class HeadlessEngine {
       throw new IllegalArgumentException("Cannot load " + file);
     }
     if (kata.start().human() != null) {
-      HumanStart.read(kata.start().human())
+      StartPosition.read(kata.start().human())
           .options(data)
           .forEach(
               (name, value) -> {
@@ -61,6 +61,12 @@ final class HeadlessEngine {
                   System.out.println("HUMAN option not applied: " + e.getMessage());
                 }
               });
+    }
+    if (kata.start().position() != null) {
+      final List<String> missing = StartPosition.of(kata.start().position()).missing(data);
+      if (!missing.isEmpty()) {
+        throw new IllegalArgumentException(kata.name() + ": not on this map: " + missing);
+      }
     }
     kata.props().forEach((name, value) -> setProperty(data, name, value));
     if (kata.bid() != null) {

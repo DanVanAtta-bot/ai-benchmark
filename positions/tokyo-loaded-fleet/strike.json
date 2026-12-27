@@ -1,0 +1,39 @@
+{
+  "combatMoves": [
+    {
+      "from": "57 Sea Zone",
+      "route": [
+        "57 Sea Zone",
+        "60 Sea Zone"
+      ],
+      "units": {
+        "transport": 2,
+        "infantry": 2,
+        "armour": 2,
+        "destroyer": 2
+      }
+    },
+    {
+      "from": "60 Sea Zone",
+      "route": [
+        "60 Sea Zone",
+        "Japan"
+      ],
+      "units": {
+        "infantry": 2,
+        "armour": 2
+      }
+    },
+    {
+      "from": "57 Sea Zone",
+      "route": [
+        "57 Sea Zone",
+        "60 Sea Zone",
+        "Japan"
+      ],
+      "units": {
+        "fighter": 4
+      }
+    }
+  ]
+}

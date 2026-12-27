@@ -1,0 +1,15 @@
+description: Two loaded US transports start their turn next to Algeria, held by one German infantry
+start:
+  map: ../../kata/lhtr/lhtr.xml
+  position:
+    player: Americans
+    territories:
+      Algeria: {units: {Germans: {infantry: 1}}}
+      8 Sea Zone: {}
+      13 Sea Zone: {}
+      12 Sea Zone:
+        units: {Americans: {transport: 2, infantry: 2, armour: 2, battleship: 1, destroyer: 1}}
+        cargo: {Americans: [{infantry: 1, armour: 1}, {infantry: 1, armour: 1}]}
+seats: [Allies]
+goal: {Americans: [Algeria]}
+limits: {rounds: 1, stop_after: Americans, min_games: 10, max_games: 10}

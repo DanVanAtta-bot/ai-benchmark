@@ -11,6 +11,7 @@ import games.strategy.triplea.delegate.AbstractEndTurnDelegate;
 import games.strategy.triplea.delegate.BidPlaceDelegate;
 import games.strategy.triplea.delegate.BidPurchaseDelegate;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.io.UncheckedIOException;
 import java.lang.management.ManagementFactory;
 import java.nio.file.Files;
@@ -34,10 +35,12 @@ import org.triplea.ai.benchmark.metrics.Metrics;
  * analyses the data, or compares runs; the tabulator does.
  *
  * <p>Args: {@code --kata-dir <dir> (--list | --out <dir> --ai <name> --kata <glob> [--workers <n>]
- * [--minutes <n>] [--thorough true] [--baseline <run dir>] [--triplea <dir>])}. No pair starts
- * after {@code --minutes} (0: no deadline); {@code --thorough} plays each kata's {@code
- * thorough_rounds}; a baseline run lets {@link EarlyStop} end a kata early. {@link WorkerPool}
- * starts this same class with {@code --play} for each game.
+ * [--minutes <n>] [--thorough true] [--answer <name>] [--baseline <run dir>] [--triplea <dir>] |
+ * --save-start <file> --kata <name>)}. No pair starts after {@code --minutes} (0: no deadline);
+ * {@code --thorough} plays each kata's {@code thorough_rounds}; {@code --answer} plays each
+ * position's first turn from its {@code <name>.json}; a baseline run lets {@link EarlyStop} end a
+ * kata early. {@code --save-start} writes a kata's start as a save. {@link WorkerPool} starts this
+ * same class with {@code --play} for each game.
  */
 public final class BenchmarkMain {
   /** System property naming the frozen build folder this JVM runs from, if any. */
@@ -50,10 +53,14 @@ public final class BenchmarkMain {
     final KataCatalog catalog =
         new KataCatalog(
             Path.of(require(opts, "kata-dir")),
-            new KataParser(AiRegistry.names(), Metrics.ids(), thorough(opts)));
+            new KataParser(AiRegistry.names(), Metrics.ids(), thorough(opts), answer(opts)));
     if (opts.containsKey("list")) {
       catalog.all().forEach(kata -> System.out.println(describe(kata)));
       return;
+    }
+    if (opts.containsKey("save-start")) {
+      saveStart(catalog.named(require(opts, "kata")), Path.of(opts.get("save-start")));
+      System.exit(0);
     }
     if (opts.containsKey("play")) {
       playWorker(catalog, opts);
@@ -71,6 +78,7 @@ public final class BenchmarkMain {
       final GameData data = HeadlessEngine.load(kata);
       kata.seats()
           .forEach(seat -> scriptedPlayers(kata, data, Sides.of(data, seat), ai, player -> {}));
+      Goal.check(kata, data);
     }
     final String baseline = opts.getOrDefault("baseline", "");
     final EarlyStop earlyStop = baseline.isEmpty() ? null : EarlyStop.against(Path.of(baseline));
@@ -88,6 +96,7 @@ public final class BenchmarkMain {
     final int minutes = Integer.parseInt(opts.getOrDefault("minutes", "20"));
     run.put("minutes", minutes);
     run.put("thorough", thorough(opts));
+    run.put("answer", answer(opts).isEmpty() ? null : answer(opts));
     run.put("java", System.getProperty("java.version"));
     run.put("cpus", Runtime.getRuntime().availableProcessors());
     run.put("started_at", Instant.now().toString());
@@ -107,7 +116,8 @@ public final class BenchmarkMain {
               new WorkerPool.Writers(snapshots, steps, games),
               earlyStop,
               minutes == 0 ? null : Duration.ofMinutes(minutes),
-              thorough(opts))
+              thorough(opts),
+              answer(opts))
           .run();
     } catch (final InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -117,6 +127,25 @@ public final class BenchmarkMain {
     writeRunJson(runDir, run);
     System.out.println("RUN " + runDir);
     System.exit(0);
+  }
+
+  /** Writes the kata's start position as a save the client can open. */
+  private static void saveStart(final Kata kata, final Path file) throws IOException {
+    HeadlessEngine.bootstrap();
+    final GameData data = HeadlessEngine.load(kata);
+    final PlayerTypes.Type anyAi = AiRegistry.type(AiRegistry.FIXED_REFERENCE);
+    final ServerGame game = HeadlessEngine.newGame(data, List.of(), anyAi, anyAi, Map.of());
+    if (kata.start().human() != null) {
+      StartPosition.read(kata.start().human()).apply(game);
+    }
+    if (kata.start().position() != null) {
+      StartPosition.of(kata.start().position()).apply(game);
+    }
+    Files.createDirectories(file.toAbsolutePath().getParent());
+    try (OutputStream out = Files.newOutputStream(file)) {
+      GameDataManager.saveGame(out, data);
+    }
+    System.out.println("SAVED " + file);
   }
 
   /** Worker mode: plays the one game named in {@code opts}, writing its data to the part folder. */
@@ -206,7 +235,10 @@ public final class BenchmarkMain {
               AiRegistry.type(kata.referenceAi()),
               scriptedPlayers(kata, data, sides, seatAi, scripted::add));
       if (kata.start().human() != null) {
-        record.put("human_missing", HumanStart.read(kata.start().human()).apply(game));
+        record.put("human_missing", StartPosition.read(kata.start().human()).apply(game));
+      }
+      if (kata.start().position() != null) {
+        StartPosition.of(kata.start().position()).apply(game);
       }
       final List<Metric> metrics = Metrics.forGame(kata.metrics());
       metrics.forEach(metric -> metric.start(data));
@@ -265,6 +297,7 @@ public final class BenchmarkMain {
       record.put("capped", outcome.capped());
       record.put("stopped", outcome.stopped());
       record.put("end", outcome.end());
+      record.put("goal_met", kata.goal().isEmpty() ? null : Goal.met(kata.goal(), data));
       record.put("error", null);
       if (!scripted.isEmpty()) {
         record.put("script_log", scripted.stream().flatMap(p -> p.log().stream()).toList());
@@ -431,6 +464,11 @@ public final class BenchmarkMain {
 
   private static boolean thorough(final Map<String, String> opts) {
     return Boolean.parseBoolean(opts.getOrDefault("thorough", "false"));
+  }
+
+  /** The scripted answer to play each position with; empty to let the AI play. */
+  private static String answer(final Map<String, String> opts) {
+    return opts.getOrDefault("answer", "");
   }
 
   private static String require(final Map<String, String> opts, final String key) {

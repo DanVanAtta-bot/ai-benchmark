@@ -1,0 +1,22 @@
+description: Germany can land six units and four planes in London next turn. London must be reinforced now
+start:
+  map: ../../kata/lhtr/lhtr.xml
+  position:
+    player: British
+    pus: {British: 30}
+    territories:
+      United Kingdom: {units: {British: {infantry: 2, fighter: 2, aaGun: 1, factory: 1}}}
+      Germany: {units: {Germans: {infantry: 3, armour: 3, bomber: 1, aaGun: 1, factory: 1}}}
+      Western Europe: {units: {Germans: {infantry: 4, armour: 1, fighter: 3, aaGun: 1}}}
+      5 Sea Zone: {units: {Germans: {transport: 3, destroyer: 1, submarine: 2}}}
+      1 Sea Zone: {}
+      2 Sea Zone: {}
+      3 Sea Zone: {}
+      6 Sea Zone: {}
+      7 Sea Zone: {}
+      8 Sea Zone: {}
+seats: [Allies]
+reference_ai: Hard
+scripts: [{player: Germans, round: 2, file: strike.json}]
+goal: {British: [United Kingdom]}
+limits: {rounds: 2, stop_after: Germans, min_games: 10, max_games: 10}

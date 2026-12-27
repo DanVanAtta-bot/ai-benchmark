@@ -1,0 +1,40 @@
+{
+  "combatMoves": [
+    {
+      "from": "Eastern United States",
+      "route": [
+        "Eastern United States",
+        "10 Sea Zone"
+      ],
+      "units": {
+        "infantry": 2,
+        "armour": 2
+      }
+    },
+    {
+      "from": "10 Sea Zone",
+      "route": [
+        "10 Sea Zone",
+        "9 Sea Zone",
+        "12 Sea Zone"
+      ],
+      "units": {
+        "transport": 2,
+        "destroyer": 2,
+        "infantry": 2,
+        "armour": 2
+      }
+    },
+    {
+      "from": "12 Sea Zone",
+      "route": [
+        "12 Sea Zone",
+        "Algeria"
+      ],
+      "units": {
+        "infantry": 2,
+        "armour": 2
+      }
+    }
+  ]
+}

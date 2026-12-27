@@ -1,0 +1,24 @@
+description: Germany has troops and 60 PUs but no transports. It buys five, then strikes London a turn later; one turn of British buying after they appear is not enough
+start:
+  map: ../../kata/lhtr/lhtr.xml
+  position:
+    player: British
+    pus: {British: 30, Germans: 60}
+    territories:
+      United Kingdom: {units: {British: {infantry: 1, fighter: 2, aaGun: 1, factory: 1}}}
+      Germany: {units: {Germans: {infantry: 6, armour: 5, bomber: 2, aaGun: 1, factory: 1}}}
+      Western Europe: {units: {Germans: {infantry: 6, armour: 1, fighter: 4, aaGun: 1}}}
+      5 Sea Zone: {units: {Germans: {destroyer: 1, submarine: 2}}}
+      1 Sea Zone: {}
+      2 Sea Zone: {}
+      3 Sea Zone: {}
+      6 Sea Zone: {}
+      7 Sea Zone: {}
+      8 Sea Zone: {}
+seats: [Allies]
+reference_ai: Hard
+scripts:
+  - {player: Germans, round: 2, file: buy-transports.json}
+  - {player: Germans, round: 3, file: strike.json}
+goal: {British: [United Kingdom]}
+limits: {rounds: 3, min_games: 10, max_games: 10}

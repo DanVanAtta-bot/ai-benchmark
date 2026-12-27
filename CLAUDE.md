@@ -39,6 +39,10 @@ Before believing a difference:
 An AI change is not an improvement until it was measured this way. Store what you measured
 (`just keep`), so the next session doesn't have to replay it.
 
+To check one skill (does it defend a capital, does it use its transports), use the hand-made
+positions: `just positions`, see "Hand-made positions" in `README.md`. They show what an AI can't do,
+not how strong it is.
+
 ## Ideas
 
 `ideas.md` lists every idea for a stronger AI, with its status and result. Read it before starting AI

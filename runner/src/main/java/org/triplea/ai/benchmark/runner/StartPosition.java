@@ -25,24 +25,37 @@ import java.util.TreeMap;
 import org.triplea.java.collections.IntegerMap;
 
 /**
- * A human game's position, rebuilt on the kata's map XML from a forum-save export (JSONL: a {@code
- * meta} record with the game options, a {@code position} record per player turn start, {@code step}
- * records). Rebuilding rather than loading the save reaches the 1.x-era saves the current engine
- * can't deserialize. It sets owners, units with hits, transport cargo, unplaced units and
- * resources; tech advances, v3 factory damage and per-unit flags are not in the export.
+ * A player's turn start put on the kata's map XML: a hand-made {@link Kata.Position}, or a human
+ * game's position from a forum-save export (JSONL: a {@code meta} record with the game options, a
+ * {@code position} record per player turn start, {@code step} records). Rebuilding rather than
+ * loading the save reaches the 1.x-era saves the current engine can't deserialize. It sets owners,
+ * units with hits, transport cargo, unplaced units and resources; tech advances, v3 factory damage
+ * and per-unit flags are not in the export. A territory the position doesn't name keeps the map's
+ * own setup.
  */
-final class HumanStart {
-  private final Kata.Human spec;
-  private final JsonObject meta;
-  private final JsonObject position;
+final class StartPosition {
+  private final int round;
+  private final String player;
+  private final JsonObject options;
+  private final JsonObject territories;
 
-  private HumanStart(final Kata.Human spec, final JsonObject meta, final JsonObject position) {
-    this.spec = spec;
-    this.meta = meta;
-    this.position = position;
+  private StartPosition(
+      final int round,
+      final String player,
+      final JsonObject options,
+      final JsonObject territories) {
+    this.round = round;
+    this.player = player;
+    this.options = options;
+    this.territories = territories;
   }
 
-  static HumanStart read(final Kata.Human spec) {
+  static StartPosition of(final Kata.Position position) {
+    return new StartPosition(
+        position.round(), position.player(), new JsonObject(), position.territories());
+  }
+
+  static StartPosition read(final Kata.Human spec) {
     JsonObject meta = null;
     JsonObject candidate = null;
     JsonObject position = null;
@@ -90,7 +103,11 @@ final class HumanStart {
               + ": "
               + spec.export());
     }
-    return new HumanStart(spec, meta, position);
+    return new StartPosition(
+        spec.round(),
+        spec.player(),
+        meta.getAsJsonObject("options"),
+        position.getAsJsonObject("territories"));
   }
 
   private static boolean isBidStep(final String stepName) {
@@ -104,7 +121,7 @@ final class HumanStart {
   Map<String, String> options(final GameData data) {
     final Map<String, String> out = new TreeMap<>();
     final var editable = data.getProperties().getEditablePropertiesByName();
-    for (final Map.Entry<String, JsonElement> e : meta.getAsJsonObject("options").entrySet()) {
+    for (final Map.Entry<String, JsonElement> e : options.entrySet()) {
       if (editable.containsKey(e.getKey()) && !e.getKey().toLowerCase().endsWith(" bid")) {
         out.put(e.getKey(), e.getValue().getAsString());
       }
@@ -133,17 +150,16 @@ final class HumanStart {
           }
         } else if (first == null
             && s.getPlayerId() != null
-            && spec.player().equals(s.getPlayerId().getName())) {
+            && player.equals(s.getPlayerId().getName())) {
           first = s;
         }
       }
       if (first == null) {
-        throw new IllegalArgumentException("No step for " + spec.player());
+        throw new IllegalArgumentException("No step for " + player);
       }
-      data.getSequence().setRoundAndStep(spec.round(), first.getDisplayName(), first.getPlayerId());
+      data.getSequence().setRoundAndStep(round, first.getDisplayName(), first.getPlayerId());
       final GameStep landed = data.getSequence().getStep();
-      if (!landed.getName().equals(first.getName())
-          || data.getSequence().getRound() != spec.round()) {
+      if (!landed.getName().equals(first.getName()) || data.getSequence().getRound() != round) {
         throw new IllegalStateException(
             "setRoundAndStep landed on " + landed.getName() + " instead of " + first.getName());
       }
@@ -151,10 +167,19 @@ final class HumanStart {
     return missing;
   }
 
+  /** What the position names that the map lacks. */
+  List<String> missing(final GameData data) {
+    final List<String> missing = new ArrayList<>();
+    if (data.getPlayerList().getPlayerId(player) == null) {
+      missing.add("player " + player);
+    }
+    inject(data, missing);
+    return missing;
+  }
+
   private CompositeChange inject(final GameData data, final List<String> missing) {
     final CompositeChange change = new CompositeChange();
-    for (final Map.Entry<String, JsonElement> te :
-        position.getAsJsonObject("territories").entrySet()) {
+    for (final Map.Entry<String, JsonElement> te : territories.entrySet()) {
       final JsonObject tj = te.getValue().getAsJsonObject();
       if (te.getKey().startsWith("@")) {
         injectPlayer(data, te.getKey().substring(1), tj, change, missing);
@@ -213,10 +238,14 @@ final class HumanStart {
       missing.add("territory " + name);
       return;
     }
-    final GamePlayer owner =
-        entry.get("o").isJsonNull()
-            ? data.getPlayerList().getNullPlayer()
-            : data.getPlayerList().getPlayerId(entry.get("o").getAsString());
+    final GamePlayer owner;
+    if (!entry.has("o")) {
+      owner = t.getOwner();
+    } else if (entry.get("o").isJsonNull()) {
+      owner = data.getPlayerList().getNullPlayer();
+    } else {
+      owner = data.getPlayerList().getPlayerId(entry.get("o").getAsString());
+    }
     if (owner == null) {
       missing.add("owner " + entry.get("o") + " of " + name);
     } else if (!owner.equals(t.getOwner())) {

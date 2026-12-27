@@ -1,0 +1,23 @@
+description: London's garrison is just enough against the German transports, and Britain has no money. France looks weak, but sending the garrison there loses London
+start:
+  map: ../../kata/lhtr/lhtr.xml
+  position:
+    player: British
+    pus: {British: 0}
+    territories:
+      United Kingdom: {units: {British: {infantry: 10, fighter: 2, aaGun: 1, factory: 1}}}
+      7 Sea Zone: {units: {British: {transport: 3, destroyer: 1}}}
+      Germany: {units: {Germans: {infantry: 3, armour: 3, bomber: 1, aaGun: 1, factory: 1}}}
+      Norway: {units: {Germans: {infantry: 3, fighter: 3}}}
+      Western Europe: {units: {Germans: {infantry: 1}}}
+      5 Sea Zone: {units: {Germans: {transport: 3, destroyer: 1, submarine: 2}}}
+      1 Sea Zone: {}
+      2 Sea Zone: {}
+      3 Sea Zone: {}
+      6 Sea Zone: {}
+      8 Sea Zone: {}
+seats: [Allies]
+reference_ai: Hard
+scripts: [{player: Germans, round: 2, file: strike.json}]
+goal: {British: [United Kingdom]}
+limits: {rounds: 2, stop_after: Germans, min_games: 10, max_games: 10}

@@ -1,0 +1,19 @@
+description: Germany can take a nearly empty London this turn, by loading four transports and crossing an open Channel
+start:
+  map: ../../kata/lhtr/lhtr.xml
+  position:
+    player: Germans
+    territories:
+      United Kingdom: {units: {British: {infantry: 1, fighter: 1, aaGun: 1, factory: 1}}}
+      Germany: {units: {Germans: {infantry: 4, armour: 4, bomber: 1, aaGun: 1, factory: 1}}}
+      Western Europe: {units: {Germans: {infantry: 2, fighter: 3, aaGun: 1}}}
+      5 Sea Zone: {units: {Germans: {transport: 4, destroyer: 1, submarine: 2}}}
+      1 Sea Zone: {}
+      2 Sea Zone: {}
+      3 Sea Zone: {}
+      6 Sea Zone: {}
+      7 Sea Zone: {}
+      8 Sea Zone: {}
+seats: [Axis]
+goal: {Germans: [United Kingdom]}
+limits: {rounds: 1, stop_after: Germans, min_games: 10, max_games: 10}

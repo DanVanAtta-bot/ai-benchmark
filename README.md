@@ -144,6 +144,49 @@ script doesn't place, the AI places; an unaffordable purchase falls back to the 
 checked against the map before any game starts. What each scripted action did, with `FAILED:` and
 the engine's reason when it was refused, is the game's `script_log`.
 
+## Hand-made positions
+
+`positions/` holds small situations with a pass or fail each: "Germany can take a nearly empty London
+this turn", "keep the garrison home". A game plays one or a few turns, so a run takes minutes and
+shows which skill an AI lacks. It doesn't say how strong an AI is; full games do that.
+
+```
+just positions                     # Hard Beta on every position, then who met which goal
+just ai=Hard kata='sealion-*' positions
+just answer=good positions         # play each position's scripted good answer instead (or bad)
+just passes                        # the table again: every AI's latest run
+just open-position sealion-hold    # look at it, or play it, in the client
+```
+
+A position is a folder with a `kata.yaml` as below and two scripted turns, `good.json` and
+`bad.json` (see Scripted turns). It names only what differs from the map's own setup; a territory it
+names holds exactly the units listed, so `{}` empties it. `cargo` lists each loaded transport's load,
+whose units are also counted in `units`. `goal` says who must own what when the game stops.
+
+```yaml
+description: Germany can land six units in London next turn. London must be reinforced now
+start:
+  map: ../../kata/lhtr/lhtr.xml   # positions may share a kata's map
+  position:
+    round: 1                      # default 1
+    player: British               # whose turn starts
+    pus: {British: 30}
+    territories:
+      United Kingdom: {owner: British, units: {British: {infantry: 2, factory: 1}}}
+      7 Sea Zone:
+        units: {British: {transport: 1, infantry: 2}}
+        cargo: {British: [{infantry: 2}]}
+seats: [Allies]
+reference_ai: Hard                # a scripted enemy needs Hard or Hard Beta
+scripts: [{player: Germans, round: 2, file: strike.json}]
+goal: {British: [United Kingdom]}
+limits: {rounds: 2, stop_after: Germans, min_games: 10, max_games: 10}
+```
+
+Before trusting a new position, play both answers: the good one must nearly always pass and the bad
+one nearly always fail. If the enemy has to attack for the position to mean anything, script the
+attack, or an AI that leaves the place empty passes because nobody came.
+
 ## Early stop against a stored run
 
 The question a run answers is "which variant moves the numbers most, and soonest", against runs
@@ -220,12 +263,12 @@ The runner never analyses; the tabulator reads only these files.
 
 - `run.json`: `schema`, `ai`, `build` (frozen build name, or null), `git_sha`, `git_describe`, `git_dirty` (the triplea
   commit under test), `benchmark_sha`, `benchmark_dirty` (this repo, which holds the kata), `workers`,
-  `minutes` (the deadline, 0 for none), `thorough`, `baseline` (or null), `java`, `cpus`, `started_at`, `ended_at`, and `kata`: each descriptor as resolved.
+  `minutes` (the deadline, 0 for none), `thorough`, `answer` (the scripted answer played, or null), `baseline` (or null), `java`, `cpus`, `started_at`, `ended_at`, and `kata`: each descriptor as resolved.
 - `games.jsonl`, one per game: `kata`, `seat`, `pair`, `game` (id), `ai`, `reference_ai`, `seed` (null for
   now), `status` (`ok`, `timeout`, `crash`), `winner` (alliances joined by
   `+`, or null), `winners` (players), `rounds`, `capped`, `stopped` (ended by `stop_after`),
   `end` (`won`, `decisive`, `stop`, `cap`, `timeout`; null on a crash), `error`, `wall_seconds`,
-  `cpu_seconds`, for a human start `human_missing` (what the map lacked), and with scripts
+  `cpu_seconds`, `goal_met` (null without a goal), for a human start `human_missing` (what the map lacked), and with scripts
   `script_log`.
 - `steps.jsonl` (detail kata only), one per recorded step: `kata`, `seat`, `pair`, `game`,
   `round`, `player`, `step`, and `territories`: `{<name>: {o: owner, s: owner is in the seat, u:

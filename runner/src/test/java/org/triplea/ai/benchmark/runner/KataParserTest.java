@@ -36,6 +36,42 @@ class KataParserTest {
   }
 
   @Test
+  void handMadePositionIsReadInTheExportFormatAndItsAnswerPlaysTheFirstTurn() {
+    final Kata kata =
+        new KataParser(List.of("Hard 16"), List.of("tuv"), false, "good")
+            .parse(
+                KATA_DIR,
+                """
+                start:
+                  map: ../../kata/lhtr/lhtr.xml
+                  position:
+                    round: 2
+                    player: British
+                    pus: {British: 30}
+                    territories:
+                      London: {owner: British, units: {British: {infantry: 2}}}
+                      7 Sea Zone:
+                        units: {British: {transport: 1, infantry: 1}}
+                        cargo: {British: [{infantry: 1}]}
+                seats: [Allies]
+                goal: {British: [London]}
+                limits: {rounds: 2}
+                """);
+
+    assertThat(kata.start().file()).isEqualTo(Path.of("/kata/lhtr/lhtr.xml"));
+    assertThat(kata.start().position().round()).isEqualTo(2);
+    assertThat(kata.start().position().territories())
+        .hasToString(
+            "{\"London\":{\"o\":\"British\",\"u\":{\"British|infantry\":2}},"
+                + "\"7 Sea Zone\":{\"u\":{\"British|transport\":1,\"British|infantry\":1},"
+                + "\"cargo\":[{\"by\":\"British|transport\",\"u\":{\"British|infantry\":1}}]},"
+                + "\"@British\":{\"u\":{\"res|PUs\":30}}}");
+    assertThat(kata.goal()).isEqualTo(Map.of("British", List.of("London")));
+    assertThat(kata.scripts())
+        .containsExactly(new Kata.Script("British", 2, KATA_DIR.resolve("good.json")));
+  }
+
+  @Test
   void humanStartAndBidAreReadAsPathsInsideTheKata() {
     final Kata human =
         parser.parse(
@@ -235,7 +271,7 @@ class KataParserTest {
   @Test
   void thoroughParserPlaysTheThoroughRoundCap() {
     final KataParser thorough =
-        new KataParser(List.of("Hard 16", "Fast"), List.of("tuv", "pus"), true);
+        new KataParser(List.of("Hard 16", "Fast"), List.of("tuv", "pus"), true, "");
 
     final Kata kata =
         thorough.parse(

@@ -1,0 +1,15 @@
+{
+  "combatMoves": [
+    {
+      "from": "12 Sea Zone",
+      "route": [
+        "12 Sea Zone",
+        "Algeria"
+      ],
+      "units": {
+        "infantry": 2,
+        "armour": 2
+      }
+    }
+  ]
+}

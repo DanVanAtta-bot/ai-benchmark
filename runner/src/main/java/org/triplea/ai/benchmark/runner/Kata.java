@@ -1,5 +1,6 @@
 package org.triplea.ai.benchmark.runner;
 
+import com.google.gson.JsonObject;
 import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -20,20 +21,29 @@ public record Kata(
     Map<String, String> props,
     boolean detail,
     @Nullable Path bid,
-    List<Script> scripts) {
+    List<Script> scripts,
+    Map<String, List<String>> goal) {
 
   /** A player's turn in a round played from a {@link KataScript} file, whichever AI plays it. */
   public record Script(String player, int round, Path file) {}
 
   /**
    * Where a game begins: exactly one of a game XML or a save, as a path inside the kata folder. A
-   * map start may rebuild a human game's position on that map, see {@link HumanStart}.
+   * map start may rebuild a human game's position on that map, or a hand-made one, see {@link
+   * StartPosition}.
    */
-  public record Start(StartKind kind, Path file, @Nullable Human human) {
+  public record Start(
+      StartKind kind, Path file, @Nullable Human human, @Nullable Position position) {
     public Start(final StartKind kind, final Path file) {
-      this(kind, file, null);
+      this(kind, file, null, null);
     }
   }
+
+  /**
+   * A hand-made position at the player's turn start: only the territories that differ from the
+   * map's own setup, in the forum-save export's format.
+   */
+  public record Position(int round, String player, JsonObject territories) {}
 
   /** A player's turn start in a forum-save export: {@code <export.jsonl>@<round>@<player>}. */
   public record Human(Path export, int round, String player) {
@@ -71,6 +81,9 @@ public record Kata(
     if (start.human() != null) {
       startJson.put("human", start.human().spec(dir));
     }
+    if (start.position() != null) {
+      startJson.put("position", start.position());
+    }
     json.put("start", startJson);
     json.put("seats", seats);
     json.put("reference_ai", referenceAi);
@@ -97,6 +110,7 @@ public record Kata(
                         "round", s.round(),
                         "file", dir.relativize(s.file()).toString()))
             .toList());
+    json.put("goal", goal);
     return json;
   }
 }

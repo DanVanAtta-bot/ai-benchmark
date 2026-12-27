@@ -1,0 +1,61 @@
+{
+  "combatMoves": [
+    {
+      "from": "Germany",
+      "route": [
+        "Germany",
+        "5 Sea Zone"
+      ],
+      "units": {
+        "infantry": 3,
+        "armour": 3
+      }
+    },
+    {
+      "from": "5 Sea Zone",
+      "route": [
+        "5 Sea Zone",
+        "6 Sea Zone"
+      ],
+      "units": {
+        "transport": 3,
+        "infantry": 3,
+        "armour": 3
+      }
+    },
+    {
+      "from": "6 Sea Zone",
+      "route": [
+        "6 Sea Zone",
+        "United Kingdom"
+      ],
+      "units": {
+        "infantry": 3,
+        "armour": 3
+      }
+    },
+    {
+      "from": "Norway",
+      "route": [
+        "Norway",
+        "6 Sea Zone",
+        "United Kingdom"
+      ],
+      "units": {
+        "fighter": 3
+      }
+    },
+    {
+      "from": "Germany",
+      "route": [
+        "Germany",
+        "5 Sea Zone",
+        "6 Sea Zone",
+        "United Kingdom"
+      ],
+      "units": {
+        "bomber": 1
+      }
+    }
+  ]
+}

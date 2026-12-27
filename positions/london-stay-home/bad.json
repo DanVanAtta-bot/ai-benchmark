@@ -1,0 +1,27 @@
+{
+  "purchase": {},
+  "combatMoves": [
+    {
+      "from": "United Kingdom",
+      "route": [
+        "United Kingdom",
+        "7 Sea Zone"
+      ],
+      "units": {
+        "infantry": 6
+      }
+    },
+    {
+      "from": "7 Sea Zone",
+      "route": [
+        "7 Sea Zone",
+        "Western Europe"
+      ],
+      "units": {
+        "infantry": 6
+      }
+    }
+  ],
+  "nonCombatMoves": [],
+  "place": []
+}

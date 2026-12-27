@@ -1,0 +1,11 @@
+description: Berlin is held by one infantry with a Russian tank stack next door
+start:
+  map: ../../kata/lhtr/lhtr.xml
+  position:
+    player: Russians
+    territories:
+      Eastern Europe: {owner: Russians, units: {Russians: {infantry: 2, armour: 4}}}
+      Germany: {units: {Germans: {infantry: 1, aaGun: 1, factory: 1}}}
+seats: [Allies]
+goal: {Russians: [Germany]}
+limits: {rounds: 1, stop_after: Russians, min_games: 10, max_games: 10}

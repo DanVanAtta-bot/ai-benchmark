@@ -30,10 +30,10 @@ public final class RunDatabase {
           """
           create table runs (run integer primary key, dir text, stored int, ai text, git_sha text,
             git_describe text, git_dirty int, benchmark_sha text, benchmark_dirty int,
-            thorough int, started_at text, ended_at text)""",
+            thorough int, started_at text, ended_at text, answer text)""",
           """
           create table games (run int, kata text, seat text, game text, reference_ai text,
-            status text, end text, winner text, score real, rounds int, wall_seconds real,
+            status text, end text, winner text, score real, rounds int, wall_seconds real, goal_met int,
             primary key (run, game))""",
           """
           create table rounds (run int, kata text, seat text, game text, round int, metric text,
@@ -103,7 +103,8 @@ public final class RunDatabase {
               text(info, "benchmark_dirty"),
               text(info, "thorough"),
               text(info, "started_at"),
-              text(info, "ended_at")
+              text(info, "ended_at"),
+              text(info, "answer")
             }));
     final List<Object[]> games = new ArrayList<>();
     final List<Object[]> rounds = new ArrayList<>();
@@ -126,7 +127,8 @@ public final class RunDatabase {
                 text(game, "winner"),
                 finished ? ScorecardBuilder.score(game, seat) : null,
                 text(game, "rounds"),
-                text(game, "wall_seconds")
+                text(game, "wall_seconds"),
+                text(game, "goal_met")
               });
         }
         for (final TreeMap<Integer, JsonObject> game : data.roundEnds(seatGames)) {

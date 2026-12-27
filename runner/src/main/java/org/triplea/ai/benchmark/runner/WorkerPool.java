@@ -51,6 +51,7 @@ final class WorkerPool {
   @Nullable private final EarlyStop earlyStop;
   @Nullable private final Duration deadline;
   private final boolean thorough;
+  private final String answer;
   private final Map<Process, Running> running = new ConcurrentHashMap<>();
   private long deadlineAt;
   private boolean deadlineReported;
@@ -65,7 +66,8 @@ final class WorkerPool {
       final Writers writers,
       @Nullable final EarlyStop earlyStop,
       @Nullable final Duration deadline,
-      final boolean thorough) {
+      final boolean thorough,
+      final String answer) {
     this.kataDir = kataDir;
     this.runDir = runDir;
     this.ai = ai;
@@ -75,6 +77,7 @@ final class WorkerPool {
     this.earlyStop = earlyStop;
     this.deadline = deadline;
     this.thorough = thorough;
+    this.answer = answer;
   }
 
   /** The raw data files every worker's part is appended to. */
@@ -181,7 +184,9 @@ final class WorkerPool {
             "--part-dir",
             partDir.toString(),
             "--thorough",
-            String.valueOf(thorough)));
+            String.valueOf(thorough),
+            "--answer",
+            answer));
     try {
       Files.createDirectories(partDir);
       final Process process =

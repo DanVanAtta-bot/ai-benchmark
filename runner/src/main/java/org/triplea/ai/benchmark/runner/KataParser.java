@@ -1,5 +1,7 @@
 package org.triplea.ai.benchmark.runner;
 
+import com.google.gson.JsonArray;
+import com.google.gson.JsonObject;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
@@ -36,8 +38,11 @@ public final class KataParser {
           "props",
           "detail",
           "bid",
-          "scripts");
-  private static final Set<String> START_KEYS = Set.of("map", "save", "human");
+          "scripts",
+          "goal");
+  private static final Set<String> START_KEYS = Set.of("map", "save", "human", "position");
+  private static final Set<String> POSITION_KEYS = Set.of("round", "player", "pus", "territories");
+  private static final Set<String> TERRITORY_KEYS = Set.of("owner", "units", "cargo");
   private static final Set<String> SCRIPT_KEYS = Set.of("player", "round", "file");
   private static final Set<String> LIMIT_KEYS =
       Set.of(
@@ -51,18 +56,27 @@ public final class KataParser {
   private final Collection<String> knownAis;
   private final List<String> knownMetrics;
   private final boolean thorough;
+  private final String answer;
 
   /** {@code knownMetrics} is in registry order, which is the default metric order. */
   public KataParser(final Collection<String> knownAis, final List<String> knownMetrics) {
-    this(knownAis, knownMetrics, false);
+    this(knownAis, knownMetrics, false, "");
   }
 
-  /** A thorough parser resolves each kata's round cap to its {@code thorough_rounds}. */
+  /**
+   * A thorough parser resolves each kata's round cap to its {@code thorough_rounds}. With an {@code
+   * answer}, the player whose turn a hand-made position starts at plays that turn from the script
+   * {@code <answer>.json} in the kata folder.
+   */
   public KataParser(
-      final Collection<String> knownAis, final List<String> knownMetrics, final boolean thorough) {
+      final Collection<String> knownAis,
+      final List<String> knownMetrics,
+      final boolean thorough,
+      final String answer) {
     this.knownAis = knownAis;
     this.knownMetrics = knownMetrics;
     this.thorough = thorough;
+    this.answer = answer;
   }
 
   public Kata parse(final Path kataDir) {
@@ -111,6 +125,7 @@ public final class KataParser {
     if (root.containsKey("bid") && asMap(require(root, "start"), "start").containsKey("human")) {
       throw new IllegalArgumentException("a human start already holds its bid; drop bid");
     }
+    final Kata.Start start = start(kataDir, asMap(require(root, "start"), "start"));
     final List<String> seats = stringList(require(root, "seats"), "seats");
     if (seats.isEmpty() || Set.copyOf(seats).size() != seats.size()) {
       throw new IllegalArgumentException("seats must be a non-empty list without repeats");
@@ -119,7 +134,7 @@ public final class KataParser {
         string(root.getOrDefault("name", kataDir.getFileName().toString()), "name"),
         string(root.getOrDefault("description", ""), "description"),
         kataDir,
-        start(kataDir, asMap(require(root, "start"), "start")),
+        start,
         seats,
         ai(root.getOrDefault("reference_ai", AiRegistry.FIXED_REFERENCE), "reference_ai"),
         parsedLimits,
@@ -128,7 +143,32 @@ public final class KataParser {
         props(root.getOrDefault("props", Map.of())),
         detail(root.get("detail"), parsedLimits.stopAfter() != null),
         root.containsKey("bid") ? inside(kataDir, root.get("bid"), "bid") : null,
-        scripts(kataDir, root.getOrDefault("scripts", List.of())));
+        withAnswer(kataDir, start, scripts(kataDir, root.getOrDefault("scripts", List.of()))),
+        goal(root.getOrDefault("goal", Map.of())));
+  }
+
+  private List<Kata.Script> withAnswer(
+      final Path kataDir, final Kata.Start start, final List<Kata.Script> scripts) {
+    if (answer.isEmpty()) {
+      return scripts;
+    }
+    final Kata.Position position = start.position();
+    if (position == null) {
+      throw new IllegalArgumentException("an answer needs a start.position");
+    }
+    final List<Kata.Script> all = new ArrayList<>(scripts);
+    all.add(
+        new Kata.Script(
+            position.player(), position.round(), inside(kataDir, answer + ".json", "answer")));
+    return List.copyOf(all);
+  }
+
+  /** Territories by the player who must own them when the game stops. */
+  private static Map<String, List<String>> goal(final Object value) {
+    final Map<String, List<String>> goal = new TreeMap<>();
+    asMap(value, "goal")
+        .forEach((player, names) -> goal.put(player, stringList(names, "goal." + player)));
+    return goal;
   }
 
   private static List<Kata.Script> scripts(final Path kataDir, final Object value) {
@@ -161,7 +201,20 @@ public final class KataParser {
       throw new IllegalArgumentException("start needs exactly one of map or save");
     }
     final String key = map ? "map" : "save";
-    final Path file = inside(kataDir, start.get(key), "start." + key);
+    // A hand-made position may share another kata's map file.
+    final Path file =
+        inside(
+            start.containsKey("position") ? kataDir.resolve("../..") : kataDir,
+            kataDir,
+            start.get(key),
+            "start." + key);
+    if (start.containsKey("position")) {
+      if (!map || start.containsKey("human")) {
+        throw new IllegalArgumentException("start.position goes with map alone");
+      }
+      return new Kata.Start(
+          Kata.StartKind.MAP, file, null, position(asMap(start.get("position"), "start.position")));
+    }
     if (!start.containsKey("human")) {
       return new Kata.Start(map ? Kata.StartKind.MAP : Kata.StartKind.SAVE, file);
     }
@@ -182,14 +235,83 @@ public final class KataParser {
     return new Kata.Start(
         Kata.StartKind.MAP,
         file,
-        new Kata.Human(inside(kataDir, spec[0], "start.human"), round, spec[2]));
+        new Kata.Human(inside(kataDir, spec[0], "start.human"), round, spec[2]),
+        null);
+  }
+
+  private static Kata.Position position(final Map<String, Object> position) {
+    requireKnownKeys(position, POSITION_KEYS, "start.position");
+    final JsonObject territories = new JsonObject();
+    asMap(position.getOrDefault("territories", Map.of()), "start.position.territories")
+        .forEach((name, value) -> territories.add(name, territory(name, asMap(value, name))));
+    asMap(position.getOrDefault("pus", Map.of()), "start.position.pus")
+        .forEach(
+            (player, pus) -> {
+              final JsonObject resources = new JsonObject();
+              resources.addProperty("res|PUs", count(pus, "pus of " + player));
+              final JsonObject entry = new JsonObject();
+              entry.add("u", resources);
+              territories.add("@" + player, entry);
+            });
+    return new Kata.Position(
+        positiveInt(position.getOrDefault("round", 1), "start.position.round"),
+        string(require(position, "player"), "start.position.player"),
+        territories);
+  }
+
+  /** A territory as the forum-save export writes it, see {@link StartPosition}. */
+  private static JsonObject territory(final String name, final Map<String, Object> value) {
+    requireKnownKeys(value, TERRITORY_KEYS, name);
+    final JsonObject entry = new JsonObject();
+    if (value.containsKey("owner")) {
+      entry.addProperty("o", string(value.get("owner"), name + " owner"));
+    }
+    final JsonObject units = new JsonObject();
+    asMap(value.getOrDefault("units", Map.of()), name + " units")
+        .forEach((player, types) -> addUnits(units, player, types, name));
+    entry.add("u", units);
+    final JsonArray cargo = new JsonArray();
+    asMap(value.getOrDefault("cargo", Map.of()), name + " cargo")
+        .forEach(
+            (player, loads) -> {
+              if (!(loads instanceof List<?> list)) {
+                throw new IllegalArgumentException(name + " cargo must list each transport's load");
+              }
+              for (final Object load : list) {
+                final JsonObject loaded = new JsonObject();
+                addUnits(loaded, player, load, name);
+                final JsonObject transport = new JsonObject();
+                transport.addProperty("by", player + "|transport");
+                transport.add("u", loaded);
+                cargo.add(transport);
+              }
+            });
+    if (!cargo.isEmpty()) {
+      entry.add("cargo", cargo);
+    }
+    return entry;
+  }
+
+  private static void addUnits(
+      final JsonObject units, final String player, final Object types, final String territory) {
+    asMap(types, territory + " units of " + player)
+        .forEach(
+            (type, n) ->
+                units.addProperty(
+                    player + "|" + type, count(n, territory + " " + player + " " + type)));
   }
 
   /** A path named in the descriptor, which must stay inside the kata folder. */
   private static Path inside(final Path kataDir, final Object value, final String key) {
+    return inside(kataDir, kataDir, value, key);
+  }
+
+  private static Path inside(
+      final Path root, final Path kataDir, final Object value, final String key) {
     final Path file = kataDir.resolve(string(value, key)).normalize();
-    if (!file.startsWith(kataDir.normalize())) {
-      throw new IllegalArgumentException(key + " must be inside the kata folder");
+    if (!file.startsWith(root.normalize())) {
+      throw new IllegalArgumentException(
+          key + " must be inside " + (root.equals(kataDir) ? "the kata folder" : "this repo"));
     }
     return file;
   }
@@ -265,6 +387,13 @@ public final class KataParser {
     final List<String> result = new ArrayList<>();
     list.forEach(item -> result.add(string(item, key)));
     return List.copyOf(result);
+  }
+
+  private static int count(final Object value, final String key) {
+    if (!(value instanceof Integer i) || i < 0) {
+      throw new IllegalArgumentException(key + " must be a number, 0 or more");
+    }
+    return i;
   }
 
   private static int positiveInt(final Object value, final String key) {

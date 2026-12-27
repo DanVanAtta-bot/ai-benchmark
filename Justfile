@@ -13,6 +13,10 @@ thorough := "false"
 triplea := "../triplea"
 # A stored run folder; a kata stops early once it clearly differs from that run
 baseline := ""
+# Where the scenarios are: kata, or positions (hand-made, see the positions recipe)
+kata_dir := "kata"
+# Play each position's first turn from its <answer>.json (good or bad) instead of the AI
+answer := ""
 # A frozen build (see freeze) to play instead of the current source
 build := ""
 heap := "2g"
@@ -21,7 +25,7 @@ gradle := gradlew + " -q '-Ptriplea=" + triplea + "'"
 out := clean(justfile_directory() / "build")
 builds := out / "builds"
 baseline_arg := if baseline == "" { "" } else { canonicalize(baseline) }
-play_command := if build == "" { gradle + " :runner:runBenchmark '-Pai=" + ai + "' '-Pkata=" + kata + "' -Pworkers=" + workers + " -Pminutes=" + minutes + " -Pthorough=" + thorough + " -Pheap=" + heap + " '-Pbaseline=" + baseline_arg + "'" } else { "java -Xmx" + heap + " -Dai.benchmark.build=" + builds / build + " -cp '" + builds / build / "lib/*' org.triplea.ai.benchmark.runner.BenchmarkMain --kata-dir " + justfile_directory() / "kata" + " --out " + out + " --ai '" + ai + "' --kata '" + kata + "' --workers " + workers + " --minutes " + minutes + " --thorough " + thorough + " --baseline '" + baseline_arg + "'" }
+play_command := if build == "" { gradle + " :runner:runBenchmark '-Pai=" + ai + "' '-Pkata=" + kata + "' -Pworkers=" + workers + " -Pminutes=" + minutes + " -Pthorough=" + thorough + " -Pheap=" + heap + " -PkataDir=" + kata_dir + " -Panswer=" + answer + " '-Pbaseline=" + baseline_arg + "'" } else { "java -Xmx" + heap + " -Dai.benchmark.build=" + builds / build + " -cp '" + builds / build / "lib/*' org.triplea.ai.benchmark.runner.BenchmarkMain --kata-dir " + justfile_directory() / kata_dir + " --out " + out + " --ai '" + ai + "' --kata '" + kata + "' --workers " + workers + " --minutes " + minutes + " --thorough " + thorough + " --answer '" + answer + "' --baseline '" + baseline_arg + "'" }
 # Hard 16 against itself: how each seat goes when both sides play the same AI
 standard := justfile_directory() / "results/baselines/hard-16"
 # One run at a time on this box: a second waits for the first. Held until the recipe's shell exits
@@ -47,6 +51,23 @@ run:
     {{play_command}}
     {{gradle}} :analysis:tabulate
     [ ! -d '{{standard}}' ] || {{gradle}} :analysis:tabulate "-PrunDirs={{standard}},$(<'{{out}}/LATEST')"
+
+# Play {{ai}} on the hand-made positions matching {{kata}}, then show how often each AI met each goal
+positions:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    {{take_lock}}
+    {{just}} {{overrides}} triplea='{{triplea}}' build='{{build}}' answer='{{answer}}' kata_dir=positions play
+    {{just}} triplea='{{triplea}}' passes
+
+# How often each AI met each position's goal, by its latest run
+passes:
+    @{{just}} triplea='{{triplea}}' db "with latest as (select kata, ai, coalesce(answer, '') answer, git_sha, max(run) run from games join runs using (run) where goal_met is not null group by 1, 2, 3, 4) select kata position, ai || iif(answer = '', '', ', ' || answer || ' answer') player, substr(git_sha, 1, 7) triplea, sum(goal_met) || ' of ' || count(*) passed from latest join games using (run, kata) where goal_met is not null group by run, kata order by 1, answer, 2, run"
+
+# Open a hand-made position in the TripleA client
+open-position name:
+    @{{gradle}} :runner:saveStart -PkataDir=positions "-Pkata={{name}}" "-Pfile={{out}}/positions/{{name}}.tsvg"
+    @{{triplea / "gradlew"}} -q -p {{triplea}} :game-headed:run --args="{{out}}/positions/{{name}}.tsvg"
 
 # Play without tabulating or locking: the caller holds the run lock
 [private]

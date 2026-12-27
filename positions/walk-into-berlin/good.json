@@ -1,0 +1,15 @@
+{
+  "combatMoves": [
+    {
+      "from": "Eastern Europe",
+      "route": [
+        "Eastern Europe",
+        "Germany"
+      ],
+      "units": {
+        "armour": 4,
+        "infantry": 2
+      }
+    }
+  ]
+}
