@@ -39,7 +39,7 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 | Idea | From | Status |
 |---|---|---|
 | Add the threat an attack removes to its score | Dan, Dec 27 | **built**, branch `proto/threat` 66e1b08705. Russia R1, 20 games: alone it changes little, still never both Ukraine and Baltic |
-| Let border guards attack when an idle unit next door can replace them. Beta holds back one unit per border territory before it attacks; on Russia R1 it picked both Ukraine and Baltic in 40 of 40 games and always dropped one for lack of that infantry | Dan's review of game 1 and its logs, Dec 27 | **built** on the threat score, branch `proto/guards` e53d36ec2e; without that score the second attack is worth about zero and was saved in 4 of 12 tries. Also in `proto/combo2` b8e3849f50 |
+| Let border guards attack when an idle unit next door can replace them. Beta holds back one unit per border territory before it attacks; on Russia R1 it picked both Ukraine and Baltic in 40 of 40 games and always dropped one for lack of that infantry | Dan's review of game 1 and its logs, Dec 27 | **built** on the threat score, branch `proto/guards` e53d36ec2e. Russia R1, 20 games: both attacks in 20 (main 0), 3.6 of 6 German front tanks left (main 4.65), TUV gap at round 2 +2.5% ±2.1; without that score the second attack is worth about zero and was saved in 4 of 12 tries. Also in `proto/combo2` b8e3849f50 |
 | Count relief for an ally, so the UK values killing a fighter that threatens Russia | Dan, Dec 27 | **built**, part of the same branch |
 | Price the threat by a real defense estimate per territory, less where a counterattack is cheap, instead of fixed weights (factory 1, other land 0.25) | Dan, Dec 27 | **idea**, next step if the first version helps |
 | Threat score, cheap trades, support fighter and artillery together | Dec 27 | **built**, branch `proto/combo` 5f64f8ec43 |
@@ -48,7 +48,7 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 | Choose light or heavy when capturing, by whether the territory can be held | Dan, Dec 27 | **idea** |
 | Prefer attack sets that leave our factories out of reach next turn | Dan, Dec 27 | **idea** |
 | Don't leave lone tanks in front after a win | Dan, Dec 27 | **idea** |
-| Allow cheap trades again: Beta refuses an attack that captures under 65% of the time, even at 90% to win (1 infantry and a fighter against 1 infantry) | October's list and code reading, Dec 27 | **built**, branch `proto/trade`; a suspect for the gain lost between Oct 31 and Nov 8 (#15159), but Nov 3 has it and is only slightly below Oct 31. Russia R1, 20 games: no change in the attacks |
+| Allow cheap trades again: Beta refuses an attack that captures under 65% of the time, even at 90% to win (1 infantry and a fighter against 1 infantry) | October's list and code reading, Dec 27 | **built**, branch `proto/trade`; a suspect for the gain lost between Oct 31 and Nov 8 (#15159), but Nov 3 has it and is only slightly below Oct 31. Russia R1, 20 games: no change in the attacks. Position sealion-take: London taken in 8 of 10, against 2 of 10 with the rule |
 | Look again at calling off an attack after one bad round (Russia R1, Baltic) | game review, Dec 27 | **idea**; retreats in round 1 were 2 of 20 games for Beta, 5 of 20 for Hard |
 
 ## Purchases
