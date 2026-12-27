@@ -41,6 +41,7 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 | Add the threat an attack removes to its score | Dan, Dec 27 | **built**, branch `proto/threat` 66e1b08705 |
 | Count relief for an ally, so the UK values killing a fighter that threatens Russia | Dan, Dec 27 | **built**, part of the same branch |
 | Price the threat by a real defense estimate per territory, less where a counterattack is cheap, instead of fixed weights (factory 1, other land 0.25) | Dan, Dec 27 | **idea**, next step if the first version helps |
+| Threat score, cheap trades, support fighter and artillery together | Dec 27 | **built**, branch `proto/combo` 5f64f8ec43 |
 | Don't drop low-value attacks near the capital in defensive stance; that is when killing tanks matters most | code reading, Dec 27 | **idea**; the threat score lifts some of them above the cutoff |
 | Predict which enemy fleets an ally will sink, and plan as if they were gone (Russia R1: the UK sinks the Baltic fleet in 19 of 20 games) | Dan, Dec 27 | **idea** |
 | Choose light or heavy when capturing, by whether the territory can be held | Dan, Dec 27 | **idea** |
@@ -53,7 +54,7 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 
 | Idea | From | Status |
 |---|---|---|
-| At least one artillery in an infantry stack; eg 3 infantry become 1 artillery and 1 tank | Dan, Dec 27 | **building**, branch `proto/arty` |
+| At least one artillery in an infantry stack; eg 3 infantry become 1 artillery and 1 tank | Dan, Dec 27 | **built**, branch `proto/arty` 462e439d51: one swap a turn, only when nothing bought supports the stack and it still holds |
 | A support fighter for powers with a land front, to make trades cheaper | Dan, Dec 27 | **built**, branch `proto/fighter` 6aca45d6c2: buys one when it owns none, the capital holds and enemy land units are within 3 territories |
 | Count the attack bonus artillery gives when upgrading infantry with spare PUs | code reading, Dec 27 | **idea**, partly covered by the artillery branch |
 | Place the artillery where it can join next turn's attack, the tank further back | Dan, Dec 27 | **idea** |
