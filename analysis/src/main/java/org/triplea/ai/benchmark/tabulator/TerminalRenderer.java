@@ -63,8 +63,11 @@ final class TerminalRenderer {
     final Progress.Overall overall = progress.overall();
     out.append(String.format("run %d - run 1: ", progress.run() + 1))
         .append(card.runs().get(progress.run()).label())
-        .append('\n')
-        .append("  mean over kata seats, in % of the TUV or production on the board\n")
+        .append('\n');
+    if (progress.seats().isEmpty()) {
+      return out.append("  no kata seat was played in both runs\n").toString();
+    }
+    out.append("  mean over kata seats, in % of the TUV or production on the board\n")
         .append(pad("  round", ROUND))
         .append(pad("TUV", PROGRESS_CELL))
         .append(pad("production", PROGRESS_CELL))

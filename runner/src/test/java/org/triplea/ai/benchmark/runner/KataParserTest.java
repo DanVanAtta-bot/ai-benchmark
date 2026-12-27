@@ -10,7 +10,8 @@ import org.junit.jupiter.api.Test;
 
 class KataParserTest {
   private static final Path KATA_DIR = Path.of("/kata/tiny");
-  private final KataParser parser = new KataParser(List.of("Hard 16", "Fast"), List.of("tuv", "pus"));
+  private final KataParser parser =
+      new KataParser(List.of("Hard 16", "Fast"), List.of("tuv", "pus"));
 
   @Test
   void minimalDescriptorGetsDefaults() {

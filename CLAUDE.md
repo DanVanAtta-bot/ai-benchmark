@@ -1,7 +1,50 @@
 # ai-benchmark
 
-How to run a benchmark. `README.md` is the full reference; open it only for what this doesn't
-cover.
+How to judge and benchmark an AI. `README.md` is the full reference; open it only for what this
+doesn't cover.
+
+## How we judge an AI
+
+The question is never "did it win", since maps aren't balanced. It is: **in the same seat, against
+the same opponent, does it do better than another AI did?**
+
+1. **Same opponent.** Everything plays against `Hard 16`, the Hard AI of the first version 16
+   release, kept as is in `hard16/`. Never use `Hard` or `Hard Beta` as the reference to compare two
+   triplea commits: both sides would get the change, and it cancels out.
+2. **Same seat.** Axis is compared with Axis and Allies with Allies, map by map.
+   `results/baselines/hard-16` (Hard 16 against itself) says how each seat goes when both sides are
+   equal. `just run` compares with it by itself.
+3. **Every round, TUV and production.** Read the difference in the TUV and production gaps at the
+   end of round 3 first, then the other rounds, then the trend: how much more it gains per round
+   than the baseline did. Round 3 already says a lot about who will win: over 130 LHTR and WW2v3
+   1941 games of up to 20 rounds, its correlation with the result within a map and seat was 0.57 for
+   TUV and 0.49 for production (at round 1, 0.33 and 0.18).
+4. **Win rate last.** Few games are decided within 8 rounds, so it needs far more games. Use
+   `thorough=true` when a result has to be confirmed by wins.
+
+Before believing a difference:
+
+- Decide what you expect to move before the run, and look at that row. With 20 kata seats, about
+  one shows a `*` by luck. The mean over all seats is the verdict; a single seat is a lead to
+  replay with more games.
+- No `*` means "not shown", not "no effect". Say how wide the ± is: that is the smallest effect
+  the run could have seen. 20 games against 10 on four full-game seats gives ±2% of the board's TUV
+  at round 3; 3 or 4 games a seat gives about ±100 TUV, which shows nothing.
+- A `WARNING` about the reference AI means the runs can't be compared at all; about the round cap,
+  that only the rounds both played can.
+
+An AI change is not an improvement until it was measured this way. Store what you measured
+(`just keep`), so the next session doesn't have to replay it.
+
+## Where we stand
+
+```
+just standings          # every stored AI against Hard 16, one block each
+just db "<sql>"         # any question across all runs, stored and local (tables runs, games, rounds)
+```
+
+After a merge that changes the Pro AI, store a new run of `Hard` and `Hard Beta` from triplea's
+`main`. Replay `hard-16` too when the engine's rules or the kata changed.
 
 ## Compare triplea revs
 
@@ -15,10 +58,10 @@ Revs resolve in `../triplea`; `pr/<n>` (a PR's head) and `origin/<branch>` are f
 another, then tabulated against the first. Overrides go before the recipe: `just kata='bw42v3-*'
 minutes=60 compare origin/main pr/15228`.
 
-The terminal shows one row per kata seat: run 1's primary-metric gap, then each later run's
-difference from it, `*` where the 95% CI excludes 0. The box scores are in `scorecard.txt`, the
-charts in `scorecard.html`, both in the folder it prints. With n of only a few games per seat, a
-wide CI means no signal, not no effect.
+The terminal shows each later run against run 1: the mean over all kata seats per round, the trend
+and the win rate, then one row per kata seat at round 3, `*` where the 95% CI excludes 0. Every
+round of every seat and the other metrics are in `scorecard.txt`, the charts in `scorecard.html`,
+both in the folder it prints.
 
 `just tabulate results/baselines/<name> <run dir>` compares a run with a stored baseline instead
 of replaying the base. `just keep <run dir> <name>` stores one; commit it, and push it only when

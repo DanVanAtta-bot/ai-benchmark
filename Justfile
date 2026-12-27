@@ -45,9 +45,8 @@ run:
     set -euo pipefail
     {{take_lock}}
     {{play_command}}
-    dirs=$(<'{{out}}/LATEST')
-    [ ! -d '{{standard}}' ] || dirs='{{standard}}',$dirs
-    {{gradle}} :analysis:tabulate "-PrunDirs=$dirs"
+    {{gradle}} :analysis:tabulate
+    [ ! -d '{{standard}}' ] || {{gradle}} :analysis:tabulate "-PrunDirs={{standard}},$(<'{{out}}/LATEST')"
 
 # Play without tabulating or locking: the caller holds the run lock
 [private]

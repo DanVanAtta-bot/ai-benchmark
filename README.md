@@ -7,9 +7,9 @@ records name that clone's commit.
 Plays a TripleA AI over a set of scenarios ("kata"), seat by seat, and
 records game state at the end of every player turn. Comparing runs is the
 tabulator's job: the scorecard sets any number of run folders side by side,
-each kata seat a box score, each metric an inning, each run a team. To measure
-a change, keep a run of the stock AI (eg `just ai=Hard run`) and compare it
-with later runs; it does not need replaying.
+each kata seat a box score, each metric an inning, each run a team. Every run plays
+against the same frozen AI, `Hard 16`, and is compared with a stored run of that AI
+against itself. `CLAUDE.md` says how to judge the result.
 
 ## Run
 
@@ -30,6 +30,8 @@ just list                         # kata found and their limits
 just tabulate <run dir>...        # compare runs from raw data; others are diffs from the first
 just compare <rev>...             # freeze and play each triplea rev in turn, then tabulate them
 just compare origin/main pr/15228 # a PR's head against main (both fetched from origin)
+just standings                    # every stored run against Hard 16, compared with hard-16
+just db "select * from runs"      # load every run into build/benchmarks.db, and query it
 ```
 
 `compare` clones each rev of `triplea` under `build/clones/<sha7>/` and freezes it as
@@ -46,7 +48,9 @@ it, for the replay seams.
 Runs on one box take turns: `run` and `compare` hold `build/.run.lock` from start to end, so a
 second one prints `WAITING` and starts when the first ends.
 
-AIs: `Hard`, `Hard Beta`, `Fast`, `Easy` (see `AiRegistry`). Kata whose folder
+AIs: `Hard`, `Hard Beta`, `Hard 16`, `Fast`, `Easy` (see `AiRegistry`). `Hard 16` is the Pro AI of
+triplea 2026-06.16.15634, the first version 16 release, on the current engine: the `hard16` module
+holds its code, changed only where the engine's own API moved. Don't fix or tune it. Kata whose folder
 starts with `_` are internal and only run when the glob starts with `_` too.
 Each run writes `build/<timestamp>-<ai>-<sha7>/` in this repo (`-dirty` when
 the tree had uncommitted changes; a frozen build names the commit it was frozen from).
@@ -86,7 +90,7 @@ description: Pipeline check on a tiny map
 start:
   map: game.xml             # or  save: position.tsvg
 seats: [Axis, Allies]       # alliances; each is benchmarked separately
-reference_ai: Hard          # default Hard
+reference_ai: Hard 16       # default Hard 16
 limits:
   rounds: 10                # round cap per game (required)
   thorough_rounds: 30       # default rounds; the cap for thorough=true
@@ -119,7 +123,8 @@ tech advances, v3 factory damage, per-unit flags. Anything the map lacks is list
 `human_missing`. `limits.rounds` is a round number, not a count: round 3 to 5 is `rounds: 5`.
 
 **Scripted turns.** `scripts:` plays a player's turn in a round from a JSON file, whichever AI
-plays that player (the AI under test on its seat, else the reference AI; Hard or Hard Beta only).
+plays that player (the AI under test on its seat, else the reference AI; Hard or Hard Beta only,
+so a script for the other side needs `reference_ai: Hard`).
 Use it to set up a situation by playing a known opening, then see what the AI does next. Every
 phase is optional and the AI plays any phase left out:
 
@@ -232,9 +237,22 @@ The runner never analyses; the tabulator reads only these files.
 
 ## Keeping results
 
-`just keep <run> <name>` copies a clean run, minus `logs/`, to `results/baselines/<name>/`; commit
-those and pass one as `baseline=`. `results/experiments/` is ignored scratch space. Push a baseline
-only when its `git_sha` is on a triplea remote.
+`just keep <run> <name>` copies a clean run, minus `logs/` and `steps.jsonl`, to
+`results/baselines/<name>/`; commit those and pass one as `baseline=`. `results/experiments/` is
+ignored scratch space. Push a baseline only when its `git_sha` is on a triplea remote.
+
+`results/baselines/hard-16` is the standard baseline: Hard 16 against itself on every kata. `just
+run` compares each new run with it, and `just standings` every stored run played against Hard 16.
+
+`just db` loads the stored runs and the ones in `build/` into `build/benchmarks.db`, rebuilt each
+time. Tables: `runs` (`stored` 1 for the ones in `results/`), `games` (`score` 1, ½ or 0) and
+`rounds`, one row per game, round and metric with `seat_value`, `enemy_value` and `gap` at the
+round's end, rounds counted from the kata's first. For example, each run's mean gaps at round 3:
+
+```
+just db "select ai, git_sha, kata, seat, metric, count(*) n, avg(gap) from rounds join runs
+  using (run) where round = 3 and metric in ('tuv', 'income') group by run, kata, seat, metric"
+```
 
 ## Scorecard
 
@@ -242,20 +260,29 @@ The tabulator is its own module, `analysis/` (`:analysis`). It reads only the ra
 data files above and has no engine dependency, so any run folder, old or copied from another
 machine, can be re-tabulated after the analysis changes.
 
-`scorecard.json`, `scorecard.html` (self-contained), and `scorecard.txt`, the box scores. The
-terminal shows a summary: one row per kata seat, the primary metric's gap in run 1 and each later
-run's difference from it. Cells are the mean gap at each game's final snapshot with a 95%
-Student-t CI; each run after the first gets a diff row, that run minus the
-first, with a Welch CI. One run is written into its own folder; several into a
-new `compare-<timestamp>` folder beside the first.
+It writes `scorecard.json`, `scorecard.html` (self-contained) and `scorecard.txt`. One run is written
+into its own folder, several into a new `build/compare-<timestamp>`.
+
+With several runs, the terminal and the top of each file show every later run against run 1:
+
+- Per kata seat, the difference in the mean `tuv` and `income` gap at the end of each round, with a
+  95% Welch CI. A game decided earlier counts with its final gap. Only rounds both runs reached are
+  compared.
+- The trend: each game's least-squares change in gap per round, differenced the same way. It needs 3
+  rounds.
+- The mean over all kata seats, each weighing the same, in percent of the board (both sides' TUV or
+  production in run 1 at that round), so a big map doesn't drown a small one.
+- `score`: win 1, loss 0, anything else ½, on the seats where any game was decided.
+
+Below that are the box scores, one per kata seat with every metric. Cells are the mean gap at each
+game's final snapshot with a 95% Student-t CI; each run after the first gets a diff row, that run
+minus the first, with a Welch CI.
 Only `ok` games count; crashes and timeouts show in the record column.
 A `WARNING` line (and an HTML note) appears when runs played a kata to different round caps (eg
-`thorough=true` against not), since their results aren't comparable.
-The signal is the metric gaps, not who won: a variant that ends every round 10 TUV further ahead,
-equal elsewhere, is better whether or not the game is decided. A diff cell's `@tN` is the first
-turn index where that metric's mean gap already differs from run 1's with a CI excluding 0: how
-soon a change shows, where the diff itself shows how much. `score` (win 1, loss 0, anything else
-½) is there for the full-game kata that judge on results.
+`thorough=true` against not), or against a reference AI that isn't the same code in both: another
+AI, or `Hard` built from another commit.
+A diff cell's `@tN` is the first turn index where that metric's mean gap already differs from run
+1's with a CI excluding 0: how soon a change shows, where the diff itself shows how much.
 Trajectory charts plot the mean gap per turn index with n per point, since
 games that end early drop out of later turns.
 

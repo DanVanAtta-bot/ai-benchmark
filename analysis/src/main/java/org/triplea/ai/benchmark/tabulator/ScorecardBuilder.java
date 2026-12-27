@@ -143,7 +143,7 @@ final class ScorecardBuilder {
                 + name
                 + " was played to different round caps ("
                 + String.join(", ", parts)
-                + "); results are not comparable");
+                + "); final gaps and scores are not comparable");
       }
     }
     return List.copyOf(warnings);
