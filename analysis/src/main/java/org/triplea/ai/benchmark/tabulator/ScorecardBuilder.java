@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.TreeMap;
 import java.util.stream.IntStream;
+import java.util.stream.Stream;
 import javax.annotation.Nullable;
 import org.triplea.ai.benchmark.tabulator.Scorecard.Box;
 import org.triplea.ai.benchmark.tabulator.Scorecard.Cell;
@@ -21,6 +22,9 @@ import org.triplea.ai.benchmark.tabulator.Scorecard.Team;
  * compared across the runs that played it; a run that did not play it shows no games.
  */
 final class ScorecardBuilder {
+  /** The reference AI that is the same code in every build; see the runner's {@code AiRegistry}. */
+  private static final String FIXED_REFERENCE = "Hard 16";
+
   private final List<RunData> runs;
 
   ScorecardBuilder(final List<RunData> runs) {
@@ -50,8 +54,74 @@ final class ScorecardBuilder {
     return new Scorecard(
         RunData.SCHEMA,
         runs.stream().map(RunData::runInfo).toList(),
-        roundCapWarnings(katas.keySet()),
+        Stream.concat(
+                roundCapWarnings(katas.keySet()).stream(),
+                referenceWarnings(katas.keySet()).stream())
+            .toList(),
+        IntStream.range(1, runs.size()).mapToObj(i -> progress(i, katas, seats)).toList(),
         List.copyOf(series));
+  }
+
+  private Progress progress(
+      final int run, final Map<String, JsonObject> katas, final Map<String, List<String>> seats) {
+    final List<ProgressBuilder.SeatGames> seatGames = new ArrayList<>();
+    for (final String kata : katas.keySet()) {
+      for (final String seat : seats.get(kata)) {
+        final List<JsonObject> baselineGames = runs.get(0).games(kata, seat);
+        final List<JsonObject> games = runs.get(run).games(kata, seat);
+        final List<TreeMap<Integer, JsonObject>> baselineRounds =
+            runs.get(0).roundEnds(baselineGames);
+        final List<TreeMap<Integer, JsonObject>> rounds = runs.get(run).roundEnds(games);
+        seatGames.add(
+            new ProgressBuilder.SeatGames(
+                kata,
+                seat,
+                Math.min(longest(baselineRounds), longest(rounds)),
+                baselineRounds,
+                rounds,
+                scores(finished(baselineGames), seat),
+                scores(finished(games), seat)));
+      }
+    }
+    return ProgressBuilder.build(run, seatGames);
+  }
+
+  private static int longest(final List<TreeMap<Integer, JsonObject>> games) {
+    return games.stream().mapToInt(TreeMap::lastKey).max().orElse(0);
+  }
+
+  /**
+   * A kata whose reference AI isn't the same in every run: either another AI, or one built from
+   * another commit, which then plays any change under test on both sides.
+   */
+  private List<String> referenceWarnings(final Iterable<String> kataNames) {
+    final Map<String, List<String>> kataByReferences = new LinkedHashMap<>();
+    for (final String name : kataNames) {
+      final List<String> references =
+          runs.stream().flatMap(run -> reference(run, name).stream()).distinct().toList();
+      if (references.size() > 1) {
+        kataByReferences
+            .computeIfAbsent(String.join(", ", references), k -> new ArrayList<>())
+            .add(name);
+      }
+    }
+    return kataByReferences.entrySet().stream()
+        .map(
+            e ->
+                "the reference AI differs between runs ("
+                    + e.getKey()
+                    + ") on "
+                    + String.join(", ", e.getValue())
+                    + "; results are not comparable")
+        .toList();
+  }
+
+  private static Optional<String> reference(final RunData run, final String kataName) {
+    return run.kata().stream()
+        .filter(k -> k.get("name").getAsString().equals(kataName))
+        .map(k -> k.get("reference_ai").getAsString())
+        .map(ai -> ai.equals(FIXED_REFERENCE) ? ai : ai + " @ " + run.runInfo().shortSha())
+        .findFirst();
   }
 
   /** A kata played to different round caps in different runs (eg thorough versus not). */
@@ -190,18 +260,17 @@ final class ScorecardBuilder {
     return seatGames.stream().filter(g -> status(g).equals("ok")).toList();
   }
 
-  /** A win 1, a loss 0, and a capped or unfinished game ½, from the seat's side. */
   private static List<Double> scores(final List<JsonObject> finished, final String seat) {
-    return finished.stream()
-        .map(
-            g -> {
-              final List<String> winners = winnerSides(g);
-              if (winners.isEmpty()) {
-                return 0.5;
-              }
-              return winners.contains(seat) ? 1.0 : 0.0;
-            })
-        .toList();
+    return finished.stream().map(g -> score(g, seat)).toList();
+  }
+
+  /** A win 1, a loss 0, and a capped or unfinished game ½, from the seat's side. */
+  static double score(final JsonObject game, final String seat) {
+    final List<String> winners = winnerSides(game);
+    if (winners.isEmpty()) {
+      return 0.5;
+    }
+    return winners.contains(seat) ? 1.0 : 0.0;
   }
 
   /** The first turn index whose gap differs from the reference's with a CI that excludes 0. */

@@ -190,6 +190,37 @@ class ScorecardBuilderTest {
         .isEmpty();
   }
 
+  @Test
+  void warnsWhenTheReferenceAiIsNotTheSameCodeInBothRuns() {
+    assertThat(warnings(against("Hard 16", "aaaaaaa"), against("Hard 16", "bbbbbbb"))).isEmpty();
+    assertThat(warnings(against("Hard", "aaaaaaa"), against("Hard", "aaaaaaa"))).isEmpty();
+    assertThat(warnings(against("Hard", "aaaaaaa"), against("Hard", "bbbbbbb")))
+        .singleElement()
+        .asString()
+        .contains("Hard @ aaaaaaa, Hard @ bbbbbbb", " on k;");
+    assertThat(warnings(against("Hard", "aaaaaaa"), against("Hard 16", "aaaaaaa"))).hasSize(1);
+  }
+
+  private static List<String> warnings(final RunData first, final RunData second) {
+    return new ScorecardBuilder(List.of(first, second)).build().warnings();
+  }
+
+  private static RunData against(final String referenceAi, final String sha) {
+    return new RunData(
+        "dir",
+        json(
+            String.format(
+                """
+                {"schema": 1, "ai": "Hard", "git_sha": "%s", "started_at": "t0",
+                 "kata": [{"name": "k", "seats": ["Axis"], "reference_ai": "%s",
+                           "primary_metric": "tuv", "metrics": ["tuv"]}]}
+                """,
+                sha, referenceAi)),
+        List.of(),
+        List.of(),
+        List.of());
+  }
+
   private static RunData runWithRounds(final int rounds) {
     return new RunData(
         "dir",
@@ -240,7 +271,7 @@ class ScorecardBuilderTest {
       final String id, final int turn, final boolean last, final double gap) {
     return json(
         String.format(
-            "{\"game\": \"%s\", \"turn_index\": %d, \"last\": %b,"
+            "{\"game\": \"%s\", \"round\": 1, \"turn_index\": %d, \"last\": %b,"
                 + " \"metrics\": {\"tuv\": {\"seat\": %f, \"enemy\": 0, \"gap\": %f}}}",
             id, turn, last, gap, gap));
   }

@@ -10,15 +10,25 @@ import org.triplea.ai.benchmark.tabulator.Stats.Summary;
  * The comparison of one or more runs, laid out like a baseball scoreboard: each kata seat is a game
  * ("box score"), each metric an inning, each run a team. The first run is the reference the others
  * are measured against. {@code warnings} name differences between the runs that make a comparison
- * unfair, eg a kata played to different round caps.
+ * unfair, eg a kata played against different reference AIs. {@code progress} holds one entry per
+ * run after the first.
  */
-record Scorecard(int schema, List<RunInfo> runs, List<String> warnings, List<Box> series) {
+record Scorecard(
+    int schema,
+    List<RunInfo> runs,
+    List<String> warnings,
+    List<Progress> progress,
+    List<Box> series) {
 
   /** Where a run came from. */
   record RunInfo(String dir, String ai, String gitSha, String startedAt) {
     /** The AI and the commit it was built from, enough to tell runs of the same AI apart. */
     String label() {
-      return ai + " @ " + gitSha.substring(0, Math.min(7, gitSha.length()));
+      return ai + " @ " + shortSha();
+    }
+
+    String shortSha() {
+      return gitSha.substring(0, Math.min(7, gitSha.length()));
     }
   }
 

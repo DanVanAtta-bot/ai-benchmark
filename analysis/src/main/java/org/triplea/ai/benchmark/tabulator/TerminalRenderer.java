@@ -1,5 +1,8 @@
 package org.triplea.ai.benchmark.tabulator;
 
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 import javax.annotation.Nullable;
 import org.triplea.ai.benchmark.tabulator.Scorecard.Box;
 import org.triplea.ai.benchmark.tabulator.Scorecard.Cell;
@@ -10,8 +13,8 @@ import org.triplea.ai.benchmark.tabulator.Stats.Difference;
 import org.triplea.ai.benchmark.tabulator.Stats.Summary;
 
 /**
- * Plain text: a summary, one row per kata seat on its primary metric, and the full box scores, one
- * per kata seat.
+ * Plain text: a summary, which for several runs is their {@link Progress} against the first, and
+ * the full box scores, one per kata seat.
  */
 final class TerminalRenderer {
   private static final int LABEL = 30;
@@ -22,42 +25,141 @@ final class TerminalRenderer {
   private static final int KATA = 26;
   private static final int SEAT = 9;
   private static final int METRIC = 8;
-  private static final int SUMMARY_CELL = 26;
+  private static final int ROUND = 9;
+  private static final int PROGRESS_CELL = 18;
 
   private TerminalRenderer() {}
 
   /**
-   * Per kata seat, the first run's mean final gap on the primary metric and each later run's
-   * difference from it.
+   * With one run, its mean final gap per kata seat. With more, how each later run does against run
+   * 1, the baseline.
    */
   static String summary(final Scorecard card) {
     final StringBuilder out = new StringBuilder();
-    out.append("Summary (primary metric: run 1's mean final gap ±95% CI, later runs' difference")
-        .append(" from it; * CI excludes 0, @t first turn it does; n: games)\n");
-    runs(out, card);
-    out.append(pad("kata", KATA)).append(pad("seat", SEAT)).append(pad("metric", METRIC));
-    for (int i = 0; i < card.runs().size(); i++) {
-      out.append(pad(i == 0 ? "run 1" : "run " + (i + 1) + " - run 1", SUMMARY_CELL));
+    if (card.progress().isEmpty()) {
+      out.append("Summary (primary metric: mean final gap ±95% CI; n: games)\n");
+      runs(out, card);
+      out.append(pad("kata", KATA)).append(pad("seat", SEAT)).append("metric\n");
+      for (final Box box : card.series()) {
+        final String metric = box.primaryMetric();
+        final Team team = box.teams().get(0);
+        out.append(pad(box.kata(), KATA))
+            .append(pad(box.seat(), SEAT))
+            .append(pad(metric, METRIC))
+            .append(summary(team.cells().get(metric).gap()))
+            .append(n(team))
+            .append('\n');
+      }
+      return out.toString();
     }
-    out.append('\n');
-    for (final Box box : card.series()) {
-      final String metric = box.primaryMetric();
-      out.append(pad(box.kata(), KATA)).append(pad(box.seat(), SEAT)).append(pad(metric, METRIC));
-      final Team first = box.teams().get(0);
-      out.append(pad(summary(first.cells().get(metric).gap()) + n(first), SUMMARY_CELL));
-      box.teams().stream()
-          .skip(1)
+    out.append("Each run against run 1, the baseline, seat by seat (±95% CI, * CI excludes 0)\n");
+    runs(out, card);
+    card.progress().forEach(p -> out.append('\n').append(progress(p, card)));
+    return out.toString();
+  }
+
+  static String progress(final Progress progress, final Scorecard card) {
+    final StringBuilder out = new StringBuilder();
+    final Progress.Overall overall = progress.overall();
+    out.append(String.format("run %d - run 1: ", progress.run() + 1))
+        .append(card.runs().get(progress.run()).label())
+        .append('\n')
+        .append("  mean over kata seats, in % of the TUV or production on the board\n")
+        .append(pad("  round", ROUND))
+        .append(pad("TUV", PROGRESS_CELL))
+        .append(pad("production", PROGRESS_CELL))
+        .append("seats\n");
+    final List<Progress.PooledRound> tuv = overall.rounds().getOrDefault("tuv", List.of());
+    final Map<Integer, Progress.Pooled> income =
+        overall.rounds().getOrDefault("income", List.of()).stream()
+            .collect(Collectors.toMap(Progress.PooledRound::round, Progress.PooledRound::pooled));
+    tuv.forEach(
+        r ->
+            out.append(pad("  " + r.round(), ROUND))
+                .append(pad(pooled(r.pooled()), PROGRESS_CELL))
+                .append(pad(pooled(income.get(r.round())), PROGRESS_CELL))
+                .append(r.pooled().seats())
+                .append('\n'));
+    out.append(pad("  trend", ROUND))
+        .append(pad(pooled(overall.trend().get("tuv")), PROGRESS_CELL))
+        .append(pad(pooled(overall.trend().get("income")), PROGRESS_CELL))
+        .append("gained per round\n")
+        .append(pad("  score", ROUND))
+        .append(pooled(overall.score()))
+        .append(" points of win rate, a game nobody won counting half\n\n");
+    out.append("  ")
+        .append(pad("kata", KATA))
+        .append(pad("seat", SEAT))
+        .append(pad("round", 6))
+        .append(pad("TUV", PROGRESS_CELL))
+        .append(pad("production", PROGRESS_CELL))
+        .append(pad("TUV/round", PROGRESS_CELL))
+        .append(pad("prod/round", PROGRESS_CELL))
+        .append(pad("score", SCORE))
+        .append("games\n");
+    progress.seats().forEach(seat -> seatRow(out, seat));
+    return out.toString();
+  }
+
+  /** Every round of every kata seat, where the summary shows one. */
+  private static String roundRows(final Progress progress) {
+    final StringBuilder out =
+        new StringBuilder(
+"""
+
+  by round
+""");
+    for (final Progress.Seat seat : progress.seats()) {
+      seat.rounds()
           .forEach(
-              team ->
-                  out.append(
-                      pad(
-                          difference(team.difference().get(metric))
-                              + separation(team.separatesAt().get(metric))
-                              + n(team),
-                          SUMMARY_CELL)));
-      out.append('\n');
+              (metric, rounds) -> {
+                out.append("  ")
+                    .append(pad(seat.kata(), KATA))
+                    .append(pad(seat.seat(), SEAT))
+                    .append(pad(metric, METRIC));
+                rounds.forEach(r -> out.append(pad(signed(r.difference()), PROGRESS_CELL)));
+                out.append('\n');
+              });
     }
     return out.toString();
+  }
+
+  private static void seatRow(final StringBuilder out, final Progress.Seat seat) {
+    final int last = seat.rounds().values().stream().mapToInt(List::size).max().orElse(0);
+    final int key = Math.min(Progress.KEY_ROUND, last);
+    out.append("  ")
+        .append(pad(seat.kata(), KATA))
+        .append(pad(seat.seat(), SEAT))
+        .append(pad(String.valueOf(key), 6));
+    Progress.METRICS.forEach(
+        m -> {
+          final List<Progress.Round> rounds = seat.rounds().get(m);
+          out.append(
+              pad(rounds == null ? "-" : signed(rounds.get(key - 1).difference()), PROGRESS_CELL));
+        });
+    Progress.METRICS.forEach(
+        m -> {
+          final Progress.Trend trend = seat.trend().get(m);
+          out.append(pad(trend == null ? "-" : signed(trend.difference()), PROGRESS_CELL));
+        });
+    out.append(pad(seat.score() == null ? "-" : scoreDifference(seat.score()), SCORE))
+        .append(seat.games())
+        .append(" vs ")
+        .append(seat.baselineGames())
+        .append('\n');
+  }
+
+  private static String pooled(@Nullable final Progress.Pooled pooled) {
+    return pooled == null ? "-" : signed(pooled.difference());
+  }
+
+  static String signed(final Difference d) {
+    if (d.mean() == null) {
+      return "-";
+    }
+    final String base =
+        String.format("%+.1f", d.mean()) + (d.ci() == null ? "" : String.format(" ±%.1f", d.ci()));
+    return d.excludesZero() ? base + " *" : base;
   }
 
   static String render(final Scorecard card) {
@@ -66,6 +168,7 @@ final class TerminalRenderer {
         .append(" * CI excludes 0, @t first turn it does;")
         .append(" score: win 1, loss 0, else ½)\n");
     runs(out, card);
+    card.progress().forEach(p -> out.append('\n').append(progress(p, card)).append(roundRows(p)));
     for (final Box box : card.series()) {
       out.append('\n').append(box(box));
     }

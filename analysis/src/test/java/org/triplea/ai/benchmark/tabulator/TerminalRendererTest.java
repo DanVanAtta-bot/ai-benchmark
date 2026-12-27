@@ -10,32 +10,28 @@ import org.triplea.ai.benchmark.tabulator.Stats.Summary;
 
 class TerminalRendererTest {
   @Test
-  void summaryIsOneRowPerSeatOnThePrimaryMetric() {
-    final Scorecard.Team first = team("Hard Beta @ aaaaaaa", 4, new Summary(4, 100.0, 10.0), null);
-    final Scorecard.Team second =
-        team("Hard Beta @ bbbbbbb", 5, new Summary(5, 130.0, 8.0), new Difference(30.0, 12.0));
+  void oneRunIsItsFinalGapPerSeatOnThePrimaryMetric() {
     final Scorecard card =
         new Scorecard(
             1,
-            List.of(
-                new Scorecard.RunInfo("a", "Hard Beta", "aaaaaaa111", "t0"),
-                new Scorecard.RunInfo("b", "Hard Beta", "bbbbbbb222", "t1")),
+            List.of(new Scorecard.RunInfo("a", "Hard Beta", "aaaaaaa111", "t0")),
+            List.of(),
             List.of(),
             List.of(
                 new Scorecard.Box(
                     "bw42v3-opener",
                     "Axis",
-                    "Hard",
+                    "Hard 16",
                     "tuv",
                     List.of("tuv", "income"),
-                    List.of(first, second),
+                    List.of(team("Hard Beta @ aaaaaaa", 4, new Summary(4, 100.0, 10.0), null)),
                     List.of())));
 
     final List<String> lines = TerminalRenderer.summary(card).lines().toList();
 
     assertThat(lines.get(lines.size() - 1))
         .startsWith("bw42v3-opener")
-        .contains("Axis", "tuv", "100.0 ±10.0  n=4", "30.0 ±12.0 *  n=5")
+        .contains("Axis", "tuv", "100.0 ±10.0  n=4")
         .doesNotContain("income");
   }
 

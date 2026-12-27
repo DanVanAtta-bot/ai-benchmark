@@ -16,7 +16,7 @@ import java.util.List;
  *
  * <p>Args: one or more of {@code <run dir>} or a file holding a run dir's path (the runner's {@code
  * LATEST}). One run is written into its own folder; several go into a new {@code compare-<stamp>}
- * folder beside the first.
+ * folder in the folder named by the {@code out} system property.
  */
 public final class TabulatorMain {
   private TabulatorMain() {}
@@ -35,7 +35,8 @@ public final class TabulatorMain {
       runs.add(RunData.read(dir));
     }
     final Scorecard card = new ScorecardBuilder(runs).build();
-    final Path out = dirs.size() == 1 ? dirs.get(0) : compareDir(dirs.get(0));
+    final Path out =
+        dirs.size() == 1 ? dirs.get(0) : compareDir(Path.of(System.getProperty("out")));
     Files.writeString(
         out.resolve("scorecard.json"),
         new GsonBuilder().serializeNulls().setPrettyPrinting().create().toJson(card));
@@ -46,8 +47,8 @@ public final class TabulatorMain {
     System.out.println("SCORECARD " + out.resolve("scorecard.html"));
   }
 
-  private static Path compareDir(final Path first) throws IOException {
+  private static Path compareDir(final Path parent) throws IOException {
     final String stamp = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss").format(LocalDateTime.now());
-    return Files.createDirectories(first.toAbsolutePath().getParent().resolve("compare-" + stamp));
+    return Files.createDirectories(parent.resolve("compare-" + stamp));
   }
 }

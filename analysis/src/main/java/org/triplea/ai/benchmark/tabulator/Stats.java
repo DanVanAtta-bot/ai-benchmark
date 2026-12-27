@@ -22,6 +22,11 @@ final class Stats {
     boolean excludesZero() {
       return mean != null && ci != null && Math.abs(mean) > ci;
     }
+
+    Difference times(final double factor) {
+      return new Difference(
+          mean == null ? null : mean * factor, ci == null ? null : ci * Math.abs(factor));
+    }
   }
 
   static Summary summarize(final Collection<Double> values) {
@@ -53,6 +58,14 @@ final class Stats {
     }
     final double df = (va + vb) * (va + vb) / (va * va / (a.size() - 1) + vb * vb / (b.size() - 1));
     return new Difference(diff, tCritical(df) * se);
+  }
+
+  /** The mean of independent differences that all have a CI, each weighing the same. */
+  static Difference meanOf(final Collection<Difference> differences) {
+    final int n = differences.size();
+    return new Difference(
+        differences.stream().mapToDouble(Difference::mean).sum() / n,
+        Math.sqrt(differences.stream().mapToDouble(d -> d.ci() * d.ci()).sum()) / n);
   }
 
   private static double tCritical(final double degreesOfFreedom) {

@@ -107,6 +107,12 @@ final class HtmlRenderer {
                 out.append("<div class=\"muted\"><b>Warning:</b> ")
                     .append(esc(w))
                     .append("</div>"));
+    card.progress()
+        .forEach(
+            p ->
+                out.append("<pre>")
+                    .append(esc(TerminalRenderer.progress(p, card)))
+                    .append("</pre>"));
     card.series().forEach(box -> out.append(box(box)));
     out.append("<div id=\"tip\"></div><script>")
         .append(SCRIPT)

@@ -22,6 +22,8 @@ out := clean(justfile_directory() / "build")
 builds := out / "builds"
 baseline_arg := if baseline == "" { "" } else { canonicalize(baseline) }
 play_command := if build == "" { gradle + " :runner:runBenchmark '-Pai=" + ai + "' '-Pkata=" + kata + "' -Pworkers=" + workers + " -Pminutes=" + minutes + " -Pthorough=" + thorough + " -Pheap=" + heap + " '-Pbaseline=" + baseline_arg + "'" } else { "java -Xmx" + heap + " -Dai.benchmark.build=" + builds / build + " -cp '" + builds / build / "lib/*' org.triplea.ai.benchmark.runner.BenchmarkMain --kata-dir " + justfile_directory() / "kata" + " --out " + out + " --ai '" + ai + "' --kata '" + kata + "' --workers " + workers + " --minutes " + minutes + " --thorough " + thorough + " --baseline '" + baseline_arg + "'" }
+# Hard 16 against itself: how each seat goes when both sides play the same AI
+standard := justfile_directory() / "results/baselines/hard-16"
 # One run at a time on this box: a second waits for the first. Held until the recipe's shell exits
 lock := out / ".run.lock"
 take_lock := "mkdir -p '" + out + "'; exec 9>'" + lock + "'; flock -n 9 || { echo 'WAITING for another benchmark run to finish (" + lock + ")' >&2; flock 9; }"
@@ -37,13 +39,15 @@ launch_action := "game-app/game-core/src/main/java/games/strategy/engine/framewo
 help:
     @just --list
 
-# Play {{ai}} on the kata matching {{kata}}, then print the scorecard; "*" skips "_" kata
+# Play {{ai}} on the kata matching {{kata}}, then compare it with the standard baseline; "*" skips "_" kata
 run:
     #!/usr/bin/env bash
     set -euo pipefail
     {{take_lock}}
     {{play_command}}
-    {{gradle}} :analysis:tabulate
+    dirs=$(<'{{out}}/LATEST')
+    [ ! -d '{{standard}}' ] || dirs='{{standard}}',$dirs
+    {{gradle}} :analysis:tabulate "-PrunDirs=$dirs"
 
 # Play without tabulating or locking: the caller holds the run lock
 [private]
@@ -103,11 +107,26 @@ list:
 tabulate +dirs:
     @{{gradle}} :analysis:tabulate "-PrunDirs=$(realpath {{dirs}} | paste -sd,)"
 
-# Copy a run from build/ into results/baselines/<name>, without logs; refuses a dirty run
+# Where every AI stands: each stored run that played against Hard 16, compared with the standard baseline
+standings:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    dirs='{{standard}}'
+    for run in '{{justfile_directory()}}'/results/baselines/*/run.json; do
+      dir=$(dirname "$run")
+      [ "$dir" = '{{standard}}' ] || ! grep -q '"reference_ai": "Hard 16"' "$run" || dirs+=,$dir
+    done
+    {{gradle}} :analysis:tabulate "-PrunDirs=$dirs"
+
+# Load every stored and local run into build/benchmarks.db (SQLite); with a query, print its rows
+db query="":
+    @{{gradle}} :analysis:database "-Pquery={{query}}"
+
+# Copy a run from build/ into results/baselines/<name>, without logs or steps; refuses a dirty run
 keep run name:
     @if grep -Eq '"(git|benchmark)_dirty": true' "{{run}}/run.json"; then echo "dirty run, not kept" >&2; exit 1; fi
     @mkdir -p "results/baselines/{{name}}"
-    @for f in run.json games.jsonl snapshots.jsonl scorecard.json steps.jsonl; do [ ! -f "{{run}}/$f" ] || cp "{{run}}/$f" "results/baselines/{{name}}/"; done
+    @cp "{{run}}"/{run.json,games.jsonl,snapshots.jsonl} "results/baselines/{{name}}/"
 
 # Open a kata's start file (map XML or save) in the TripleA client
 open name:

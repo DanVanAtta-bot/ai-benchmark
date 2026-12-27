@@ -7,7 +7,9 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.stream.Collectors;
 
 /**
@@ -72,6 +74,31 @@ record RunData(
     return snapshots.stream()
         .filter(s -> !s.get("last").getAsBoolean() && ids.contains(s.get("game").getAsString()))
         .toList();
+  }
+
+  /**
+   * Each finished game's last snapshot of every round, by round counted from 1 at the kata's first
+   * round.
+   */
+  List<TreeMap<Integer, JsonObject>> roundEnds(final List<JsonObject> seatGames) {
+    final Set<String> ids = finishedIds(seatGames);
+    final Map<String, List<JsonObject>> byGame =
+        snapshots.stream()
+            .filter(s -> ids.contains(s.get("game").getAsString()))
+            .collect(Collectors.groupingBy(s -> s.get("game").getAsString()));
+    return byGame.values().stream().map(RunData::byRound).toList();
+  }
+
+  private static TreeMap<Integer, JsonObject> byRound(final List<JsonObject> gameSnapshots) {
+    final int before =
+        gameSnapshots.stream().mapToInt(s -> s.get("round").getAsInt()).min().orElseThrow() - 1;
+    return gameSnapshots.stream()
+        .collect(
+            Collectors.toMap(
+                s -> s.get("round").getAsInt() - before,
+                s -> s,
+                (a, b) -> a.get("turn_index").getAsInt() > b.get("turn_index").getAsInt() ? a : b,
+                TreeMap::new));
   }
 
   /** Step records of the finished games. */
