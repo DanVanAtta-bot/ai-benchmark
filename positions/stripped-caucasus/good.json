@@ -1,0 +1,24 @@
+{
+  "purchase": {
+    "artillery": 3,
+    "infantry": 6
+  },
+  "place": [
+    {
+      "territory": "Caucasus",
+      "units": {
+        "infantry": 3,
+        "artillery": 1
+      }
+    },
+    {
+      "territory": "Russia",
+      "units": {
+        "infantry": 3,
+        "artillery": 2
+      }
+    }
+  ],
+  "combatMoves": [],
+  "nonCombatMoves": []
+}

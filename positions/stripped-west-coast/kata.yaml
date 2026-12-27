@@ -1,0 +1,7 @@
+description: The whole US west coast garrison left for Canada and three Japanese units took the factory (LHTR self-play, round 8)
+start: {map: ../../kata/lhtr/lhtr.xml, human: position.jsonl@8@Americans}
+seats: [Allies]
+reference_ai: Hard
+scripts: [{player: Japanese, round: 9, file: strike.json}]
+goal: {Americans: [Western United States]}
+limits: {rounds: 9, stop_after: Japanese, min_games: 10, max_games: 10}

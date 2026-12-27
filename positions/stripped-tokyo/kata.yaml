@@ -1,0 +1,7 @@
+description: Japan spent everything on battleships and shipped out Tokyo's garrison; two US infantry took the capital (WW2v3 1941 human game, round 3)
+start: {map: ../../kata/ww2v3-1941/WW2v3-1941.xml, human: position.jsonl@3@Japanese}
+seats: [Axis]
+reference_ai: Hard
+scripts: [{player: Americans, round: 3, file: strike.json}]
+goal: {Japanese: [Japan]}
+limits: {rounds: 3, stop_after: Americans, min_games: 10, max_games: 10}

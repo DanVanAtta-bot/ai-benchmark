@@ -1,0 +1,71 @@
+{
+  "combatMoves": [
+    {
+      "from": "Eastern Europe",
+      "route": [
+        "Eastern Europe",
+        "Ukraine S.S.R.",
+        "Caucasus"
+      ],
+      "units": {
+        "fighter": 4
+      }
+    },
+    {
+      "from": "Germany",
+      "route": [
+        "Germany",
+        "Eastern Europe",
+        "Ukraine S.S.R.",
+        "Caucasus"
+      ],
+      "units": {
+        "bomber": 1
+      }
+    },
+    {
+      "from": "16 Sea Zone",
+      "route": [
+        "16 Sea Zone",
+        "14 Sea Zone"
+      ],
+      "units": {
+        "transport": 1
+      }
+    },
+    {
+      "from": "Southern Europe",
+      "route": [
+        "Southern Europe",
+        "14 Sea Zone"
+      ],
+      "units": {
+        "armour": 1,
+        "infantry": 1
+      }
+    },
+    {
+      "from": "14 Sea Zone",
+      "route": [
+        "14 Sea Zone",
+        "16 Sea Zone"
+      ],
+      "units": {
+        "armour": 1,
+        "infantry": 1,
+        "transport": 1
+      }
+    },
+    {
+      "from": "16 Sea Zone",
+      "route": [
+        "16 Sea Zone",
+        "Caucasus"
+      ],
+      "units": {
+        "armour": 1,
+        "infantry": 1
+      }
+    }
+  ]
+}

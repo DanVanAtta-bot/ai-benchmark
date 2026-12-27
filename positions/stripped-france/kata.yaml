@@ -1,0 +1,7 @@
+description: Germany's tanks and infantry left France and nine British units landed (WW2v3 1941 self-play, round 6)
+start: {map: ../../kata/ww2v3-1941/WW2v3-1941.xml, human: position.jsonl@6@Germans}
+seats: [Axis]
+reference_ai: Hard
+scripts: [{player: British, round: 6, file: strike.json}]
+goal: {Germans: [France]}
+limits: {rounds: 6, stop_after: British, min_games: 10, max_games: 10}

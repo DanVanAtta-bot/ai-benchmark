@@ -1,0 +1,36 @@
+{
+  "combatMoves": [
+    {
+      "from": "Midway Island",
+      "route": [
+        "Midway Island",
+        "SZ 88 Pacific"
+      ],
+      "units": {
+        "infantry": 2
+      }
+    },
+    {
+      "from": "SZ 88 Pacific",
+      "route": [
+        "SZ 88 Pacific",
+        "SZ 87 West Pacific",
+        "SZ 80 Northwest Pacific"
+      ],
+      "units": {
+        "infantry": 2,
+        "transport": 1
+      }
+    },
+    {
+      "from": "SZ 80 Northwest Pacific",
+      "route": [
+        "SZ 80 Northwest Pacific",
+        "Northern Japan"
+      ],
+      "units": {
+        "infantry": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "purchase": {
+    "artillery": 3,
+    "infantry": 6
+  },
+  "place": [
+    {
+      "territory": "Caucasus",
+      "units": {
+        "infantry": 3,
+        "artillery": 1
+      }
+    },
+    {
+      "territory": "Russia",
+      "units": {
+        "infantry": 3,
+        "artillery": 2
+      }
+    }
+  ],
+  "combatMoves": [
+    {
+      "from": "Caucasus",
+      "route": [
+        "Caucasus",
+        "Ukraine S.S.R."
+      ],
+      "units": {
+        "infantry": 4
+      }
+    },
+    {
+      "from": "Caucasus",
+      "route": [
+        "Caucasus",
+        "Persia",
+        "India"
+      ],
+      "units": {
+        "armour": 2
+      }
+    }
+  ],
+  "nonCombatMoves": [
+    {
+      "from": "Caucasus",
+      "route": [
+        "Caucasus",
+        "Russia"
+      ],
+      "units": {
+        "armour": 1,
+        "artillery": 3,
+        "infantry": 2
+      }
+    },
+    {
+      "from": "Caucasus",
+      "route": [
+        "Caucasus",
+        "West Russia"
+      ],
+      "units": {
+        "infantry": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "purchase": {
+    "battleship": 2
+  },
+  "place": [
+    {
+      "territory": "62 Sea Zone",
+      "units": {
+        "battleship": 2
+      }
+    }
+  ],
+  "combatMoves": [
+    {
+      "from": "Japan",
+      "route": [
+        "Japan",
+        "62 Sea Zone",
+        "Buryatia S.S.R."
+      ],
+      "units": {
+        "fighter": 1
+      }
+    },
+    {
+      "from": "Japan",
+      "route": [
+        "Japan",
+        "62 Sea Zone"
+      ],
+      "units": {
+        "infantry": 1,
+        "artillery": 1
+      }
+    },
+    {
+      "from": "Japan",
+      "route": [
+        "Japan",
+        "62 Sea Zone"
+      ],
+      "units": {
+        "artillery": 1
+      }
+    }
+  ],
+  "nonCombatMoves": []
+}

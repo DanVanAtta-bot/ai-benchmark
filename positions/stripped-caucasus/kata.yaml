@@ -1,0 +1,7 @@
+description: Russia's Caucasus stack split four ways and German planes with two landed units took the factory (Revised self-play, round 3)
+start: {map: ww2v2.xml, human: position.jsonl@3@Russians}
+seats: [Allies]
+reference_ai: Hard
+scripts: [{player: Germans, round: 3, file: strike.json}]
+goal: {Russians: [Caucasus]}
+limits: {rounds: 3, stop_after: Germans, min_games: 10, max_games: 10}

@@ -1,0 +1,25 @@
+{
+  "purchase": {
+    "aaGun": 1,
+    "artillery": 1,
+    "infantry": 12
+  },
+  "place": [
+    {
+      "territory": "France",
+      "units": {
+        "infantry": 4,
+        "aaGun": 1,
+        "artillery": 1
+      }
+    },
+    {
+      "territory": "Germany",
+      "units": {
+        "infantry": 8
+      }
+    }
+  ],
+  "combatMoves": [],
+  "nonCombatMoves": []
+}

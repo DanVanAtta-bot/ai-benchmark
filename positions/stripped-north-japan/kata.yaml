@@ -1,0 +1,7 @@
+description: Northern Japan's garrison left on round 1 and two US infantry from Midway took it (Big World 1942 v3 self-play)
+start: {map: ../../kata/bw42v3-opener/Big_World_1942_v3rules.xml, human: position.jsonl@1@Japanese}
+seats: [Axis]
+reference_ai: Hard
+scripts: [{player: Americans, round: 1, file: strike.json}]
+goal: {Japanese: [Northern Japan]}
+limits: {rounds: 1, stop_after: Americans, min_games: 10, max_games: 10}

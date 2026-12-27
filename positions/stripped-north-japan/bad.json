@@ -1,0 +1,50 @@
+{
+  "purchase": {
+    "armour": 1,
+    "bomber": 1,
+    "factory": 1,
+    "infantry": 2,
+    "marine": 1
+  },
+  "place": [
+    {
+      "territory": "Chosen",
+      "units": {
+        "infantry": 1,
+        "armour": 1
+      }
+    },
+    {
+      "territory": "Southern Japan",
+      "units": {
+        "bomber": 1,
+        "marine": 1
+      }
+    },
+    {
+      "territory": "Northern Japan",
+      "units": {
+        "infantry": 1
+      }
+    },
+    {
+      "territory": "Shantung",
+      "units": {
+        "factory": 1
+      }
+    }
+  ],
+  "combatMoves": [],
+  "nonCombatMoves": [
+    {
+      "from": "Northern Japan",
+      "route": [
+        "Northern Japan",
+        "Southern Japan"
+      ],
+      "units": {
+        "infantry": 4
+      }
+    }
+  ]
+}

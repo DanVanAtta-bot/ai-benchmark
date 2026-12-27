@@ -1,0 +1,138 @@
+{
+  "combatMoves": [
+    {
+      "from": "United Kingdom",
+      "route": [
+        "United Kingdom",
+        "3 Sea Zone"
+      ],
+      "units": {
+        "infantry": 2
+      }
+    },
+    {
+      "from": "3 Sea Zone",
+      "route": [
+        "3 Sea Zone",
+        "6 Sea Zone",
+        "7 Sea Zone"
+      ],
+      "units": {
+        "infantry": 2,
+        "transport": 1
+      }
+    },
+    {
+      "from": "Norway",
+      "route": [
+        "Norway",
+        "3 Sea Zone"
+      ],
+      "units": {
+        "armour": 1,
+        "infantry": 2
+      }
+    },
+    {
+      "from": "3 Sea Zone",
+      "route": [
+        "3 Sea Zone",
+        "6 Sea Zone",
+        "7 Sea Zone"
+      ],
+      "units": {
+        "armour": 1,
+        "infantry": 2,
+        "transport": 2
+      }
+    },
+    {
+      "from": "Norway",
+      "route": [
+        "Norway",
+        "3 Sea Zone"
+      ],
+      "units": {
+        "infantry": 1
+      }
+    },
+    {
+      "from": "United Kingdom",
+      "route": [
+        "United Kingdom",
+        "3 Sea Zone"
+      ],
+      "units": {
+        "artillery": 1
+      }
+    },
+    {
+      "from": "3 Sea Zone",
+      "route": [
+        "3 Sea Zone",
+        "6 Sea Zone",
+        "7 Sea Zone"
+      ],
+      "units": {
+        "artillery": 1,
+        "infantry": 1,
+        "transport": 1
+      }
+    },
+    {
+      "from": "Eastern Canada",
+      "route": [
+        "Eastern Canada",
+        "1 Sea Zone"
+      ],
+      "units": {
+        "armour": 1
+      }
+    },
+    {
+      "from": "1 Sea Zone",
+      "route": [
+        "1 Sea Zone",
+        "8 Sea Zone"
+      ],
+      "units": {
+        "armour": 1,
+        "transport": 1
+      }
+    },
+    {
+      "from": "United Kingdom",
+      "route": [
+        "United Kingdom",
+        "8 Sea Zone"
+      ],
+      "units": {
+        "infantry": 1
+      }
+    },
+    {
+      "from": "8 Sea Zone",
+      "route": [
+        "8 Sea Zone",
+        "7 Sea Zone"
+      ],
+      "units": {
+        "armour": 1,
+        "infantry": 1,
+        "transport": 1
+      }
+    },
+    {
+      "from": "7 Sea Zone",
+      "route": [
+        "7 Sea Zone",
+        "France"
+      ],
+      "units": {
+        "infantry": 6,
+        "artillery": 1,
+        "armour": 2
+      }
+    }
+  ]
+}

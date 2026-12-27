@@ -152,15 +152,21 @@ public final class KataParser {
     if (answer.isEmpty()) {
       return scripts;
     }
-    final Kata.Position position = start.position();
-    if (position == null) {
-      throw new IllegalArgumentException("an answer needs a start.position");
+    final Kata.Script turn;
+    if (start.position() != null) {
+      turn = answerTurn(kataDir, start.position().player(), start.position().round());
+    } else if (start.human() != null) {
+      turn = answerTurn(kataDir, start.human().player(), start.human().round());
+    } else {
+      throw new IllegalArgumentException("an answer needs a start.position or start.human");
     }
     final List<Kata.Script> all = new ArrayList<>(scripts);
-    all.add(
-        new Kata.Script(
-            position.player(), position.round(), inside(kataDir, answer + ".json", "answer")));
+    all.add(turn);
     return List.copyOf(all);
+  }
+
+  private Kata.Script answerTurn(final Path kataDir, final String player, final int round) {
+    return new Kata.Script(player, round, inside(kataDir, answer + ".json", "answer"));
   }
 
   /** Territories by the player who must own them when the game stops. */
@@ -201,10 +207,12 @@ public final class KataParser {
       throw new IllegalArgumentException("start needs exactly one of map or save");
     }
     final String key = map ? "map" : "save";
-    // A hand-made position may share another kata's map file.
+    // Positions on the same map share its file.
     final Path file =
         inside(
-            start.containsKey("position") ? kataDir.resolve("../..") : kataDir,
+            start.containsKey("position") || start.containsKey("human")
+                ? kataDir.resolve("../..")
+                : kataDir,
             kataDir,
             start.get(key),
             "start." + key);

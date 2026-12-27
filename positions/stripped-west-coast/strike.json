@@ -1,0 +1,50 @@
+{
+  "combatMoves": [
+    {
+      "from": "Alaska",
+      "route": [
+        "Alaska",
+        "63 Sea Zone"
+      ],
+      "units": {
+        "armour": 1,
+        "infantry": 2
+      }
+    },
+    {
+      "from": "63 Sea Zone",
+      "route": [
+        "63 Sea Zone",
+        "56 Sea Zone",
+        "55 Sea Zone"
+      ],
+      "units": {
+        "battleship": 2
+      }
+    },
+    {
+      "from": "63 Sea Zone",
+      "route": [
+        "63 Sea Zone",
+        "56 Sea Zone",
+        "55 Sea Zone"
+      ],
+      "units": {
+        "transport": 2,
+        "armour": 1,
+        "infantry": 2
+      }
+    },
+    {
+      "from": "55 Sea Zone",
+      "route": [
+        "55 Sea Zone",
+        "Western United States"
+      ],
+      "units": {
+        "armour": 1,
+        "infantry": 2
+      }
+    }
+  ]
+}
