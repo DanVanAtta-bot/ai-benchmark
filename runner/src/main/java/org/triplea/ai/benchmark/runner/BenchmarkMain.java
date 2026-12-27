@@ -4,12 +4,14 @@ import com.google.gson.GsonBuilder;
 import games.strategy.engine.data.GameData;
 import games.strategy.engine.data.GamePlayer;
 import games.strategy.engine.data.GameStep;
+import games.strategy.engine.framework.GameDataManager;
 import games.strategy.engine.framework.ServerGame;
 import games.strategy.engine.framework.startup.ui.PlayerTypes;
 import games.strategy.triplea.delegate.AbstractEndTurnDelegate;
 import games.strategy.triplea.delegate.BidPlaceDelegate;
 import games.strategy.triplea.delegate.BidPurchaseDelegate;
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.lang.management.ManagementFactory;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -173,6 +175,17 @@ public final class BenchmarkMain {
     return kata.name() + "/" + seat + "/" + pair;
   }
 
+  /** Saves the finished game to {@code saves/}; its history holds every move. */
+  private static void save(final GameData data, final Path runDir, final String gameId) {
+    final Path file = runDir.resolve("saves").resolve(gameId.replace('/', '-') + ".tsvg");
+    try {
+      Files.createDirectories(file.getParent());
+      GameDataManager.saveGame(Files.newOutputStream(file), data);
+    } catch (final IOException e) {
+      throw new UncheckedIOException(e);
+    }
+  }
+
   /** Plays one game, writing its snapshots, and returns its {@code games.jsonl} record. */
   private static Map<String, Object> playOne(
       final Kata kata, final String seat, final String seatAi, final int pair, final Sinks sinks) {
@@ -240,6 +253,9 @@ public final class BenchmarkMain {
                   snapshot.put("last", last);
                   snapshot.put("metrics", measure(state, sides, metrics));
                   sinks.snapshots().write(snapshot);
+                  if (last) {
+                    save(state, sinks.runDir(), gameId);
+                  }
                 }
               });
       record.put("status", outcome.status().name().toLowerCase());

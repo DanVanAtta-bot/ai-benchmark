@@ -235,9 +235,12 @@ The runner never analyses; the tabulator reads only these files.
   (whose turn ended; null on the last record), `turn_index`, `last`, and
   `metrics`: `{<id>: {seat, enemy, gap}}`.
 
+The run folder also has `saves/`: every finished game (about 160 KB each), to open in the client
+and step through its history.
+
 ## Keeping results
 
-`just keep <run> <name>` copies a clean run, minus `logs/` and `steps.jsonl`, to
+`just keep <run> <name>` copies a clean run, minus `logs/`, `saves/` and `steps.jsonl`, to
 `results/baselines/<name>/`; commit those and pass one as `baseline=`. `results/experiments/` is
 ignored scratch space. Without `steps.jsonl`, a comparison with a stored baseline has no territory
 tallies; the run's own scorecard does. Push a baseline only when its `git_sha` is on a triplea remote.
