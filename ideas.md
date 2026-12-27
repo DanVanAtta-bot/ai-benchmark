@@ -54,7 +54,7 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 | Idea | From | Status |
 |---|---|---|
 | At least one artillery in an infantry stack; eg 3 infantry become 1 artillery and 1 tank | Dan, Dec 27 | **building**, branch `proto/arty` |
-| A support fighter for powers with a land front, to make trades cheaper | Dan, Dec 27 | **building**, branch `proto/fighter` |
+| A support fighter for powers with a land front, to make trades cheaper | Dan, Dec 27 | **built**, branch `proto/fighter` 6aca45d6c2: buys one when it owns none, the capital holds and enemy land units are within 3 territories |
 | Count the attack bonus artillery gives when upgrading infantry with spare PUs | code reading, Dec 27 | **idea**, partly covered by the artillery branch |
 | Place the artillery where it can join next turn's attack, the tank further back | Dan, Dec 27 | **idea** |
 
