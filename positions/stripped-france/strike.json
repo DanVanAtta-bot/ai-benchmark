@@ -11,18 +11,6 @@
       }
     },
     {
-      "from": "3 Sea Zone",
-      "route": [
-        "3 Sea Zone",
-        "6 Sea Zone",
-        "7 Sea Zone"
-      ],
-      "units": {
-        "infantry": 2,
-        "transport": 1
-      }
-    },
-    {
       "from": "Norway",
       "route": [
         "Norway",
@@ -31,19 +19,6 @@
       "units": {
         "armour": 1,
         "infantry": 2
-      }
-    },
-    {
-      "from": "3 Sea Zone",
-      "route": [
-        "3 Sea Zone",
-        "6 Sea Zone",
-        "7 Sea Zone"
-      ],
-      "units": {
-        "armour": 1,
-        "infantry": 2,
-        "transport": 2
       }
     },
     {
@@ -74,9 +49,10 @@
         "7 Sea Zone"
       ],
       "units": {
-        "artillery": 1,
-        "infantry": 1,
-        "transport": 1
+        "infantry": 5,
+        "transport": 4,
+        "armour": 1,
+        "artillery": 1
       }
     },
     {

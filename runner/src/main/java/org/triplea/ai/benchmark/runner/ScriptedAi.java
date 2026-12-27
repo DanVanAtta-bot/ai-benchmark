@@ -174,9 +174,8 @@ final class ScriptedAi extends ProAi {
           TransportUtils.mapTransportsToLoad(
               units,
               route.get().getEnd().getUnitCollection().getMatches(Matches.unitIsOwnedBy(player)));
-    } else if (route.get().isSeaUnload()) {
-      transports = TransportUtils.mapTransportsAlreadyLoaded(units, from.getUnits());
     } else {
+      // Only a load names its transports: the engine wants them where the move ends.
       transports = Map.of();
     }
     record(

@@ -3,8 +3,12 @@ package org.triplea.ai.benchmark.runner;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import games.strategy.engine.data.GameData;
+import games.strategy.engine.data.GamePlayer;
+import games.strategy.engine.data.GameStep;
 import games.strategy.engine.data.Unit;
 import java.nio.file.Path;
+import java.time.Duration;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.BeforeAll;
@@ -16,6 +20,20 @@ import org.triplea.ai.benchmark.metrics.Metrics;
 /** Loads the hand-made positions on the real maps, so a typo in one fails here and not in a run. */
 class PositionsTest {
   private static final Path POSITIONS = Path.of("../positions").toAbsolutePath().normalize();
+
+  private static final GameDriver.TurnListener NO_LISTENER =
+      new GameDriver.TurnListener() {
+        @Override
+        public void onSnapshot(
+            final GameData data,
+            final int round,
+            final GamePlayer player,
+            final int turnIndex,
+            final boolean last) {}
+
+        @Override
+        public void onStep(final GameData data, final int round, final GameStep step) {}
+      };
 
   @BeforeAll
   static void startEngine() throws Exception {
@@ -58,6 +76,27 @@ class PositionsTest {
     assertThat(Goal.met(kata.goal(), data)).isTrue();
     assertThat(Goal.met(Map.of("Americans", List.of("Japan")), data)).isFalse();
     game.stopGame();
+  }
+
+  @Test
+  void aScriptLandsUnitsFromTheSea() {
+    final Kata kata = catalog("good").named("land-from-sea");
+    final GameData data = HeadlessEngine.load(kata);
+    final List<ScriptedAi> scripted = new ArrayList<>();
+    final var hard = AiRegistry.type("Hard");
+    final var good = Map.of(1, KataScript.read(kata.scripts().get(0).file()));
+    final var game =
+        HeadlessEngine.newGame(
+            data,
+            List.of(),
+            hard,
+            hard,
+            Map.of("Americans", AiRegistry.scripted("Hard", good, scripted::add)));
+    StartPosition.of(kata.start().position()).apply(game);
+
+    GameDriver.play(game, 1, Duration.ofMinutes(2), "Americans", NO_LISTENER);
+
+    assertThat(scripted.get(0).log()).hasSize(1).noneMatch(line -> line.contains("FAILED"));
   }
 
   private static KataCatalog catalog(final String answer) {

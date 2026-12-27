@@ -34,7 +34,30 @@
       }
     }
   ],
-  "combatMoves": [],
+  "combatMoves": [
+    {
+      "from": "SZ 87 West Pacific",
+      "route": [
+        "SZ 87 West Pacific",
+        "SZ 94 Pacific",
+        "SZ 100 Pacific"
+      ],
+      "units": {
+        "fighter": 1,
+        "submarine": 1
+      }
+    },
+    {
+      "from": "SZ 80 Northwest Pacific",
+      "route": [
+        "SZ 80 Northwest Pacific",
+        "SZ 74 Sea of Japan"
+      ],
+      "units": {
+        "transport": 1
+      }
+    }
+  ],
   "nonCombatMoves": [
     {
       "from": "Northern Japan",
@@ -44,6 +67,28 @@
       ],
       "units": {
         "infantry": 4
+      }
+    },
+    {
+      "from": "SZ 87 West Pacific",
+      "route": [
+        "SZ 87 West Pacific",
+        "SZ 80 Northwest Pacific",
+        "SZ 74 Sea of Japan"
+      ],
+      "units": {
+        "carrier": 1
+      }
+    },
+    {
+      "from": "SZ 87 West Pacific",
+      "route": [
+        "SZ 87 West Pacific",
+        "SZ 80 Northwest Pacific",
+        "SZ 75 Sea of Okhotsk"
+      ],
+      "units": {
+        "battleship": 1
       }
     }
   ]
