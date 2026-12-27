@@ -4,6 +4,9 @@ Every idea for how Hard Beta could play better, so none is lost between sessions
 moment it comes up, with who suggested it. Change its status when it is built, measured or dropped,
 with the numbers; never delete a row, since a rejected idea with its reason is worth keeping.
 
+`ideas-october.md` lists the 115 ideas of October 2026, with what each scored and whether it shipped.
+Check it before building something: it may have been tried.
+
 Status: **idea** (not built), **building**, **built** (where), **measured** (result against Hard 16,
 judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 
@@ -43,6 +46,7 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 | Choose light or heavy when capturing, by whether the territory can be held | Dan, Dec 27 | **idea** |
 | Prefer attack sets that leave our factories out of reach next turn | Dan, Dec 27 | **idea** |
 | Don't leave lone tanks in front after a win | Dan, Dec 27 | **idea** |
+| Allow cheap trades again: Beta refuses an attack that captures under 65% of the time, even at 90% to win (1 infantry and a fighter against 1 infantry) | October's list and code reading, Dec 27 | **built**, branch `proto/trade`; first suspect for the gain lost between Oct 31 and Nov 8 (#15159) |
 | Look again at calling off an attack after one bad round (Russia R1, Baltic) | game review, Dec 27 | **idea**; retreats in round 1 were 2 of 20 games for Beta, 5 of 20 for Hard |
 
 ## Purchases
