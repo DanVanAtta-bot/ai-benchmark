@@ -10,6 +10,12 @@ import java.util.function.Consumer;
 
 /** The AIs a kata or the command line can name. Adding one is one more entry here. */
 public final class AiRegistry {
+  /**
+   * Hard as first released in version 16, from the hard16 module. It never changes, so a triplea
+   * commit can't strengthen both sides of a game at once and hide its own effect.
+   */
+  static final String FIXED_REFERENCE = "Hard 16";
+
   private static final Map<String, PlayerTypes.Type> TYPES = new LinkedHashMap<>();
 
   static {
@@ -20,6 +26,14 @@ public final class AiRegistry {
           @Override
           public Player newPlayerWithName(final String name) {
             return new ProAi(name, getLabel(), true);
+          }
+        });
+    TYPES.put(
+        FIXED_REFERENCE,
+        new PlayerTypes.Type(FIXED_REFERENCE + " (AI)") {
+          @Override
+          public Player newPlayerWithName(final String name) {
+            return new games.strategy.triplea.ai.pro16.ProAi(name, getLabel());
           }
         });
     TYPES.put("Fast", PlayerTypes.FAST_AI);

@@ -121,7 +121,7 @@ public final class KataParser {
         kataDir,
         start(kataDir, asMap(require(root, "start"), "start")),
         seats,
-        ai(root.getOrDefault("reference_ai", "Hard"), "reference_ai"),
+        ai(root.getOrDefault("reference_ai", AiRegistry.FIXED_REFERENCE), "reference_ai"),
         parsedLimits,
         primaryMetric,
         metrics,

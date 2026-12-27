@@ -10,7 +10,7 @@ import org.junit.jupiter.api.Test;
 
 class KataParserTest {
   private static final Path KATA_DIR = Path.of("/kata/tiny");
-  private final KataParser parser = new KataParser(List.of("Hard", "Fast"), List.of("tuv", "pus"));
+  private final KataParser parser = new KataParser(List.of("Hard 16", "Fast"), List.of("tuv", "pus"));
 
   @Test
   void minimalDescriptorGetsDefaults() {
@@ -26,7 +26,7 @@ class KataParserTest {
     assertThat(kata.name()).isEqualTo("tiny");
     assertThat(kata.start())
         .isEqualTo(new Kata.Start(Kata.StartKind.MAP, KATA_DIR.resolve("game.xml")));
-    assertThat(kata.referenceAi()).isEqualTo("Hard");
+    assertThat(kata.referenceAi()).isEqualTo("Hard 16");
     assertThat(kata.limits()).isEqualTo(new Kata.Limits(3, 3, 2, 20, 30, null));
     assertThat(kata.detail()).isFalse();
     assertThat(kata.metrics()).containsExactly("tuv", "pus");
@@ -234,7 +234,7 @@ class KataParserTest {
   @Test
   void thoroughParserPlaysTheThoroughRoundCap() {
     final KataParser thorough =
-        new KataParser(List.of("Hard", "Fast"), List.of("tuv", "pus"), true);
+        new KataParser(List.of("Hard 16", "Fast"), List.of("tuv", "pus"), true);
 
     final Kata kata =
         thorough.parse(

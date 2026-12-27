@@ -3,6 +3,7 @@ plugins {
 }
 
 dependencies {
+    implementation(project(":hard16"))
     implementation("triplea:game-core")
     implementation("triplea:java-extras")
     implementation(libs.sonatype.goodies.prefs)

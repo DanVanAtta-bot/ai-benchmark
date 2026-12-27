@@ -13,7 +13,7 @@ import org.junit.jupiter.api.io.TempDir;
 
 class EarlyStopTest {
   private static final Kata KATA =
-      new KataParser(List.of("Hard"), List.of("tuv"))
+      new KataParser(List.of("Hard 16"), List.of("tuv"))
           .parse(
               Path.of("/kata/k"),
               """

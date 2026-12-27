@@ -18,7 +18,7 @@ class KataCatalogTest {
       limits: {rounds: 3}
       """;
 
-  private final KataParser parser = new KataParser(List.of("Hard"), List.of("tuv"));
+  private final KataParser parser = new KataParser(List.of("Hard 16"), List.of("tuv"));
 
   @TempDir Path root;
 
