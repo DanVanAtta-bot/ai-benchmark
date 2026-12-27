@@ -85,7 +85,7 @@ WW2v3 1941 and 1942, where main scored -61 ±36 TUV.
 | Read what enemy factories build | Dan, Dec 27 | **measured** (3) |
 | Assume the enemy sends everything one way | Dan, Dec 26 | **dropped** (4) |
 | Buy only what arrives before the target falls | Dan, Dec 27 | **idea** (5) |
-| Count troops already aboard enemy transports | hand-made position, Dec 27 | **idea** (6) |
+| Count troops already aboard enemy transports | hand-made position, Dec 27 | **built**, triplea PR 15634 (6) |
 | Beta drops London for a Moscow attack it then drops too | hand-made position, Dec 27 | **idea** (7) |
 
 These were scored on 565 recorded games, as warnings only; no AI plays with them yet.
@@ -102,7 +102,8 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
    units go another way. Position: `moscow-in-two-turns`.
 6. A bug: `ProTerritoryManager` deletes a transport's landing options when it has nothing to load,
    which is also true of a full one. In `tokyo-loaded-fleet` Hard sees only the five planes, buys
-   nothing for Tokyo and loses it in 10 of 10 games; Hard Beta in 9.
+   nothing for Tokyo and loses it in 10 of 10 games; Hard Beta in 9. PR 15634 fixes the count; whether
+   Tokyo then holds is not measured yet.
 7. In `sealion-take` Hard Beta drops London at a 97% win chance while it plans to attack Moscow, and
    ends the turn with neither in 9 of 10 games. Hard takes London in 9. Cause not studied.
 
