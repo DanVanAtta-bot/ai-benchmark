@@ -86,10 +86,12 @@ final class TerminalRenderer {
     out.append(pad("  trend", ROUND))
         .append(pad(pooled(overall.trend().get("tuv")), PROGRESS_CELL))
         .append(pad(pooled(overall.trend().get("income")), PROGRESS_CELL))
-        .append("gained per round\n")
+        .append(seats(overall.trend().get("tuv")))
+        .append("  gained per round\n")
         .append(pad("  score", ROUND))
-        .append(pooled(overall.score()))
-        .append(" points of win rate, a game nobody won counting half\n\n");
+        .append(pad(pooled(overall.score()), 2 * PROGRESS_CELL))
+        .append(seats(overall.score()))
+        .append("  points of win rate, a game nobody won counting half\n\n");
     out.append("  ")
         .append(pad("kata", KATA))
         .append(pad("seat", SEAT))
@@ -154,6 +156,10 @@ final class TerminalRenderer {
 
   private static String pooled(@Nullable final Progress.Pooled pooled) {
     return pooled == null ? "-" : signed(pooled.difference());
+  }
+
+  private static int seats(@Nullable final Progress.Pooled pooled) {
+    return pooled == null ? 0 : pooled.seats();
   }
 
   static String signed(final Difference d) {

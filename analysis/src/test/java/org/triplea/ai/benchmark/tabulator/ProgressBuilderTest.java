@@ -46,13 +46,12 @@ class ProgressBuilderTest {
         ProgressBuilder.build(
             1,
             List.of(
-                seat(
-                    "small", 1, List.of(on(100, 0), on(100, 0)), List.of(on(100, 10), on(100, 10))),
+                seat("small", 1, List.of(on(100, 0), on(100, 0)), List.of(on(100, 9), on(100, 11))),
                 seat(
                     "big",
                     1,
                     List.of(on(1000, 0), on(1000, 0)),
-                    List.of(on(1000, -100), on(1000, -100)))));
+                    List.of(on(1000, -90), on(1000, -110)))));
 
     final Progress.Pooled first = progress.overall().rounds().get("tuv").get(0).pooled();
     assertThat(first.seats()).isEqualTo(2);

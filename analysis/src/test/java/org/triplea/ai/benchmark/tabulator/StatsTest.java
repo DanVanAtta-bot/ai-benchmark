@@ -50,4 +50,22 @@ class StatsTest {
     assertThat(Stats.difference(List.of(1.0), List.of(4.0, 6.0)))
         .isEqualTo(new Stats.Difference(4.0, null));
   }
+
+  @Test
+  void samplesThatDifferButDoNotVaryHaveNoInterval() {
+    assertThat(Stats.difference(List.of(0.5, 0.5), List.of(0.0, 0.0, 0.0)))
+        .isEqualTo(new Stats.Difference(-0.5, null));
+    assertThat(Stats.difference(List.of(2.0, 2.0), List.of(2.0, 2.0)).ci()).isZero();
+  }
+
+  @Test
+  void meanOfCombinesStandardErrorsNotHalfWidths() {
+    final Stats.Difference one = Stats.difference(List.of(1.0, 2.0, 3.0), List.of(4.0, 6.0, 8.0));
+
+    final Stats.Difference mean = Stats.meanOf(List.of(one, one));
+
+    // se = 1.2910 / sqrt(2) = 0.9129, df = 2 * 2.9412 = 5.8824 -> t = 2.4586
+    assertThat(mean.mean()).isEqualTo(4.0);
+    assertThat(mean.ci()).isCloseTo(2.2444, within(1e-3));
+  }
 }

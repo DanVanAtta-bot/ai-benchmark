@@ -11,8 +11,9 @@ import java.util.function.Consumer;
 /** The AIs a kata or the command line can name. Adding one is one more entry here. */
 public final class AiRegistry {
   /**
-   * Hard as first released in version 16, from the hard16 module. It never changes, so a triplea
-   * commit can't strengthen both sides of a game at once and hide its own effect.
+   * Hard as first released in version 16, from the hard16 module. Its own code never changes, so a
+   * change to the Pro AI can't strengthen both sides of a game at once and hide its own effect. The
+   * engine under it does change, the battle calculator included.
    */
   static final String FIXED_REFERENCE = "Hard 16";
 

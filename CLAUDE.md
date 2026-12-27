@@ -9,7 +9,8 @@ The question is never "did it win", since maps aren't balanced. It is: **in the 
 the same opponent, does it do better than another AI did?**
 
 1. **Same opponent.** Everything plays against `Hard 16`, the Hard AI of the first version 16
-   release, kept as is in `hard16/`. Never use `Hard` or `Hard Beta` as the reference to compare two
+   release, kept as is in `hard16/`. It still runs on the engine under test, so a change to the
+   battle calculator reaches both sides and shows less than it does. Never use `Hard` or `Hard Beta` as the reference to compare two
    triplea commits: both sides would get the change, and it cancels out.
 2. **Same seat.** Axis is compared with Axis and Allies with Allies, map by map.
    `results/baselines/hard-16` (Hard 16 against itself) says how each seat goes when both sides are
@@ -19,17 +20,19 @@ the same opponent, does it do better than another AI did?**
    than the baseline did. Round 3 already says a lot about who will win: over 130 LHTR and WW2v3
    1941 games of up to 20 rounds, its correlation with the result within a map and seat was 0.57 for
    TUV and 0.49 for production (at round 1, 0.33 and 0.18).
-4. **Win rate last.** Few games are decided within 8 rounds, so it needs far more games. Use
-   `thorough=true` when a result has to be confirmed by wins.
+4. **Win rate last.** Few games are decided within 8 rounds, so it needs far more games. To confirm
+   a result by wins, play both the AI and `Hard 16` with `thorough=true` and tabulate those two; the
+   stored baseline stops at 8 rounds.
 
 Before believing a difference:
 
-- Decide what you expect to move before the run, and look at that row. With 20 kata seats, about
-  one shows a `*` by luck. The mean over all seats is the verdict; a single seat is a lead to
-  replay with more games.
+- Decide what you expect to move before the run, and look at that row. In a column of
+  20 kata seats, about one shows a `*` by luck. The mean over the seats is the verdict; a single
+  seat is a lead to replay with more games. Only kata that play 3 rounds or more count in the round
+  3 mean and the trend, so check the `seats` column.
 - No `*` means "not shown", not "no effect". Say how wide the ± is: that is the smallest effect
-  the run could have seen. 20 games against 10 on four full-game seats gives ±2% of the board's TUV
-  at round 3; 3 or 4 games a seat gives about ±100 TUV, which shows nothing.
+  the run could have seen. A single full-game seat with 20 games against 10 has about ±50 TUV at
+  round 3, with 3 or 4 games ±100. Four seats of 20 against 10 together have ±2% of the board.
 - A `WARNING` about the reference AI means the runs can't be compared at all; about the round cap,
   that only the rounds both played can.
 

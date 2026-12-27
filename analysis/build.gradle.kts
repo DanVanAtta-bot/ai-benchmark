@@ -22,10 +22,10 @@ tasks.register<JavaExec>("tabulate") {
 
 tasks.register<JavaExec>("database") {
     group = "ai benchmark"
-    description = "Loads every stored and local run into build/benchmarks.db (-Pquery= prints a query's rows)."
+    description = "Loads every stored and local run into build/benchmarks.db (the environment variable query prints a query's rows)."
     classpath = sourceSets["main"].runtimeClasspath
     mainClass = "org.triplea.ai.benchmark.tabulator.RunDatabase"
     jvmArgs("--enable-native-access=ALL-UNNAMED")
-    systemProperty("query", providers.gradleProperty("query").getOrElse(""))
+    systemProperty("query", providers.environmentVariable("query").getOrElse(""))
     args("$outRoot/benchmarks.db", "$results/baselines", "$results/experiments", outRoot)
 }

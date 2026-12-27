@@ -35,7 +35,7 @@ just db "select * from runs"      # load every run into build/benchmarks.db, and
 ```
 
 `compare` clones each rev of `triplea` under `build/clones/<sha7>/` and freezes it as
-`<sha7>-<runner tree>`, reusing either when it exists, so a changed runner gets a new build; the
+`<sha7>-<runner tree>-<hard16 tree>`, reusing either when it exists, so a changed runner gets a new build; the
 other overrides apply to every run. It fetches `origin/<branch>` and `pr/<n>` first; a local branch
 is played as it stands, so a stale `main` counts newer commits of main as the PR's. It prints a
 `NOTE` when a rev lacks commits of the first one, since the difference then includes theirs.
@@ -239,7 +239,8 @@ The runner never analyses; the tabulator reads only these files.
 
 `just keep <run> <name>` copies a clean run, minus `logs/` and `steps.jsonl`, to
 `results/baselines/<name>/`; commit those and pass one as `baseline=`. `results/experiments/` is
-ignored scratch space. Push a baseline only when its `git_sha` is on a triplea remote.
+ignored scratch space. Without `steps.jsonl`, a comparison with a stored baseline has no territory
+tallies; the run's own scorecard does. Push a baseline only when its `git_sha` is on a triplea remote.
 
 `results/baselines/hard-16` is the standard baseline: Hard 16 against itself on every kata. `just
 run` compares each new run with it, and `just standings` every stored run played against Hard 16.
@@ -273,6 +274,10 @@ With several runs, the terminal and the top of each file show every later run ag
 - The mean over all kata seats, each weighing the same, in percent of the board (both sides' TUV or
   production in run 1 at that round), so a big map doesn't drown a small one.
 - `score`: win 1, loss 0, anything else ½, on the seats where any game was decided.
+
+Each line of the mean says how many kata seats it covers: a kata only counts in the rounds it plays,
+and a seat whose games don't vary at all in either run but differ is left out, since nothing says how
+sure that difference is.
 
 Below that are the box scores, one per kata seat with every metric. Cells are the mean gap at each
 game's final snapshot with a 95% Student-t CI; each run after the first gets a diff row, that run

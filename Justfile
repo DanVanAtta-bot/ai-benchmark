@@ -60,8 +60,8 @@ compare +revs:
     {{take_lock}}
     dirs=()
     base=''
-    runner=$(git -C '{{justfile_directory()}}' rev-parse --short=7 HEAD:runner)
-    [ -z "$(git -C '{{justfile_directory()}}' status --porcelain runner)" ] || runner+=-dirty
+    runner=$(git -C '{{justfile_directory()}}' rev-parse --short=7 HEAD:runner HEAD:hard16 | paste -sd-)
+    [ -z "$(git -C '{{justfile_directory()}}' status --porcelain runner hard16)" ] || runner+=-dirty
     for rev in {{revs}}; do
       if [[ $rev == pr/* ]]; then
         git -C '{{triplea}}' fetch -q origin "pull/${rev#pr/}/head"
@@ -115,14 +115,16 @@ standings:
       dir=$(dirname "$run")
       [ "$dir" = '{{standard}}' ] || ! grep -q '"reference_ai": "Hard 16"' "$run" || dirs+=,$dir
     done
+    [[ $dirs == *,* ]] || { echo "no stored run played against Hard 16 yet, besides the baseline" >&2; exit 1; }
     {{gradle}} :analysis:tabulate "-PrunDirs=$dirs"
 
 # Load every stored and local run into build/benchmarks.db (SQLite); with a query, print its rows
-db query="":
-    @{{gradle}} :analysis:database "-Pquery={{query}}"
+db $query="":
+    @{{gradle}} :analysis:database
 
 # Copy a run from build/ into results/baselines/<name>, without logs or steps; refuses a dirty run
 keep run name:
+    @[ -f "{{run}}/run.json" ] || { echo "{{run}} is not a run folder" >&2; exit 1; }
     @if grep -Eq '"(git|benchmark)_dirty": true' "{{run}}/run.json"; then echo "dirty run, not kept" >&2; exit 1; fi
     @mkdir -p "results/baselines/{{name}}"
     @cp "{{run}}"/{run.json,games.jsonl,snapshots.jsonl} "results/baselines/{{name}}/"
