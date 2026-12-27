@@ -54,6 +54,22 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 | Count the attack bonus artillery gives when upgrading infantry with spare PUs | code reading, Dec 27 | **idea**, partly covered by the artillery branch |
 | Place the artillery where it can join next turn's attack, the tank further back | Dan, Dec 27 | **idea** |
 
+## Sea and transports
+
+Built on local branches, Hard Beta only. Their results are against Hard, not Hard 16, on LHTR and
+WW2v3 1941 and 1942, where main scored -61 ±36 TUV.
+
+| Idea | From | Status |
+|---|---|---|
+| Multi-turn transport trips | Dan, Dec 26 | **measured**: -54 ±39, no measurable difference; `triplea-ai-transport-plan` 8d7ff09e84 |
+| Sea powers buy the fleet before land units until it is dominant enough | Dan, Dec 26 | **built**, `triplea-ai-fleet-first` 5cc0c41df7; not measured alone |
+| The same, ahead of garrisons, then transports for stranded troops | Dan, Dec 26 | **built**, `triplea-ai-lift-first` 9a83ff1f66; not measured alone |
+| One plane a turn against landings, once the land attack is winning | Dan, Dec 26 | **built**, `triplea-ai-coast-planes` 1376707c8a; on hold behind the support fighter |
+| An outmatched navy runs to the strongest friendly one, or makes a last stand | Dan, Dec 26 | **built**, `triplea-ai-navy-run` 67b4d1ae16; not measured alone |
+| All five together | Dan, Dec 26 | **measured**: -79 ±37, no better than main; `triplea-ai-combo` dff5b025a1 |
+| Pick landings by the front expected on arrival | AI session, Dec 26 | **idea** |
+| An infantry stack in the UK counts as a threat once transports can follow a dominant navy | Dan, Dec 26 | **idea** |
+
 ## Powers and cooperation
 
 | Idea | From | Status |
@@ -67,4 +83,4 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 | Idea | From | Status |
 |---|---|---|
 | Rounds Russia holds Karelia and Caucasus, and German tanks in reach of its factories, as a score | Dan, Dec 27 | **idea**; counted by hand on 40 games: Beta's Russia held Caucasus at round 5 in 9 of 20, Hard's in 16 |
-| Save every benchmark game, so a person can open and review it | Dan, Dec 27 | **idea**; a scratch runner already does it |
+| Save every benchmark game, so a person can open and review it | Dan, Dec 27 | **building**, in a separate worktree |
