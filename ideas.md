@@ -106,4 +106,4 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 | Idea | From | Status |
 |---|---|---|
 | Rounds Russia holds Karelia and Caucasus, and German tanks in reach of its factories, as a score | Dan, Dec 27 | **idea**; counted by hand on 40 games: Beta's Russia held Caucasus at round 5 in 9 of 20, Hard's in 16 |
-| Save every benchmark game, so a person can open and review it | Dan, Dec 27 | **building**, in a separate worktree |
+| Save every benchmark game, so a person can open and review it | Dan, Dec 27 | **built**, `saves/` in each run folder (8142f90) |
