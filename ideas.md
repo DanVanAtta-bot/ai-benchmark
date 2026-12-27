@@ -70,6 +70,29 @@ WW2v3 1941 and 1942, where main scored -61 ±36 TUV.
 | Pick landings by the front expected on arrival | AI session, Dec 26 | **idea** |
 | An infantry stack in the UK counts as a threat once transports can follow a dominant navy | Dan, Dec 26 | **idea** |
 
+## Seeing attacks coming
+
+| Idea | From | Status |
+|---|---|---|
+| Leave no factory too weak at the end of our own turn | Dan, Dec 27 | **measured** (1) |
+| Count enemy arrivals per turn, fast and slow | Dan, Dec 27 | **idea** (2) |
+| Read what enemy factories build | Dan, Dec 27 | **measured** (3) |
+| Assume the enemy sends everything one way | Dan, Dec 26 | **dropped** (4) |
+| Buy only what arrives before the target falls | Dan, Dec 27 | **idea** (5) |
+
+These were scored on 565 recorded games, as warnings only; no AI plays with them yet.
+
+1. At 10% false alarms, checking at the end of the turn warns of 83% of the factories people lost to
+   landings, against 29% at its start. As a fixed rule it still gives 5 false alarms per loss (16 in
+   AI games). Hard doesn't check factories when it picks its attacks.
+2. Warned of 73% of sea captures three turns ahead in human games, against 60% for today's checks.
+   Added after the first results, so it needs a test of its own.
+3. A switch to fast units is a real sign in human games: a big attack follows within three turns 21%
+   of the time, against 15%. It adds little to what the board already shows.
+4. Warned of sea captures worse than today's one-turn check.
+5. With Moscow two turns from falling, Germany stops buying anything slower for that front; slow
+   units go another way.
+
 ## Powers and cooperation
 
 | Idea | From | Status |
