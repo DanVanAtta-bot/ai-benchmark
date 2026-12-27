@@ -13,7 +13,7 @@ start:
       Belorussia: {units: {Germans: {infantry: 1}}}
       Ukraine S.S.R.: {units: {Germans: {infantry: 3}}}
       West Russia: {units: {Germans: {infantry: 8, artillery: 4}}}
-      Russia: {units: {Russians: {infantry: 16, aaGun: 1, factory: 1}}}
+      Russia: {units: {Russians: {infantry: 18, aaGun: 1, factory: 1}}}
 seats: [Axis]
 reference_ai: Hard
 scripts:                              # only the purchase is the AI's
@@ -23,4 +23,4 @@ scripts:                              # only the purchase is the AI's
   - {player: Russians, round: 3, file: idle.json}
   - {player: Germans, round: 3, file: strike.json}
 goal: {Germans: [Russia]}
-limits: {rounds: 3, stop_after: Germans, min_games: 10, max_games: 10}
+limits: {rounds: 3, min_games: 10, max_games: 10}
