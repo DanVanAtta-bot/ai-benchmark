@@ -39,6 +39,12 @@ Before believing a difference:
 An AI change is not an improvement until it was measured this way. Store what you measured
 (`just keep`), so the next session doesn't have to replay it.
 
+## Ideas
+
+`ideas.md` lists every idea for a stronger AI, with its status and result. Read it before starting AI
+work. Add each new idea the moment it comes up, and update its row when it is built, measured or
+dropped.
+
 ## Where we stand
 
 ```
