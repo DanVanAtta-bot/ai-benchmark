@@ -8,7 +8,7 @@
         "7 Sea Zone"
       ],
       "units": {
-        "infantry": 6
+        "infantry": 8
       }
     },
     {
@@ -18,7 +18,7 @@
         "Western Europe"
       ],
       "units": {
-        "infantry": 6
+        "infantry": 8
       }
     }
   ],

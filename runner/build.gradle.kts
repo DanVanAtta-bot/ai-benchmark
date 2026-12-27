@@ -9,6 +9,11 @@ dependencies {
     implementation(libs.sonatype.goodies.prefs)
 }
 
+// The tests load the hand-made positions and the maps those share with the kata.
+tasks.test {
+    inputs.files(rootProject.files("positions", "kata")).withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
 val kataDir = rootProject.layout.projectDirectory.dir(providers.gradleProperty("kataDir").getOrElse("kata")).asFile.absolutePath
 // A fixed path rather than the build directory, which a Gradle init script may relocate.
 val outRoot = rootProject.layout.projectDirectory.dir("build").asFile.absolutePath

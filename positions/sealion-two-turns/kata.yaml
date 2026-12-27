@@ -3,7 +3,7 @@ start:
   map: ../../kata/lhtr/lhtr.xml
   position:
     player: British
-    pus: {British: 30, Germans: 60}
+    pus: {British: 30, Germans: 60, Americans: 0}
     territories:
       United Kingdom: {units: {British: {infantry: 1, fighter: 2, aaGun: 1, factory: 1}}}
       Germany: {units: {Germans: {infantry: 6, armour: 5, bomber: 2, aaGun: 1, factory: 1}}}
@@ -15,6 +15,9 @@ start:
       6 Sea Zone: {}
       7 Sea Zone: {}
       8 Sea Zone: {}
+      10 Sea Zone: {}
+      Eastern United States: {units: {Americans: {infantry: 2, artillery: 1, armour: 1, aaGun: 1, factory: 1}}}
+      Western United States: {units: {Americans: {infantry: 2, aaGun: 1, factory: 1}}}
 seats: [Allies]
 reference_ai: Hard
 scripts:

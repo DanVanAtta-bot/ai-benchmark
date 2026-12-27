@@ -186,7 +186,9 @@ limits: {rounds: 2, stop_after: Germans, min_games: 10, max_games: 10}
 
 Before trusting a new position, play both answers: the good one must nearly always pass and the bad
 one nearly always fail. If the enemy has to attack for the position to mean anything, script the
-attack, or an AI that leaves the place empty passes because nobody came.
+attack, or an AI that leaves the place empty passes because nobody came. Take away what else could
+decide it: allies' planes and transports that would come to the rescue, or a counterattack that makes
+the "right" move a bad one.
 
 ## Early stop against a stored run
 

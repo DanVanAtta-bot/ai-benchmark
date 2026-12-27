@@ -5,6 +5,8 @@ start:
     player: Americans
     territories:
       Algeria: {units: {Germans: {infantry: 1}}}
+      Libya: {}
+      14 Sea Zone: {}
       8 Sea Zone: {}
       13 Sea Zone: {}
       12 Sea Zone:

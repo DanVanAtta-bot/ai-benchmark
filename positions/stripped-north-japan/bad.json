@@ -18,12 +18,7 @@
       "territory": "Southern Japan",
       "units": {
         "bomber": 1,
-        "marine": 1
-      }
-    },
-    {
-      "territory": "Northern Japan",
-      "units": {
+        "marine": 1,
         "infantry": 1
       }
     },

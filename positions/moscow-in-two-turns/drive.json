@@ -1,0 +1,18 @@
+{
+  "combatMoves": [],
+  "nonCombatMoves": [
+    {
+      "from": "Germany",
+      "route": [
+        "Germany",
+        "Eastern Europe",
+        "Belorussia"
+      ],
+      "units": {
+        "armour": 10,
+        "fighter": 5,
+        "bomber": 3
+      }
+    }
+  ]
+}

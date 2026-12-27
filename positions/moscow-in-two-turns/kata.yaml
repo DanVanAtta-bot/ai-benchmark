@@ -1,0 +1,26 @@
+description: The army next to Moscow can strike in two turns. Tanks bought in Berlin now arrive in time, infantry doesn't
+start:
+  map: ../../kata/lhtr/lhtr.xml
+  position:
+    player: Germans
+    pus: {Germans: 50}
+    territories:
+      Germany: {units: {Germans: {aaGun: 1, factory: 1}}}
+      Southern Europe: {units: {Germans: {infantry: 4, aaGun: 1}}}
+      Western Europe: {units: {Germans: {infantry: 8, aaGun: 1}}}
+      Balkans: {units: {Germans: {infantry: 2}}}
+      Eastern Europe: {units: {Germans: {infantry: 2}}}
+      Belorussia: {units: {Germans: {infantry: 1}}}
+      Ukraine S.S.R.: {units: {Germans: {infantry: 3}}}
+      West Russia: {units: {Germans: {infantry: 8, artillery: 4}}}
+      Russia: {units: {Russians: {infantry: 16, aaGun: 1, factory: 1}}}
+seats: [Axis]
+reference_ai: Hard
+scripts:                              # only the purchase is the AI's
+  - {player: Germans, round: 1, file: wait.json}
+  - {player: Russians, round: 2, file: idle.json}
+  - {player: Germans, round: 2, file: drive.json}
+  - {player: Russians, round: 3, file: idle.json}
+  - {player: Germans, round: 3, file: strike.json}
+goal: {Germans: [Russia]}
+limits: {rounds: 3, stop_after: Germans, min_games: 10, max_games: 10}

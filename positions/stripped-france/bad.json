@@ -2,20 +2,14 @@
   "purchase": {
     "aaGun": 1,
     "artillery": 1,
-    "infantry": 12
+    "infantry": 8
   },
   "place": [
     {
-      "territory": "France",
-      "units": {
-        "infantry": 4,
-        "aaGun": 1,
-        "artillery": 1
-      }
-    },
-    {
       "territory": "Germany",
       "units": {
+        "aaGun": 1,
+        "artillery": 1,
         "infantry": 8
       }
     }

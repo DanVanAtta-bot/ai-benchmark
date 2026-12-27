@@ -5,6 +5,8 @@ start:
     player: Americans
     territories:
       Algeria: {units: {Germans: {infantry: 1}}}
+      Libya: {}
+      14 Sea Zone: {}
       Eastern United States: {units: {Americans: {infantry: 4, armour: 2, aaGun: 1, factory: 1}}}
       10 Sea Zone: {units: {Americans: {transport: 2, destroyer: 2}}}
       8 Sea Zone: {}

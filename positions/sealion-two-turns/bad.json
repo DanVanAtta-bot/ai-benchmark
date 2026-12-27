@@ -1,6 +1,15 @@
 {
-  "purchase": {},
+  "purchase": {
+    "transport": 3
+  },
   "combatMoves": [],
   "nonCombatMoves": [],
-  "place": []
+  "place": [
+    {
+      "territory": "7 Sea Zone",
+      "units": {
+        "transport": 3
+      }
+    }
+  ]
 }

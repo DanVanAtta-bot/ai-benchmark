@@ -1,0 +1,28 @@
+{
+  "combatMoves": [
+    {
+      "from": "West Russia",
+      "route": [
+        "West Russia",
+        "Russia"
+      ],
+      "units": {
+        "infantry": 8,
+        "artillery": 4
+      }
+    },
+    {
+      "from": "Belorussia",
+      "route": [
+        "Belorussia",
+        "West Russia",
+        "Russia"
+      ],
+      "units": {
+        "armour": 10,
+        "fighter": 5,
+        "bomber": 3
+      }
+    }
+  ]
+}

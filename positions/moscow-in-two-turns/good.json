@@ -1,0 +1,15 @@
+{
+  "purchase": {
+    "armour": 10
+  },
+  "combatMoves": [],
+  "nonCombatMoves": [],
+  "place": [
+    {
+      "territory": "Germany",
+      "units": {
+        "armour": 10
+      }
+    }
+  ]
+}
