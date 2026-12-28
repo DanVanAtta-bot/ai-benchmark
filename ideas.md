@@ -28,9 +28,16 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   they can build units for the counterattack.
 - **Infantry first, but not only infantry.** A stack needs about one artillery, or a support fighter,
   to have any combat power. Hard goes too far the other way: it buys artillery to defend with.
-- **Going from capital to capital is a good path only if it can be paid for.** A landing across the sea
-  costs the attacker several times what the defender spends to stop it, unless the defender is busy
-  on another front.
+- **Going from capital to capital is a good path only if it can be paid for.** A landing needs 2 to 3
+  times the defender's income, about 4 over a distance like Japan to the US. The navy that sits off
+  the coast is paid once; transports go on costing, since their price never fights. With a foothold
+  and factories on it the need drops to 1:1. The US often wins Germany first that way: fleet, Spain or
+  France, factories, then units that match Germany's while planes and transports keep coming.
+- **The side that can react faster has the edge** (OODA loop). Tanks and other fast units answer what
+  they see, which is one more reason to kill them. A defender at home places units a round or two
+  before a fleet arrives; the attacker who turns back loses two rounds sailing.
+- **Large maps show the same rules more clearly.** On World at War such moves have to be planned a
+  turn or two earlier. What is learned there holds on small maps, with less time.
 - **The UK harasses.** Its worst outcome is Germany ignoring it to go after Russia. It should draw
   about 30 PUs a turn from Germany, and trading a transport and two infantry for a German fighter is
   a great trade: UK PUs for German PUs helps Russia.
@@ -179,7 +186,9 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 | Idea | From | Status |
 |---|---|---|
 | Japan should not invade North America | Dan, forum topic 4509 | **idea**, counted Dec 27 in 120 games of 8 rounds: Hard Beta's Japan lands in 52 of 60, mostly Alaska from round 3 to 5, brings about 44 TUV, loses about 18 on land for 9 killed and seldom still holds more than one territory; it took Western United States once. Hard Beta as the US lost it in 0 of 60 |
-| Count what an overseas invasion costs before going for a capital. To invade the US a power needs about 4 times its income: a navy with carriers and fighters off the coast, a chain of transports, then the troops, while the US only matches planes 3:4 and infantry 1:1. That makes UK production in India and Australia, and Russia by Siberia or China, the better targets | Dan, Dec 27 | **building**, branch `proto/overseas`. Cause: `ProTerritoryValueUtils.findEnemyCapitalsAndFactoriesValue` pulls troops and transports harder the richer the enemy is and never counts the cost. First version: scale the pull by my income over 4 times the owner's, unless my side has a factory on that land mass, so landings in Europe keep their value |
+| Count what an overseas invasion costs before going for a capital. To invade the US a power needs about 4 times its income: a navy with carriers and fighters off the coast, a chain of transports, then the troops, while the US only matches planes 3:4 and infantry 1:1. That makes UK production in India and Australia, and Russia by Siberia or China, the better targets | Dan, Dec 27 | **building**, branch `proto/overseas`. Cause: `ProTerritoryValueUtils.findEnemyCapitalsAndFactoriesValue` pulls troops and transports harder the richer the enemy is and never counts the cost. First version: scale the pull by my income over 2 to 4 times the owner's, by length of the voyage, unless my side has a factory on that land mass, so landings in Europe keep their value |
+| Give a landing its phases: fleet first, once; then a foothold near the target; then a factory on it; then troops at 1:1 | Dan, Dec 27 | **idea**, needs a plan over several turns; the sea PRs 15651 and 15654 are a start |
+| Weigh a target by what its owner can place before we arrive, and what turning back would cost us | Dan, Dec 27 | **idea**, close to "pick landings by the front expected on arrival" |
 | UK reinforces Karelia by transport when a few units tip the defense | Dan, Dec 27 | **idea** |
 | Keep lone ships with the fleet: the UK destroyer of sea zone 9 joins it in 29 of 40 games and wanders off alone in the others | Dan's review of game 4, Dec 27 | **idea** |
 | Give up a front territory that falls anyway: leave an AA gun against blitzing, and no allied fighter | Dan's review of game 4, Dec 27 | **idea** |
@@ -199,6 +208,7 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 | Score habits next to strong humans, eg ships outgunned per turn: Japan 4.0 against Dan's 2.2, empty decks 3.8 against 1.5 | October notes | **idea**; scripts exist in scratch |
 | Move October's 84 positions with pass rules into `positions/`: 58 opening turns and 26 from Dan's own game | October notes | **idea** |
 | Play full games on Big World; October's gains were flat there (-15 ±29) | October notes | **idea** |
+| Study and play longer games on World at War, where threats show a turn or two earlier; today it is played for 1 round | Dan, Dec 27 | **idea** |
 | Test whether enemy units with a profitable target predict losing; recorded since Nov 1 as `exposure_air` and `exposure_land` | October notes | **idea**; Dan: a tiebreak, never a driver |
 | Land the replay mode that proves a refactoring changed no move (branch `ai-benchmark-replay`) | October notes | **built**, not on main |
 | An opponent that threatens and never strikes, to show over-defending | papers | **idea** |
