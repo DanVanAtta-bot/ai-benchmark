@@ -132,11 +132,46 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   mobility for hit points; only infantry leaves no counter-punch, and then defenders die retaking
   land. In a big attack AA guns make planes a risk, worth it only when the battle is.
 - **Never give away a fighter on defense.** It belongs in a front territory only if that will hold.
+  Germany put four alone in Western Europe and lost them all: the worst unforced error of eight cases.
+  Four infantry there and the fighters in Germany would have been bait with a counterattack behind it.
 - **Ships stay together.** A lone ship or a spare transport within reach of a bomber is a blunder. A
   carrier always has fighters on it; without them two destroyers are the better buy.
-- **Travel time is a cost.** A unit is worth its price plus the turns it needed to get there. A factory
+- **Movement is a resource, and so is time.** A unit is worth its price plus the turns it needed to get
+  there. Movement not used is lost: tanks stranded on Sardinia, infantry waiting on an island, troops
+  left aboard a transport beside an island they could take. Threat projection measures part of it. A factory
   in captured France cuts the way from the US to Germany from 3 turns to 1, which often decides the
   game; making the enemy travel far is a gain too.
+- **Keep an attack vector.** Pick a direction and keep feeding it, because each turn of travel along it
+  adds value and turning back wastes it. Japan's is Asia toward Russia and India: islands and Japan
+  feed Asia, and troops already in Asia drive deeper. Taking them back to Alaska, which has no next
+  target, wastes their travel and the transport's load. The islands, Hawaii too, are fine on the way.
+- **Focus wins; splitting the US loses.** Put its purchases in one ocean. Two carriers and two fighters
+  bought for the Atlantic, where the UK already ruled, were what the Pacific fleet lacked two turns later.
+- **Making the enemy respond is almost winning, and so is being able to ignore them.** Forcing a power to
+  turtle is the second best thing to taking it. Ignore a threat without transports, troops and the
+  navy for a real invasion: two Italian warships off the US can't take anything.
+- **Never allow a battle without a trade.** Don't place units that will die for nothing; any other move
+  is better.
+- **A fleet that can't stop a landing shouldn't die in front of it.** The troops land either way, and only
+  the bombardment changes. Sail on, threaten the enemy's home, and let planes and infantry hold the coast.
+- **With the sea won, a fleet has three jobs:** protect transports, bombard, and carry fighters to land
+  battles. Warships beyond that do nothing.
+- **An even sea battle favors the side closer to home.** Off Japan the US loses two turns of sailing and
+  Japan one, and the Axis wants the time.
+- **A fleet beside an island it owns is at its strongest.** The transports are unloaded, and planes stand
+  on the island as well as on the carriers. Iwo Jima full of fighters makes Japan turtle.
+- **Always unload where land can be taken.** The troops board again next turn at no loss, and the enemy
+  has to spend time taking the island back.
+- **Capture with the cheapest units when the place will be retaken:** infantry, some artillery, and planes
+  that fly home. Tanks add hardly any defense for their price; they belong where they can reach several
+  targets. This doesn't matter when going heavy or strafing.
+- **If two places can't both be held with infantry as the losses, hold one.** The other gets nothing, or
+  one or two infantry as bait; more is a target worth killing.
+- **A doomed fleet is spent, not parked.** Bombard for land battles, or block a sea zone each turn: a
+  cruiser in sea zone 13 keeps the US out of the Mediterranean.
+- **Italy guards the rear.** It retakes France and shields German stacks, so German units can attack.
+- **Trading UK units for German ones helps the Allies,** even at 50:50, above all for planes: Germany has
+  to attack, and allies stack only in defense.
 - **A new factory is for when the forward ones are full**, and never behind them: units from Eastern
   Canada still need a transport or a turn of flying.
 
@@ -181,6 +216,8 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 | One plane per territory a power trades each turn, instead of one fighter in all | Dan, Dec 27 | **building**, with the row above; extends `proto/fighter`. Not more than that: too many planes was the bug of November |
 | Place the artillery where it can join next turn's attack, the tank further back | Dan, Dec 27 | **idea** |
 | Don't buy a factory because PUs outrun the slots when ships or planes could use them | Dan's review of game 4, Dec 27 | **built**, branch `proto/no-slot-factory` 81a5916e78, the rule switched off. Russia R1, 20 games as the Allies: TUV +3.5% ±3.2 at round 3, +5.1% ±3.9 at round 4 against main. In 120 full games no clear difference: TUV -0.1% ±1.3 at round 3 and +1.3% ±3.3 at round 8, production +2.7% ±4.3 at round 8. The UK still buys one in India in 14 of 20 by the older rule. The rule (#15226, Nov 8) compares PUs with slots times the average land unit cost, so it ignores ships: the UK bought a factory in round 1 in 60 of 60 games of the Russia R1 position and nearly always another in round 2, at 15 PUs each, in India, South Africa, Eastern Canada or Borneo. It came in between Nov 3 and Nov 8, when part of October's gain was lost |
+| Buy ships and planes for one ocean, the one with the race on, and none where an ally already rules | Dan's review of 8 cases, Dec 28 | **building**, `proto/one-ocean` |
+| Never place units where they die without a trade; ignore enemy ships that can neither land troops nor sink our main fleet | Dan's review of 8 cases, Dec 28 | **building**, same branch |
 | Buy a carrier only with fighters to put on it, and place it with the rest of the fleet | Dan's review of game 4, Dec 27 | **idea**; mostly right already, sea zone 7 in 39 of 41 purchases |
 | A US factory in France once it can be held | Dan's review of game 4, Dec 27 | **idea** |
 | Buy planes to match the number of territories traded each turn | Dan's review of game 4, Dec 27 | **idea**, extends the support fighter |
@@ -263,6 +300,11 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 
 | Idea | From | Status |
 |---|---|---|
+| **Attack vectors in movement:** each power keeps a direction toward enemy factories, and a move counts by the turns it brings a unit closer. Units on islands go to the front, units at the front aren't shipped away | Dan, Oct 29 and Dan's review of 8 cases, Dec 28 | **building**, `proto/attack-vector`. October's version (`ideas-october.md` 2.5 row 14) was paused: it steered purchases and placement, which were already concentrated, while the gap was in movement |
+| Unload troops onto land they can take instead of keeping them aboard | Dan's review of 8 cases, Dec 28 | **building**, same branch |
+| Trades and captures that will be retaken use infantry and artillery when they are in reach, never tanks; planes never stand alone on land | Dan's review of 8 cases, Dec 28 | **building**, `proto/cheap-captures`; compare October's cheaper units in trades (`proto/october`) |
+| Leave a coast to its land units when the fleet can't stop the landing | Dan's review of 8 cases, Dec 28 | **idea**, case 2 |
+| Use a doomed fleet as a blocker, one ship a turn | Dan's review of 8 cases, Dec 28 | **idea**, case 6 |
 | Japan should not invade North America | Dan, forum topic 4509 | **idea**, counted Dec 27 in 120 games of 8 rounds: Hard Beta's Japan lands in 52 of 60, mostly Alaska from round 3 to 5, brings about 44 TUV, loses about 18 on land for 9 killed and seldom still holds more than one territory; it took Western United States once. Hard Beta as the US lost it in 0 of 60 |
 | Count what an overseas invasion costs before going for a capital. To invade the US a power needs about 4 times its income: a navy with carriers and fighters off the coast, a chain of transports, then the troops, while the US only matches planes 3:4 and infantry 1:1. That makes UK production in India and Australia, and Russia by Siberia or China, the better targets | Dan, Dec 27 | **built**, branch `proto/overseas` 7196f57cfa, not measured yet; the choice of attacks doesn't read this value. Cause: `ProTerritoryValueUtils.findEnemyCapitalsAndFactoriesValue` pulls troops and transports harder the richer the enemy is and never counts the cost. First version: scale the pull by my income over 2 to 4 times the owner's, by length of the voyage, unless my side has a factory on that land mass, so landings in Europe keep their value |
 | Calculate what each landing costs and how many turns of income that is, then pick the target: the fleet that survives the enemy planes and ships in reach, less the fleet we have; then troops and transports against the defenders at arrival, including what they place meanwhile. Too many turns: another target, as the UK's Africa | Dan, Dec 27 | **built**, branch `proto/landing-cost` 4f8e0403c5, on the sea PRs, not measured yet; replaces the fixed multiple of `proto/overseas`. WW2v3 1941: at the start the UK is drawn to Italy (6.7) and Egypt (3.6) and not to France (0); with the Germans east France is worth 57 to the UK and 46 to the US; Japan is no longer drawn to the US. The owner spends on us only the share of its income that its land fronts leave |
