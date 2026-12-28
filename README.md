@@ -259,6 +259,10 @@ Current metrics:
   `exposure_land` (enemy attack power with a likely win in reach), `capitals_threatened` (own
   capitals a likely win can take), `transports_exposed` (transports in attackable sea zones with no
   own warship), `navy_exposed` (warship TUV in sea zones where the enemy likely wins).
+- Threat projection, from the same reach model: `defense_short_land`, the PUs of defenders a side
+  lacks on land against the strongest attack on each territory, each capped at what losing it costs;
+  lower is better. Read it only next to `tuv` and `income`: whoever holds more land also has more to
+  defend, so alone it says almost nothing.
 
 ## Raw data (schema 1)
 
