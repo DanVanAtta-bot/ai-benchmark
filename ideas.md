@@ -149,6 +149,8 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   another. Movement points are a budget: so many per unit and turn, and what isn't used is gone. A unit on
   an island loses them every turn, a tank there loses twice as many. Ask where to spend them: three
   points toward South Africa or three toward Moscow.
+- **Every unit should move every turn.** Leaving a unit that could have moved is a blunder, like a person
+  forgetting it. Ending up with units that have nowhere to go is bad play earlier, sometimes a blunder too.
 - **Reach each objective with the least cost, movement included.** Units already in Africa go on taking
   Africa; sending more there is seldom worth their movement. Between moves with about the same result in
   PUs, movement breaks the tie. Slots are sometimes scarce and sometimes plentiful, time is always scarce.
@@ -350,6 +352,7 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 
 | Idea | From | Status |
 |---|---|---|
+| Movement points per power and round: available, spent toward an objective, lost; idle units split into "could have moved" and "had nowhere to go", apart from those that hold something | Dan, Dec 28 | **counting** on 120 games with `proto/attack-vector`; becomes a benchmark number if it tracks who wins beyond TUV and income |
 | Longer World at War games as a benchmark; only the first round is played today | Dan, Dec 27: rules should hold there first | **idea**. One round takes 5 to 6 minutes a game on a busy box, so longer games fit only a night, or few of them |
 | Study how Russia falls on World at War: units spent on trades against units left in Moscow, by round | Dan, Dec 27 | **idea**, needs the row above |
 | Threat projection as a benchmark number: how much defense the other side must put up next turn | Dan, Dec 27 | **measured**, `defense_short_land`: the PUs of defenders a side lacks on land. Partial correlation at round 3 with the round 8 gaps, beyond TUV and income, in 324 full games of three Beta runs: -0.32 with TUV and -0.28 with income, noise ±0.11; `exposure_land` -0.18 and -0.22 there, and -0.20 and -0.22 in 549 stored games. Confirmed on a fresh run that had no part in picking it (107 games, ±0.19): -0.25 and -0.21, `exposure_land` -0.08 and -0.07. The lead over `exposure_land` is there at round 3 only, not at rounds 2, 4 and 5. Defense needed in all, reach, pinned units and everything at sea did no better and were dropped. Not tested: whether an AI that maximizes it wins more |
