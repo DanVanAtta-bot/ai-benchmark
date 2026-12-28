@@ -87,7 +87,7 @@ compare +revs:
     {{take_lock}}
     dirs=()
     base=''
-    runner=$(git -C '{{justfile_directory()}}' rev-parse --short=7 HEAD:runner HEAD:hard16 | paste -sd-)
+    runner=$(git -C '{{justfile_directory()}}' rev-parse --short=7 HEAD:runner)-$(git -C '{{justfile_directory()}}' rev-parse --short=7 HEAD:hard16)
     [ -z "$(git -C '{{justfile_directory()}}' status --porcelain runner hard16)" ] || runner+=-dirty
     for rev in {{revs}}; do
       if [[ $rev == pr/* ]]; then
