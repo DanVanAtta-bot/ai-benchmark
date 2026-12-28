@@ -165,7 +165,9 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 - **Minimize losses when trading a territory that won't be held.** Dan's main lesson of the eight cases, and
   the easiest rule: 3 infantry and planes, not 1 infantry and 3 tanks. Send infantry, some artillery, and planes
   that fly home. Tanks add hardly any defense for their price; they belong where they can reach several
-  targets. This doesn't matter when going heavy or strafing.
+  targets. The loss should be the least possible, not merely affordable: 1 infantry and 3 tanks are
+  18 TUV, 3 infantry 9 for the same effect. The tanks may kill one more unit when they die, so they
+  still cost almost 10 TUV more. This doesn't matter when going heavy or strafing.
 - **If two places can't both be held with infantry as the losses, hold one.** The other gets nothing, or
   one or two infantry as bait; more is a target worth killing.
 - **A doomed fleet is spent, not parked.** Bombard for land battles, or block a sea zone each turn: a
