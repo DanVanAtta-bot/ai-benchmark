@@ -54,6 +54,12 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 - **Several countries together are strong on defense and weak on attack.** They defend as one and
   attack one at a time. A few US ships beside the UK fleet can turn the odds. On land such stacks lock
   in place, since nobody can leave without exposing the others; fleets suffer less from it.
+- **Judge a sea battle by its expected TUV swing first, then the odds.** For a fleet of ours that can be
+  attacked, a swing of -20 for the attacker is fine; at +5 don't let the battle happen. Naval defeats are
+  decisive, so the attacker's odds shouldn't pass 20 to 30%. At 50:50 the swing must be negative for the
+  attacker, so that a lopsided result goes our way.
+- **An even sea battle is decided by movement.** Japan may take 50:50 against a US fleet off Japan, never off
+  the US coast: if everything dies, the US has new ships there next turn and Japan has lost the travel.
 - **A naval power that loses its fleet has lost the game.** Losing it is sometimes unavoidable, but
   never by scattering ships or leaving them open to planes one by one.
 - **Build a navy only where it will live or can get away.** On World at War ANZAC saves up two carriers
