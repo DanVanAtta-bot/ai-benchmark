@@ -16,6 +16,7 @@ import java.util.List;
 import java.util.StringJoiner;
 import java.util.TreeMap;
 import java.util.stream.Stream;
+import javax.annotation.Nullable;
 
 /**
  * Loads every run folder found into one SQLite file, to query across runs. The run folders stay the
@@ -34,10 +35,15 @@ public final class RunDatabase {
           """
           create table games (run int, kata text, seat text, game text, reference_ai text,
             status text, end text, winner text, score real, rounds int, wall_seconds real, goal_met int,
+            save text,
             primary key (run, game))""",
           """
           create table rounds (run int, kata text, seat text, game text, round int, metric text,
             seat_value real, enemy_value real, gap real, primary key (run, game, round, metric))""",
+          """
+          create table battles (run int, kata text, seat text, game text, round int, place text,
+            water int, attacker text, seat_attacks int, power text, net int, lopsided int,
+            forced int, lost text, killed text)""",
           "create index rounds_by_metric on rounds (kata, seat, metric, round)");
 
   private RunDatabase() {}
@@ -108,6 +114,7 @@ public final class RunDatabase {
             }));
     final List<Object[]> games = new ArrayList<>();
     final List<Object[]> rounds = new ArrayList<>();
+    final List<Object[]> battles = new ArrayList<>();
     for (final JsonObject kata : data.kata()) {
       final String name = text(kata, "name");
       for (final JsonElement seatName : kata.getAsJsonArray("seats")) {
@@ -128,16 +135,48 @@ public final class RunDatabase {
                 finished ? ScorecardBuilder.score(game, seat) : null,
                 text(game, "rounds"),
                 text(game, "wall_seconds"),
-                text(game, "goal_met")
+                text(game, "goal_met"),
+                save(dir, text(game, "game"))
               });
         }
         for (final TreeMap<Integer, JsonObject> game : data.roundEnds(seatGames)) {
           game.forEach((round, snapshot) -> rounds.addAll(rows(run, name, seat, round, snapshot)));
         }
+        data.battles(seatGames)
+            .forEach((game, all) -> all.forEach(b -> battles.add(row(run, name, seat, game, b))));
       }
     }
     insert(db, "games", games);
     insert(db, "rounds", rounds);
+    insert(db, "battles", battles);
+  }
+
+  /** The finished game's save, or null in a run stored without them. */
+  @Nullable
+  private static String save(final Path dir, final String game) {
+    final Path save = dir.resolve("saves").resolve(game.replace('/', '-') + ".tsvg");
+    return Files.exists(save) ? save.toString() : null;
+  }
+
+  private static Object[] row(
+      final int run, final String kata, final String seat, final String game, final Battle b) {
+    return new Object[] {
+      run,
+      kata,
+      seat,
+      game,
+      b.round(),
+      b.place(),
+      b.water(),
+      b.attacker(),
+      b.seatAttacks(),
+      b.power(),
+      b.net(),
+      b.isLopsided(),
+      b.forced(),
+      b.lost(),
+      b.killed()
+    };
   }
 
   private static List<Object[]> rows(

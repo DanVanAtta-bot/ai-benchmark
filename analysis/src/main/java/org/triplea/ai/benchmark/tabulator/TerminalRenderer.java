@@ -91,7 +91,10 @@ final class TerminalRenderer {
         .append(pad("  score", ROUND))
         .append(pad(pooled(overall.score()), 2 * PROGRESS_CELL))
         .append(seats(overall.score()))
-        .append("  points of win rate, a game nobody won counting half\n\n");
+        .append("  points of win rate, a game nobody won counting half\n");
+    lossRow(out, "lopsided", overall.lopsided(), "in battles lost by 15 or more, lower is better");
+    lossRow(out, "unforced", overall.unforced(), "without those it had no way out of");
+    out.append('\n');
     out.append("  ")
         .append(pad("kata", KATA))
         .append(pad("seat", SEAT))
@@ -104,6 +107,28 @@ final class TerminalRenderer {
         .append("games\n");
     progress.seats().forEach(seat -> seatRow(out, seat));
     return out.toString();
+  }
+
+  /** TUV and battles a game, where the rows above are shares of the board. */
+  private static void lossRow(
+      final StringBuilder out,
+      final String label,
+      @Nullable final Progress.PooledLosses losses,
+      final String meaning) {
+    out.append(pad("  " + label, ROUND + 2));
+    if (losses == null) {
+      out.append("-  battles not recorded in both runs, see README.md\n");
+      return;
+    }
+    out.append(
+        String.format(
+            "%s TUV, %s battles a game (run 1: %.1f, %.1f), %d seats, %s%n",
+            pooled(losses.tuv()),
+            pooled(losses.battles()),
+            losses.baselineTuv(),
+            losses.baselineBattles(),
+            losses.tuv().seats(),
+            meaning));
   }
 
   /** Every round of every kata seat, where the summary shows one. */

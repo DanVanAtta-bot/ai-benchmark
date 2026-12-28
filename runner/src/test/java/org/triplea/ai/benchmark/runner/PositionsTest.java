@@ -21,7 +21,7 @@ import org.triplea.ai.benchmark.metrics.Metrics;
 class PositionsTest {
   private static final Path POSITIONS = Path.of("../positions").toAbsolutePath().normalize();
 
-  private static final GameDriver.TurnListener NO_LISTENER =
+  static final GameDriver.TurnListener NO_LISTENER =
       new GameDriver.TurnListener() {
         @Override
         public void onSnapshot(

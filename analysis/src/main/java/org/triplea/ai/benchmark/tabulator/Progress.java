@@ -20,7 +20,7 @@ record Progress(int run, Overall overall, List<Seat> seats) {
   /**
    * One kata seat. {@code rounds} and {@code trend} are per metric, {@code trend} being the
    * difference in the gap's change per round. {@code score} is null when neither run decided a
-   * game.
+   * game, {@code lopsided} when either didn't record its battles.
    */
   record Seat(
       String kata,
@@ -29,7 +29,8 @@ record Progress(int run, Overall overall, List<Seat> seats) {
       int games,
       Map<String, List<Round>> rounds,
       Map<String, Trend> trend,
-      @Nullable Difference score) {}
+      @Nullable Difference score,
+      @Nullable Lopsided lopsided) {}
 
   /**
    * The difference in mean gap at the end of a round, counted from the kata's first. A game that
@@ -41,10 +42,23 @@ record Progress(int run, Overall overall, List<Seat> seats) {
   record Trend(Difference difference, double board) {}
 
   /**
-   * The kata seats' mean, each weighing the same, as a percentage of the board; score in points.
+   * The kata seats' mean, each weighing the same, as a percentage of the board; score in points,
+   * lopsided losses in TUV and battles.
    */
   record Overall(
-      Map<String, List<PooledRound>> rounds, Map<String, Pooled> trend, @Nullable Pooled score) {}
+      Map<String, List<PooledRound>> rounds,
+      Map<String, Pooled> trend,
+      @Nullable Pooled score,
+      @Nullable PooledLosses lopsided,
+      @Nullable PooledLosses unforced) {}
+
+  /** What the seat lost a game in {@link Battle#isLopsided lopsided} battles, forced or not. */
+  record Lopsided(Losses all, Losses unforced) {}
+
+  /** Per game: the net TUV lost, how many battles, and the baseline's mean of both. */
+  record Losses(Difference tuv, Difference battles, double baselineTuv, double baselineBattles) {}
+
+  record PooledLosses(Pooled tuv, Pooled battles, double baselineTuv, double baselineBattles) {}
 
   record PooledRound(int round, Pooled pooled) {}
 

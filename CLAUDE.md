@@ -20,7 +20,11 @@ the same opponent, does it do better than another AI did?**
    than the baseline did. Round 3 already says a lot about who will win: over 130 LHTR and WW2v3
    1941 games of up to 20 rounds, its correlation with the result within a map and seat was 0.57 for
    TUV and 0.49 for production (at round 1, 0.33 and 0.18).
-4. **Win rate last.** Few games are decided within 8 rounds, so it needs far more games. To confirm
+4. **Lopsided battles.** One lost by 15 TUV or more, net, is probably a blunder unless it was forced
+   (Dan, Dec 27). `unforced` says how much a game loses that way; `just worst <run>` lists the biggest,
+   to find out which step walked in. It explains a TUV gap and doesn't add to it: over 650 games what was
+   lost by round 3 says nothing about round 8 that the gap at round 3 doesn't.
+5. **Win rate last.** Few games are decided within 8 rounds, so it needs far more games. To confirm
    a result by wins, play both the AI and `Hard 16` with `thorough=true` and tabulate those two; the
    stored baseline stops at 8 rounds.
 

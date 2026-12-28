@@ -276,7 +276,11 @@ The runner never analyses; the tabulator reads only these files.
   `+`, or null), `winners` (players), `rounds`, `capped`, `stopped` (ended by `stop_after`),
   `end` (`won`, `decisive`, `stop`, `cap`, `timeout`; null on a crash), `error`, `wall_seconds`,
   `cpu_seconds`, `goal_met` (null without a goal), for a human start `human_missing` (what the map lacked), and with scripts
-  `script_log`.
+  `script_log`. `battles` lists every battle, read from the save's history: `round`, `place`, `water`,
+  `attacker`, `seat_attacks`, and for the `seat` and the `enemy` what they lost (`lost_tuv`, `lost`) and
+  how the `power` that lost the most stood: its TUV before the battle (`power_tuv`) and at the start
+  (`power_start_tuv`), whether it had had a turn (`power_moved`), and the round its capital falls, from
+  this one on (`capital_falls`, or null). Bombing raids are left out.
 - `steps.jsonl` (detail kata only), one per recorded step: `kata`, `seat`, `pair`, `game`,
   `round`, `player`, `step`, and `territories`: `{<name>: {o: owner, s: owner is in the seat, u:
   {<unit type>: n} seat's units, e: {<unit type>: n} everyone else's}}`.
@@ -284,6 +288,10 @@ The runner never analyses; the tabulator reads only these files.
   the final state: `kata`, `seat`, `pair`, `game`, `round`, `player`
   (whose turn ended; null on the last record), `turn_index`, `last`, and
   `metrics`: `{<id>: {seat, enemy, gap}}`.
+
+Runs recorded before Dec 27, 2026 lack `battles`; `just battles <run>` adds them to a finished run
+that still has its `saves/`. The baselines stored before then have none, so they can't be scored on
+lopsided battles.
 
 The run folder also has `saves/`: every finished game (about 160 KB each), to open in the client
 and step through its history.
@@ -299,13 +307,17 @@ tallies; the run's own scorecard does. Push a baseline only when its `git_sha` i
 run` compares each new run with it, and `just standings` every stored run played against Hard 16.
 
 `just db` loads the stored runs and the ones in `build/` into `build/benchmarks.db`, rebuilt each
-time. Tables: `runs` (`stored` 1 for the ones in `results/`), `games` (`score` 1, ½ or 0) and
+time. Tables: `runs` (`stored` 1 for the ones in `results/`), `games` (`score` 1, ½ or 0; `save`),
 `rounds`, one row per game, round and metric with `seat_value`, `enemy_value` and `gap` at the
-round's end, rounds counted from the kata's first. For example, each run's mean gaps at round 3:
+round's end, rounds counted from the kata's first, and `battles`, with the seat's `net` TUV loss,
+`lopsided` and `forced` (see the scorecard). For example, each run's mean gaps at round 3, and its
+lopsided losses by land and sea, attacking and attacked:
 
 ```
 just db "select ai, git_sha, kata, seat, metric, count(*) n, avg(gap) from rounds join runs
   using (run) where round = 3 and metric in ('tuv', 'income') group by run, kata, seat, metric"
+just db "select run, water, seat_attacks, forced, count(*) battles, sum(net) tuv from battles
+  where lopsided group by 1, 2, 3, 4"
 ```
 
 ## Scorecard
@@ -327,6 +339,12 @@ With several runs, the terminal and the top of each file show every later run ag
 - The mean over all kata seats, each weighing the same, in percent of the board (both sides' TUV or
   production in run 1 at that round), so a big map doesn't drown a small one.
 - `score`: win 1, loss 0, anything else ½, on the seats where any game was decided.
+- `lopsided`: the battles a game the seat lost by 15 TUV or more, net of what it killed, whoever
+  attacked, and their TUV; lower is better. `unforced` leaves out those the power that lost the most
+  had no way out of: its capital falls that round or the next, it had less than a quarter of its
+  starting TUV left, or it hadn't had a turn yet, so the start position decided it. In a game's last
+  round nothing says whether a capital falls in the next. `just worst <run>` lists a run's biggest
+  unforced ones, with the saves.
 
 Each line of the mean says how many kata seats it covers: a kata only counts in the rounds it plays,
 and a seat whose games don't vary at all in either run but differ is left out, since nothing says how

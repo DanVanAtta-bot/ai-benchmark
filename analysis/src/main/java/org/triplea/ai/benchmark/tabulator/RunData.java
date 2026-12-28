@@ -89,9 +89,31 @@ record RunData(
     return byGame.values().stream().map(RunData::byRound).toList();
   }
 
+  /** The battles of each finished game that recorded them, by game id. */
+  Map<String, List<Battle>> battles(final List<JsonObject> seatGames) {
+    final Set<String> ids = finishedIds(seatGames);
+    final Map<String, List<JsonObject>> snapshotsByGame =
+        snapshots.stream().collect(Collectors.groupingBy(s -> s.get("game").getAsString()));
+    return seatGames.stream()
+        .filter(g -> g.has("battles") && ids.contains(g.get("game").getAsString()))
+        .collect(
+            Collectors.toMap(
+                g -> g.get("game").getAsString(),
+                g -> {
+                  final int before = roundsBefore(snapshotsByGame.get(g.get("game").getAsString()));
+                  return g.getAsJsonArray("battles").asList().stream()
+                      .map(b -> Battle.of(b.getAsJsonObject(), before))
+                      .toList();
+                }));
+  }
+
+  /** How many rounds the kata's start position had already seen. */
+  private static int roundsBefore(final List<JsonObject> gameSnapshots) {
+    return gameSnapshots.stream().mapToInt(s -> s.get("round").getAsInt()).min().orElseThrow() - 1;
+  }
+
   private static TreeMap<Integer, JsonObject> byRound(final List<JsonObject> gameSnapshots) {
-    final int before =
-        gameSnapshots.stream().mapToInt(s -> s.get("round").getAsInt()).min().orElseThrow() - 1;
+    final int before = roundsBefore(gameSnapshots);
     return gameSnapshots.stream()
         .collect(
             Collectors.toMap(

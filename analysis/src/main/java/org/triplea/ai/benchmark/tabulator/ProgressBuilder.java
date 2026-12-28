@@ -2,16 +2,23 @@ package org.triplea.ai.benchmark.tabulator;
 
 import com.google.gson.JsonObject;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.TreeMap;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.function.ToIntFunction;
 import java.util.stream.IntStream;
 import javax.annotation.Nullable;
 import org.apache.commons.math3.stat.regression.SimpleRegression;
+import org.triplea.ai.benchmark.tabulator.Progress.Lopsided;
+import org.triplea.ai.benchmark.tabulator.Progress.Losses;
 import org.triplea.ai.benchmark.tabulator.Progress.Overall;
 import org.triplea.ai.benchmark.tabulator.Progress.Pooled;
+import org.triplea.ai.benchmark.tabulator.Progress.PooledLosses;
 import org.triplea.ai.benchmark.tabulator.Progress.PooledRound;
 import org.triplea.ai.benchmark.tabulator.Progress.Round;
 import org.triplea.ai.benchmark.tabulator.Progress.Seat;
@@ -25,7 +32,10 @@ final class ProgressBuilder {
 
   private ProgressBuilder() {}
 
-  /** One kata seat's games in both runs; {@code baselineScores} and {@code scores} are 0 to 1. */
+  /**
+   * One kata seat's games in both runs; {@code baselineScores} and {@code scores} are 0 to 1. The
+   * battles are those of each game that recorded them.
+   */
   record SeatGames(
       String kata,
       String seat,
@@ -33,7 +43,9 @@ final class ProgressBuilder {
       List<TreeMap<Integer, JsonObject>> baseline,
       List<TreeMap<Integer, JsonObject>> games,
       List<Double> baselineScores,
-      List<Double> scores) {}
+      List<Double> scores,
+      Collection<List<Battle>> baselineBattles,
+      Collection<List<Battle>> battles) {}
 
   static Progress build(final int run, final List<SeatGames> seatGames) {
     final List<Seat> seats =
@@ -84,7 +96,31 @@ final class ProgressBuilder {
         s.games().size(),
         rounds,
         trend,
-        decided ? Stats.difference(s.baselineScores(), s.scores()) : null);
+        decided ? Stats.difference(s.baselineScores(), s.scores()) : null,
+        s.baselineBattles().isEmpty() || s.battles().isEmpty()
+            ? null
+            : new Lopsided(losses(s, b -> true), losses(s, b -> !b.forced())));
+  }
+
+  private static Losses losses(final SeatGames s, final Predicate<Battle> counts) {
+    final Predicate<Battle> lost =
+        counts.and(Battle::isLopsided).and(b -> b.round() <= s.maxRounds());
+    final List<Double> baselineTuv = perGame(s.baselineBattles(), lost, Battle::net);
+    final List<Double> baselineBattles = perGame(s.baselineBattles(), lost, b -> 1);
+    return new Losses(
+        Stats.difference(baselineTuv, perGame(s.battles(), lost, Battle::net)),
+        Stats.difference(baselineBattles, perGame(s.battles(), lost, b -> 1)),
+        Stats.summarize(baselineTuv).mean(),
+        Stats.summarize(baselineBattles).mean());
+  }
+
+  private static List<Double> perGame(
+      final Collection<List<Battle>> games,
+      final Predicate<Battle> counts,
+      final ToIntFunction<Battle> value) {
+    return games.stream()
+        .map(battles -> (double) battles.stream().filter(counts).mapToInt(value).sum())
+        .toList();
   }
 
   private static Overall overall(final List<Seat> seats) {
@@ -128,7 +164,25 @@ final class ProgressBuilder {
                 .map(Seat::score)
                 .filter(Objects::nonNull)
                 .map(d -> d.times(100))
-                .toList()));
+                .toList()),
+        pooledLosses(seats, Lopsided::all),
+        pooledLosses(seats, Lopsided::unforced));
+  }
+
+  @Nullable
+  private static PooledLosses pooledLosses(
+      final List<Seat> seats, final Function<Lopsided, Losses> which) {
+    final List<Losses> losses =
+        seats.stream().map(Seat::lopsided).filter(Objects::nonNull).map(which).toList();
+    final Pooled tuv = pooled(losses.stream().map(Losses::tuv).toList());
+    final Pooled battles = pooled(losses.stream().map(Losses::battles).toList());
+    return tuv == null || battles == null
+        ? null
+        : new PooledLosses(
+            tuv,
+            battles,
+            losses.stream().mapToDouble(Losses::baselineTuv).average().orElseThrow(),
+            losses.stream().mapToDouble(Losses::baselineBattles).average().orElseThrow());
   }
 
   @Nullable

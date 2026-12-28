@@ -80,7 +80,9 @@ final class ScorecardBuilder {
                 baselineRounds,
                 rounds,
                 scores(finished(baselineGames), seat),
-                scores(finished(games), seat)));
+                scores(finished(games), seat),
+                runs.get(0).battles(baselineGames).values(),
+                runs.get(run).battles(games).values()));
       }
     }
     return ProgressBuilder.build(run, seatGames);

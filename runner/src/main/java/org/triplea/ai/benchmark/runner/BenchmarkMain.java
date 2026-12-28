@@ -16,6 +16,7 @@ import java.io.UncheckedIOException;
 import java.lang.management.ManagementFactory;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -36,11 +37,12 @@ import org.triplea.ai.benchmark.metrics.Metrics;
  *
  * <p>Args: {@code --kata-dir <dir> (--list | --out <dir> --ai <name> --kata <glob> [--workers <n>]
  * [--minutes <n>] [--thorough true] [--answer <name>] [--baseline <run dir>] [--triplea <dir>] |
- * --save-start <file> --kata <name> [--ai <name>])}. No pair starts after {@code --minutes} (0: no
- * deadline); {@code --thorough} plays each kata's {@code thorough_rounds}; {@code --answer} plays
- * each position's first turn from its {@code <name>.json}; a baseline run lets {@link EarlyStop}
- * end a kata early. {@code --save-start} writes a kata's start as a save. {@link WorkerPool} starts
- * this same class with {@code --play} for each game.
+ * --save-start <file> --kata <name> [--ai <name>] | --battles <run dir>)}. No pair starts after
+ * {@code --minutes} (0: no deadline); {@code --thorough} plays each kata's {@code thorough_rounds};
+ * {@code --answer} plays each position's first turn from its {@code <name>.json}; a baseline run
+ * lets {@link EarlyStop} end a kata early. {@code --save-start} writes a kata's start as a save.
+ * {@code --battles} adds the battles to a finished run recorded without them, from its saves.
+ * {@link WorkerPool} starts this same class with {@code --play} for each game.
  */
 public final class BenchmarkMain {
   /** System property naming the frozen build folder this JVM runs from, if any. */
@@ -63,6 +65,10 @@ public final class BenchmarkMain {
           catalog.named(require(opts, "kata")),
           Path.of(opts.get("save-start")),
           opts.getOrDefault("ai", ""));
+      System.exit(0);
+    }
+    if (opts.containsKey("battles")) {
+      addBattles(catalog, Path.of(opts.get("battles")));
       System.exit(0);
     }
     if (opts.containsKey("play")) {
@@ -156,6 +162,34 @@ public final class BenchmarkMain {
     System.out.println("SAVED " + file);
   }
 
+  /** Adds the battles to the games of a finished run that lack them and have a save. */
+  private static void addBattles(final KataCatalog catalog, final Path runDir) throws IOException {
+    final Map<String, Object> run = JsonlWriter.parse(Files.readString(runDir.resolve("run.json")));
+    if (run.get("ended_at") == null) {
+      throw new IllegalArgumentException("still playing, or killed: " + runDir);
+    }
+    HeadlessEngine.bootstrap();
+    final Map<String, Integer> eventsAtStart = new TreeMap<>();
+    final Path file = runDir.resolve("games.jsonl");
+    final Path part = runDir.resolve("games.jsonl.part");
+    try (JsonlWriter games = new JsonlWriter(part)) {
+      for (final String line : Files.readAllLines(file)) {
+        final Map<String, Object> game = JsonlWriter.parse(line);
+        final Path save = saveFile(runDir, (String) game.get("game"));
+        if (!game.containsKey("battles") && Files.exists(save)) {
+          final int skip =
+              eventsAtStart.computeIfAbsent(
+                  (String) game.get("kata"),
+                  kata -> BattleLog.countEvents(HeadlessEngine.load(catalog.named(kata))));
+          game.put("battles", BattleLog.read(save, (String) game.get("seat"), skip));
+        }
+        games.write(game);
+      }
+    }
+    Files.move(part, file, StandardCopyOption.REPLACE_EXISTING);
+    System.out.println("BATTLES " + file);
+  }
+
   /** Worker mode: plays the one game named in {@code opts}, writing its data to the part folder. */
   private static void playWorker(final KataCatalog catalog, final Map<String, String> opts)
       throws IOException {
@@ -212,9 +246,13 @@ public final class BenchmarkMain {
     return kata.name() + "/" + seat + "/" + pair;
   }
 
+  private static Path saveFile(final Path runDir, final String gameId) {
+    return runDir.resolve("saves").resolve(gameId.replace('/', '-') + ".tsvg");
+  }
+
   /** Saves the finished game to {@code saves/}; its history holds every move. */
   private static void save(final GameData data, final Path runDir, final String gameId) {
-    final Path file = runDir.resolve("saves").resolve(gameId.replace('/', '-') + ".tsvg");
+    final Path file = saveFile(runDir, gameId);
     try {
       Files.createDirectories(file.getParent());
       GameDataManager.saveGame(Files.newOutputStream(file), data);
@@ -233,6 +271,7 @@ public final class BenchmarkMain {
     ServerGame game = null;
     try (GameLog log = GameLog.open(kata.detail(), sinks.runDir(), gameId)) {
       final GameData data = HeadlessEngine.load(kata);
+      final int eventsAtStart = BattleLog.countEvents(data);
       final Sides sides = Sides.of(data, seat);
       final List<ScriptedAi> scripted = new ArrayList<>();
       game =
@@ -307,6 +346,7 @@ public final class BenchmarkMain {
       record.put("end", outcome.end());
       record.put("goal_met", kata.goal().isEmpty() ? null : Goal.met(kata.goal(), data));
       record.put("error", null);
+      record.put("battles", BattleLog.read(saveFile(sinks.runDir(), gameId), seat, eventsAtStart));
       if (!scripted.isEmpty()) {
         record.put("script_log", scripted.stream().flatMap(p -> p.log().stream()).toList());
       }

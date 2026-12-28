@@ -63,6 +63,14 @@ tasks.register<JavaExec>("saveStart") {
     )
 }
 
+tasks.register<JavaExec>("battles") {
+    group = "ai benchmark"
+    description = "Adds the battles to a finished run recorded without them, from its saves (-PrunDir=)."
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass = "org.triplea.ai.benchmark.runner.BenchmarkMain"
+    args("--kata-dir", kataDir, "--battles", providers.gradleProperty("runDir").getOrElse(""))
+}
+
 tasks.register<JavaExec>("listKata") {
     group = "ai benchmark"
     description = "Lists the kata found and their limits."

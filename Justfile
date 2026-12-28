@@ -149,6 +149,14 @@ standings:
 db $query="":
     @{{gradle}} :analysis:database
 
+# The unforced battles a run lost by the most TUV: which, and the save to open. <run> is part of its folder's name
+worst run n="10":
+    @{{just}} triplea='{{triplea}}' db "select game, round, power, iif(seat_attacks, 'attacks ', 'attacked in ') || place battle, net net_tuv, lost, killed, coalesce(save, '-') save from battles join games using (run, game) join runs using (run) where dir like '%{{run}}%' and lopsided and not forced order by net desc limit {{n}}"
+
+# Add the battles to a finished run recorded without them (before Dec 27, 2026), from its saves
+battles run:
+    @{{gradle}} :runner:battles "-PrunDir=$(realpath '{{run}}')"
+
 # Copy a run from build/ into results/baselines/<name>, without logs or steps; refuses a dirty run
 keep run name:
     @[ -f "{{run}}/run.json" ] || { echo "{{run}} is not a run folder" >&2; exit 1; }
