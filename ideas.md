@@ -156,6 +156,9 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   points toward South Africa or three toward Moscow.
 - **Every unit should move every turn.** Leaving a unit that could have moved is a blunder, like a person
   forgetting it. Ending up with units that have nowhere to go is bad play earlier, sometimes a blunder too.
+- **Go where new units add value to the ones already there.** A stack that only sits and defends isn't well
+  used. If a few more units let it move, the gain is the whole stack, not just the few. So the best
+  direction, or enemy, is the one where our additions wake up the most units we already own.
 - **Reach each objective with the least cost, movement included.** Units already in Africa go on taking
   Africa; sending more there is seldom worth their movement. Between moves with about the same result in
   PUs, movement breaks the tie. Slots are sometimes scarce and sometimes plentiful, time is always scarce.
@@ -272,6 +275,7 @@ WW2v3 1941 and 1942, where main scored -61 ±36 TUV.
 | All five together | Dan, Dec 26 | **measured**: -79 ±37, no better than main; `triplea-ai-combo` dff5b025a1 |
 | Pick landings by the front expected on arrival | AI session, Dec 26 | **idea** |
 | An infantry stack in the UK counts as a threat once transports can follow a dominant navy | Dan, Dec 26 | **idea** |
+| Count what an addition unlocks: the units of ours on that side that are stuck defending now and could advance with it. Use it to choose the enemy, the front to reinforce and where to place | Dan, Dec 28 | **idea**, part of the row below first. October's rule that put spare units where they tip a front lost on held-out games (`ideas-october.md` 2.5 row 14), but it didn't count the units set free |
 | The US picks Germany first or Japan first and sends everything there: Germany if it got hurt in the Pacific and Japan has not invested in Asia, Japan if Japan bought factories and left a strong US fleet | Dan, Dec 27 | **idea** |
 | Japan reacts to the US plan: grow fast in Asia and take India when the US goes to Europe, stay ahead at sea when it does not | Dan, Dec 27 | **idea** |
 | Japan's round 1 factories are a bet on the US going to Europe; 30 PUs is almost a carrier with two fighters | Dan, Dec 27 | **idea** |
