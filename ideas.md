@@ -23,8 +23,14 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 - **Units far from home are worth more dead**, since replacements take turns to arrive.
 - **The best defense is sometimes a strong offense.** Trading infantry one for one to take a forward
   territory is good for the side that can retake it.
-- **Light or heavy, not in between.** Either take a territory with as few cheap units as possible,
-  because they will be wiped out, or go heavy enough to hold it.
+- **Minimum, strafe or heavy, nothing in between.** Take a territory with as few cheap units as
+  possible, because they will be wiped out; or fight a round or two and pull back; or go heavy to hold
+  it. Where the front opens up (Africa, large maps) the minimum is about three infantry, so one can be
+  lost and the rest still spread out.
+- **Holding means overwhelming.** This is where the tank stack goes: whatever attacks it should die in
+  the first round, losing everything for about a tenth of ours. Hold where the stack threatens the
+  most next turn, such as Eastern Europe and sometimes Ukraine.
+- **Check every army group against the enemy's largest possible attack**, so none is lost by surprise.
 - **Don't strand tanks.** A won battle that leaves lone tanks in front is a good trade for the enemy.
 - **Three attacks spread too thin lose all three.** Pick the ones that make our factories safe, so
   they can build units for the counterattack.
@@ -95,7 +101,8 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   they see, which is one more reason to kill them. A defender at home places units a round or two
   before a fleet arrives; the attacker who turns back loses two rounds sailing.
 - **Large maps show the same rules more clearly.** On World at War such moves have to be planned a
-  turn or two earlier. What is learned there holds on small maps, with less time.
+  turn or two earlier. What is learned there holds on small maps, with less time. So a rule should hold
+  on World at War first; a plan such as "Germany first" or "Japan first" fits only simple maps.
 - **The UK harasses.** Its worst outcome is Germany ignoring it to go after Russia. It should draw
   about 30 PUs a turn from Germany, and trading a transport and two infantry for a German fighter is
   a great trade: UK PUs for German PUs helps Russia.
@@ -115,6 +122,15 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 - **Air is leverage.** It adds firepower to a trade at almost no cost. A power wants one plane per
   territory it trades each turn (often 4); the side without planes sends 3 land units where the other
   sends 1. Keep armies out of reach of enemy air, or make them small.
+- **Retaking a territory costs an ante.** Each needs a land unit every turn: one with a plane, or two
+  without, to be nearly sure against one infantry. With four neighbors to retake, Moscow pays 4 units
+  and needs 4 planes; without planes it pays 8 or more. Russia usually falls because these trades
+  drain more units than Moscow has left, but retaking nothing loses the income race.
+- **The balanced army**, for an offensive push: per 8 infantry about 2 to 3 artillery, 2 to 3 tanks,
+  2 to 3 fighters and 1 bomber. It is a compass, not a rule: short of planes means buy planes, enough
+  planes means buy tanks or other land units. Infantry in place of the dear units gives up attack and
+  mobility for hit points; only infantry leaves no counter-punch, and then defenders die retaking
+  land. In a big attack AA guns make planes a risk, worth it only when the battle is.
 - **Never give away a fighter on defense.** It belongs in a front territory only if that will hold.
 - **Ships stay together.** A lone ship or a spare transport within reach of a bomber is a blunder. A
   carrier always has fighters on it; without them two destroyers are the better buy.
@@ -133,6 +149,8 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 | Give up a cheap attack when a more valuable one is dropped for lack of units. Without the 65% capture rule, Beta added Norway and then dropped an almost empty Berlin in 7 of 20 games | positions runs, Dec 27; Dan's "three attacks spread too thin" | **built** on everything above, branch `proto/combo3` 2cec1ab104. Russia R1, 20 games: both attacks in 20, TUV +3.6% ±3.0 at round 3, +4.6% ±3.6 at round 4 against main. Takes both the nearly empty London and Berlin in 9 of 10 games each (main 2 and 9). Full games, 120: no measurable difference from main (TUV -0.2% ±1.2 at round 3, +0.4% ±3.2 at round 8; production +0.7% ±4.4) |
 | Count relief for an ally, so the UK values killing a fighter that threatens Russia | Dan, Dec 27 | **built**, part of the same branch |
 | Price the threat by a real defense estimate per territory, less where a counterattack is cheap, instead of fixed weights (factory 1, other land 0.25) | Dan, Dec 27 | **idea**, next step if the first version helps |
+| For each target compare the minimum, the strafe and the heavy hold, and take the best | Dan, Dec 27; also husky81's Commander | **idea**. Beta strafes already; `proto/october` adds cheaper units in trades and enough units to hold |
+| A stack that holds a capture is overwhelming, not just enough, and stands where it threatens most | Dan, Dec 27 | **idea**. `proto/october` does the opposite: it adds the fewest units with which a capture holds |
 | Threat score, cheap trades, support fighter and artillery together | Dec 27 | **built**, branch `proto/combo` 5f64f8ec43 |
 | Don't drop low-value attacks near the capital in defensive stance; that is when killing tanks matters most | code reading, Dec 27 | **idea**; the threat score lifts some of them above the cutoff |
 | Predict which enemy fleets an ally will sink, and plan as if they were gone (Russia R1: the UK sinks the Baltic fleet in 19 of 20 games) | Dan, Dec 27 | **idea** |
@@ -159,6 +177,8 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 | At least one artillery in an infantry stack; eg 3 infantry become 1 artillery and 1 tank | Dan, Dec 27 | **built**, branch `proto/arty` 462e439d51: one swap a turn, only when nothing bought supports the stack and it still holds |
 | A support fighter for powers with a land front, to make trades cheaper | Dan, Dec 27 | **built**, branch `proto/fighter` 6aca45d6c2: buys one when it owns none, the capital holds and enemy land units are within 3 territories |
 | Count the attack bonus artillery gives when upgrading infantry with spare PUs | code reading, Dec 27 | **idea**, partly covered by the artillery branch |
+| Buy toward the balanced army: per 8 infantry 2 to 3 artillery, 2 to 3 tanks, 2 to 3 fighters, 1 bomber; what is most short comes first, once the defense holds | Dan, Dec 27 | **idea**, next; the current mix per power and round is measured with `scratch/threat/unitmix` |
+| One plane per territory a power trades each turn, instead of one fighter in all | Dan, Dec 27 | **idea**, extends `proto/fighter`. Not more than that: too many planes was the bug of November |
 | Place the artillery where it can join next turn's attack, the tank further back | Dan, Dec 27 | **idea** |
 | Don't buy a factory because PUs outrun the slots when ships or planes could use them | Dan's review of game 4, Dec 27 | **built**, branch `proto/no-slot-factory` 81a5916e78, the rule switched off. Russia R1, 20 games as the Allies: TUV +3.5% ±3.2 at round 3, +5.1% ±3.9 at round 4 against main. In 120 full games no clear difference: TUV -0.1% ±1.3 at round 3 and +1.3% ±3.3 at round 8, production +2.7% ±4.3 at round 8. The UK still buys one in India in 14 of 20 by the older rule. The rule (#15226, Nov 8) compares PUs with slots times the average land unit cost, so it ignores ships: the UK bought a factory in round 1 in 60 of 60 games of the Russia R1 position and nearly always another in round 2, at 15 PUs each, in India, South Africa, Eastern Canada or Borneo. It came in between Nov 3 and Nov 8, when part of October's gain was lost |
 | Buy a carrier only with fighters to put on it, and place it with the rest of the fleet | Dan's review of game 4, Dec 27 | **idea**; mostly right already, sea zone 7 in 39 of 41 purchases |
@@ -263,13 +283,15 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 | Work out at the start when each power could kill each opponent, and pick at random among the winning plans | Dan, Oct 26 | **idea**, large; one fixed plan scored -60 in October |
 | Count the race between capitals in turns, with the allied help that arrives between two enemy turns | strategy review, Oct 26 | **idea** |
 | Take fewer risks when ahead, more when behind | theory | **idea** |
-| One plan for the whole alliance: main enemy, where the fleets meet, which coasts need troops; every power works it out the same way | husky81's Commander bot, forum topic 4510, Dec 27 | **idea**, after the main-fleet rule; the fleets' meeting point is the first piece |
+| One plan for the whole alliance: main enemy, where the fleets meet, which coasts need troops; every power works it out the same way | husky81's Commander bot, forum topic 4510, Dec 27 | **dropped** as a fixed plan: Dan, Dec 27: it only encodes Germany first or Japan first and doesn't generalize. The fleets' meeting point waits for the games of the main-fleet rule |
 | Finish off an exposed Allied fleet, and count what sinking it is worth to Germany | husky81's game, forum topic 4509, Dec 27 | **idea**. Hard Beta left the Allied fleet alive in Germany's round 1 on WW2v5 1942 TR and was overrun from the sea |
 
 ## Measuring
 
 | Idea | From | Status |
 |---|---|---|
+| Longer World at War games as a benchmark; only the first round is played today | Dan, Dec 27: rules should hold there first | **idea**, first find out how long a game takes |
+| Study how Russia falls on World at War: units spent on trades against units left in Moscow, by round | Dan, Dec 27 | **idea**, needs the row above |
 | Threat projection as a benchmark number: how much defense the other side must put up next turn | Dan, Dec 27 | **measured**, `defense_short_land`: the PUs of defenders a side lacks on land. Partial correlation at round 3 with the round 8 gaps, beyond TUV and income, in 324 full games of three Beta runs: -0.32 with TUV and -0.28 with income, noise ±0.11; `exposure_land` -0.18 and -0.22 there, and -0.20 and -0.22 in 549 stored games. Confirmed on a fresh run that had no part in picking it (107 games, ±0.19): -0.25 and -0.21, `exposure_land` -0.08 and -0.07. The lead over `exposure_land` is there at round 3 only, not at rounds 2, 4 and 5. Defense needed in all, reach, pinned units and everything at sea did no better and were dropped. Not tested: whether an AI that maximizes it wins more |
 | Choose moves by simulating a turn or two and comparing threat projection, ours against theirs | Dan, Dec 27 | **idea**, once the number is proven. October's rules built directly on pins didn't win games, so measure first |
 | Rehearse the enemy's reply: play out each enemy's best answer, every army used once, for a few versions of our turn (as planned, without the weakest attack, no attacks), and keep the best | husky81's Planner and Strategist bots, forum topic 4510, Dec 27; same direction as the row above | **probing** cost and effect, branch `proto/rehearse`. Beta judges each territory alone against the strongest attack there, so it fears one army in several places. That fits its reported over-defense of Germany and Italy (topic 4509) |
