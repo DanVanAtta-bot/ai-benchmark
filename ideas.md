@@ -263,6 +263,8 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 | Work out at the start when each power could kill each opponent, and pick at random among the winning plans | Dan, Oct 26 | **idea**, large; one fixed plan scored -60 in October |
 | Count the race between capitals in turns, with the allied help that arrives between two enemy turns | strategy review, Oct 26 | **idea** |
 | Take fewer risks when ahead, more when behind | theory | **idea** |
+| One plan for the whole alliance: main enemy, where the fleets meet, which coasts need troops; every power works it out the same way | husky81's Commander bot, forum topic 4510, Dec 27 | **idea**, after the main-fleet rule; the fleets' meeting point is the first piece |
+| Finish off an exposed Allied fleet, and count what sinking it is worth to Germany | husky81's game, forum topic 4509, Dec 27 | **idea**. Hard Beta left the Allied fleet alive in Germany's round 1 on WW2v5 1942 TR and was overrun from the sea |
 
 ## Measuring
 
@@ -270,6 +272,8 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 |---|---|---|
 | Threat projection as a benchmark number: how much defense the other side must put up next turn | Dan, Dec 27 | **building**. In 549 stored games the existing `exposure_land` at round 3 says something about round 8 that TUV and income don't: partial correlation -0.20 with TUV and -0.22 with income, noise ±0.08; `exposure_air` says nothing |
 | Choose moves by simulating a turn or two and comparing threat projection, ours against theirs | Dan, Dec 27 | **idea**, once the number is proven. October's rules built directly on pins didn't win games, so measure first |
+| Rehearse the enemy's reply: play out each enemy's best answer, every army used once, for a few versions of our turn (as planned, without the weakest attack, no attacks), and keep the best | husky81's Planner and Strategist bots, forum topic 4510, Dec 27; same direction as the row above | **probing** cost and effect, branch `proto/rehearse`. Beta judges each territory alone against the strongest attack there, so it fears one army in several places. That fits its reported over-defense of Germany and Italy (topic 4509) |
+| Play against bots that share no code with ours (husky81's Strategist and Commander) | forum topic 4510, Dec 27 | **waiting** for a runnable copy, which Dan asked for in the topic. Hard, Hard Beta and Hard 16 share one program, so games between them can hide weaknesses they all have |
 | All land changes that measured no worse, in one build | Dan's bar, Dec 27: no worse is enough, see `CLAUDE.md` | **building**, branch `proto/keep1`: threat value, cheap trades, a fighter and an artillery for trades, border guards, no factory for extra slots, one unit into empty land, planes where they gain most. Played twice, 240 games against 240 of main |
 | Bring back October's neutral ideas that today's code still lacks | Dan, Dec 27 | **building**, branch `proto/october`. October dropped them only for lacking a clear gain; its losers stay out until we know why they lost |
 | Keep a plane with an ally's fleet when it saves the fleet | Dan's review of game 6, Dec 27 | **building**, branch `proto/stay-with-fleet`. The US fighter left the UK carrier in sz6: Germany's win chance rose from 44% to 84%, the expected loss from 11 to 28 TUV. With the fighter and one destroyer more it is 19% and 0 TUV, and that destroyer was there: it stood in sz8 beside a US transport |
