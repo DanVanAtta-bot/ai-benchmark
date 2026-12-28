@@ -179,7 +179,9 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   cruiser in sea zone 13 keeps the US out of the Mediterranean.
 - **Italy guards the rear.** It retakes France and shields German stacks, so German units can attack.
 - **Trading UK units for German ones helps the Allies,** even at 50:50, above all for planes: Germany has
-  to attack, and allies stack only in defense.
+  to attack, and allies stack only in defense. A German unit also does two jobs, attacking Russia and
+  holding off the UK, so losing it hurts both. And the UK can only help defend Russia with a transport
+  chain or planes, which is expensive, so its PUs do more by drawing out and matching Germany's.
 - **A new factory is for when the forward ones are full**, and never behind them: units from Eastern
   Canada still need a transport or a turn of flying.
 
@@ -309,6 +311,7 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 | Idea | From | Status |
 |---|---|---|
 | **Attack vectors in movement:** each power keeps a direction toward enemy factories, and a move counts by the turns it brings a unit closer. Units on islands go to the front, units at the front aren't shipped away | Dan, Oct 29 and Dan's review of 8 cases, Dec 28 | **building**, `proto/attack-vector`. October's version (`ideas-october.md` 2.5 row 14) was paused: it steered purchases and placement, which were already concentrated, while the gap was in movement |
+| **Value a unit by what it costs to have it there:** its price plus the turns, and the transport, it took to arrive. Ours at the front is worth more than a new one at home, and so is the enemy's: Germans near Moscow, Japanese in Asia, Americans anywhere overseas | Dan, Dec 27 and 28: "I don't think we are currently valuing that, and it hurts your play" | **idea**, next after `proto/cheap-captures` and `proto/attack-vector`, which both need it |
 | Unload troops onto land they can take instead of keeping them aboard | Dan's review of 8 cases, Dec 28 | **building**, same branch |
 | Trades and captures that will be retaken use infantry and artillery when they are in reach, never tanks; planes never stand alone on land | Dan's review of 8 cases, Dec 28 | **building**, `proto/cheap-captures`; compare October's cheaper units in trades (`proto/october`) |
 | Leave a coast to its land units when the fleet can't stop the landing | Dan's review of 8 cases, Dec 28 | **idea**, case 2 |
