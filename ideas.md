@@ -28,6 +28,9 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   they can build units for the counterattack.
 - **Infantry first, but not only infantry.** A stack needs about one artillery, or a support fighter,
   to have any combat power. Hard goes too far the other way: it buys artillery to defend with.
+- **Going from capital to capital is a good path only if it can be paid for.** A landing across the sea
+  costs the attacker several times what the defender spends to stop it, unless the defender is busy
+  on another front.
 - **The UK harasses.** Its worst outcome is Germany ignoring it to go after Russia. It should draw
   about 30 PUs a turn from Germany, and trading a transport and two infantry for a German fighter is
   a great trade: UK PUs for German PUs helps Russia.
@@ -147,6 +150,7 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 | Idea | From | Status |
 |---|---|---|
 | Japan should not invade North America | Dan, forum topic 4509 | **idea**, counted Dec 27 in 120 games of 8 rounds: Hard Beta's Japan lands in 52 of 60, mostly Alaska from round 3 to 5, brings about 44 TUV, loses about 18 on land for 9 killed and seldom still holds more than one territory; it took Western United States once. Hard Beta as the US lost it in 0 of 60 |
+| Count what an overseas invasion costs before going for a capital. To invade the US a power needs about 4 times its income: a navy with carriers and fighters off the coast, a chain of transports, then the troops, while the US only matches planes 3:4 and infantry 1:1. That makes UK production in India and Australia, and Russia by Siberia or China, the better targets | Dan, Dec 27 | **building**, branch `proto/overseas`. Cause: `ProTerritoryValueUtils.findEnemyCapitalsAndFactoriesValue` pulls troops and transports harder the richer the enemy is and never counts the cost. First version: scale the pull by my income over 4 times the owner's, unless my side has a factory on that land mass, so landings in Europe keep their value |
 | UK reinforces Karelia by transport when a few units tip the defense | Dan, Dec 27 | **idea** |
 | Keep lone ships with the fleet: the UK destroyer of sea zone 9 joins it in 29 of 40 games and wanders off alone in the others | Dan's review of game 4, Dec 27 | **idea** |
 | Give up a front territory that falls anyway: leave an AA gun against blitzing, and no allied fighter | Dan's review of game 4, Dec 27 | **idea** |
