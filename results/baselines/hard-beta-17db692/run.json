@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "ai": "Hard Beta",
+  "build": "main-1227",
+  "git_sha": "17db6927a9062b59a2c5f0916451ac134932c0bc",
+  "git_describe": "2026-12.16.16165-51-g17db6927a9",
+  "git_dirty": false,
+  "benchmark_sha": "4a8757f0e45a2ebefa3123fe6b7fe552d20323b1",
+  "benchmark_dirty": false,
+  "workers": 16,
+  "minutes": 75,
+  "thorough": false,
+  "answer": null,
+  "java": "25.0.5",
+  "cpus": 32,
+  "started_at": "2026-12-28T05:27:32.541758220Z",
+  "ended_at": "2026-12-28T06:14:43.820980197Z",
+  "baseline": null,
+  "kata": [
+    {
+      "name": "lhtr",
+      "description": "LHTR full game, the main map of the Pro AI tuning runs",
+      "start": {
+        "map": "lhtr.xml"
+      },
+      "seats": [
+        "Axis",
+        "Allies"
+      ],
+      "reference_ai": "Hard 16",
+      "limits": {
+        "rounds": 8,
+        "thorough_rounds": 30,
+        "min_games": 4,
+        "max_games": 20,
+        "game_timeout_minutes": 30,
+        "stop_after": null
+      },
+      "primary_metric": "tuv",
+      "metrics": [
+        "tuv",
+        "income",
+        "pus",
+        "units",
+        "vc",
+        "exposure_air",
+        "exposure_land",
+        "capitals_threatened",
+        "transports_exposed",
+        "navy_exposed",
+        "defense_short_land",
+        "bought_tuv",
+        "lost_tuv",
+        "captures",
+        "recaptured"
+      ],
+      "props": {},
+      "detail": false,
+      "bid": null,
+      "scripts": [],
+      "goal": {}
+    },
+    {
+      "name": "ww2v3-1941",
+      "description": "WW2v3 1941 full game with the human Allies bid, co-equal with LHTR in the Pro AI tuning runs",
+      "start": {
+        "map": "WW2v3-1941.xml"
+      },
+      "seats": [
+        "Axis",
+        "Allies"
+      ],
+      "reference_ai": "Hard 16",
+      "limits": {
+        "rounds": 8,
+        "thorough_rounds": 30,
+        "min_games": 4,
+        "max_games": 20,
+        "game_timeout_minutes": 30,
+        "stop_after": null
+      },
+      "primary_metric": "tuv",
+      "metrics": [
+        "tuv",
+        "income",
+        "pus",
+        "units",
+        "vc",
+        "exposure_air",
+        "exposure_land",
+        "capitals_threatened",
+        "transports_exposed",
+        "navy_exposed",
+        "defense_short_land",
+        "bought_tuv",
+        "lost_tuv",
+        "captures",
+        "recaptured"
+      ],
+      "props": {
+        "Honorable Surrender": "true",
+        "Projection of Power": "false"
+      },
+      "detail": false,
+      "bid": "WW2v3-1941.bid.json",
+      "scripts": [],
+      "goal": {}
+    },
+    {
+      "name": "ww2v3-1942",
+      "description": "WW2v3 1942 full game with the human Allies bid, the 1941 kata\u0027s later start",
+      "start": {
+        "map": "WW2v3-1942.xml"
+      },
+      "seats": [
+        "Axis",
+        "Allies"
+      ],
+      "reference_ai": "Hard 16",
+      "limits": {
+        "rounds": 8,
+        "thorough_rounds": 30,
+        "min_games": 4,
+        "max_games": 20,
+        "game_timeout_minutes": 30,
+        "stop_after": null
+      },
+      "primary_metric": "tuv",
+      "metrics": [
+        "tuv",
+        "income",
+        "pus",
+        "units",
+        "vc",
+        "exposure_air",
+        "exposure_land",
+        "capitals_threatened",
+        "transports_exposed",
+        "navy_exposed",
+        "defense_short_land",
+        "bought_tuv",
+        "lost_tuv",
+        "captures",
+        "recaptured"
+      ],
+      "props": {
+        "Honorable Surrender": "true",
+        "Projection of Power": "false"
+      },
+      "detail": false,
+      "bid": "WW2v3-1942.bid.json",
+      "scripts": [],
+      "goal": {}
+    }
+  ]
+}
