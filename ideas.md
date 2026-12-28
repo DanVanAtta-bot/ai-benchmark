@@ -98,11 +98,11 @@ WW2v3 1941 and 1942, where main scored -61 ±36 TUV.
 
 | Idea | From | Status |
 |---|---|---|
-| Multi-turn transport trips | Dan, Dec 26 | **measured**: -54 ±39, no measurable difference; `triplea-ai-transport-plan` 8d7ff09e84 |
-| Sea powers buy the fleet before land units until it is dominant enough | Dan, Dec 26 | **built**, `triplea-ai-fleet-first` 5cc0c41df7; not measured alone |
-| The same, ahead of garrisons, then transports for stranded troops | Dan, Dec 26 | **built**, `triplea-ai-lift-first` 9a83ff1f66; not measured alone |
+| Multi-turn transport trips | Dan, Dec 26 | **measured**: -54 ±39, no measurable difference; https://github.com/triplea-game/triplea/pull/15651 |
+| Sea powers buy the fleet before land units until it is dominant enough | Dan, Dec 26 | **built**, part of https://github.com/triplea-game/triplea/pull/15654; not measured alone |
+| The same, ahead of garrisons, then transports for stranded troops | Dan, Dec 26 | **built**, https://github.com/triplea-game/triplea/pull/15654; a capital that the next landing would take is defended first, which holds London in `sealion-hold` 10 of 10 (0 without it); not measured alone |
 | One plane a turn against landings, once the land attack is winning | Dan, Dec 26 | **built**, `triplea-ai-coast-planes` 1376707c8a; on hold behind the support fighter |
-| An outmatched navy runs to the strongest friendly one, or makes a last stand | Dan, Dec 26 | **built**, `triplea-ai-navy-run` 67b4d1ae16; not measured alone |
+| An outmatched navy runs to the strongest friendly one, or makes a last stand | Dan, Dec 26 | **built**, https://github.com/triplea-game/triplea/pull/15652; not measured alone. Open: in `sealion-hold` the US Pacific fleet leaves the west coast in round 1 in 6 of 10 games |
 | All five together | Dan, Dec 26 | **measured**: -79 ±37, no better than main; `triplea-ai-combo` dff5b025a1 |
 | Pick landings by the front expected on arrival | AI session, Dec 26 | **idea** |
 | An infantry stack in the UK counts as a threat once transports can follow a dominant navy | Dan, Dec 26 | **idea** |
