@@ -145,6 +145,9 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   adds value and turning back wastes it. Japan's is Asia toward Russia and India: islands and Japan
   feed Asia, and troops already in Asia drive deeper. Taking them back to Alaska, which has no next
   target, wastes their travel and the transport's load. The islands, Hawaii too, are fine on the way.
+- **A unit costs its price, the factory slot that built it and the turns it travelled.** Slots are sometimes
+  scarce and sometimes plentiful; time is always scarce. Getting a unit to a place that is hard to reach
+  raises its value, but only along the attack vector: toward Moscow, not to South Africa.
 - **Focus wins; splitting the US loses.** Put its purchases in one ocean. Two carriers and two fighters
   bought for the Atlantic, where the UK already ruled, were what the Pacific fleet lacked two turns later.
 - **Making the enemy respond is almost winning, and so is being able to ignore them.** Forcing a power to
@@ -311,7 +314,7 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 | Idea | From | Status |
 |---|---|---|
 | **Attack vectors in movement:** each power keeps a direction toward enemy factories, and a move counts by the turns it brings a unit closer. Units on islands go to the front, units at the front aren't shipped away | Dan, Oct 29 and Dan's review of 8 cases, Dec 28 | **building**, `proto/attack-vector`. October's version (`ideas-october.md` 2.5 row 14) was paused: it steered purchases and placement, which were already concentrated, while the gap was in movement |
-| **Value a unit by what it costs to have it there:** its price plus the turns, and the transport, it took to arrive. Ours at the front is worth more than a new one at home, and so is the enemy's: Germans near Moscow, Japanese in Asia, Americans anywhere overseas | Dan, Dec 27 and 28: "I don't think we are currently valuing that, and it hurts your play" | **idea**, next after `proto/cheap-captures` and `proto/attack-vector`, which both need it |
+| **Value a unit by what it costs to have it there:** its price plus the turns, and the transport, it took to arrive. Ours at the front is worth more than a new one at home, and so is the enemy's: Germans near Moscow, Japanese in Asia, Americans anywhere overseas. Three parts: PUs, the factory slot (only when slots are scarce), and turns (always). Distance counts only toward the enemy factories we head for | Dan, Dec 27 and 28: "I don't think we are currently valuing that, and it hurts your play" | **idea**, next after `proto/cheap-captures` and `proto/attack-vector`, which both need it |
 | Unload troops onto land they can take instead of keeping them aboard | Dan's review of 8 cases, Dec 28 | **building**, same branch |
 | Trades and captures that will be retaken use infantry and artillery when they are in reach, never tanks; planes never stand alone on land | Dan's review of 8 cases, Dec 28 | **building**, `proto/cheap-captures`; compare October's cheaper units in trades (`proto/october`) |
 | Leave a coast to its land units when the fleet can't stop the landing | Dan's review of 8 cases, Dec 28 | **idea**, case 2 |
