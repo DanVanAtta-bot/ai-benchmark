@@ -162,7 +162,8 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   on the island as well as on the carriers. Iwo Jima full of fighters makes Japan turtle.
 - **Always unload where land can be taken.** The troops board again next turn at no loss, and the enemy
   has to spend time taking the island back.
-- **Capture with the cheapest units when the place will be retaken:** infantry, some artillery, and planes
+- **Minimize losses when trading a territory that won't be held.** Dan's main lesson of the eight cases, and
+  the easiest rule: 3 infantry and planes, not 1 infantry and 3 tanks. Send infantry, some artillery, and planes
   that fly home. Tanks add hardly any defense for their price; they belong where they can reach several
   targets. This doesn't matter when going heavy or strafing.
 - **If two places can't both be held with infantry as the losses, hold one.** The other gets nothing, or
