@@ -168,6 +168,11 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   targets. The loss should be the least possible, not merely affordable: 1 infantry and 3 tanks are
   18 TUV, 3 infantry 9 for the same effect. The tanks may kill one more unit when they die, so they
   still cost almost 10 TUV more. This doesn't matter when going heavy or strafing.
+- **One infantry or two is decided by what the capture is worth.** Against one infantry, an infantry and a
+  plane risk the capture: at worst infantry for infantry, at best the territory. Send the second when
+  the land matters, as good income or because it blocks movement. With a fighter, one infantry captures
+  54% of the time and two 93%, for about 2.5 TUV more. So the second pays from roughly 4 to 6 PU, our
+  gain and the enemy's loss together; a third doesn't.
 - **If two places can't both be held with infantry as the losses, hold one.** The other gets nothing, or
   one or two infantry as bait; more is a target worth killing.
 - **A doomed fleet is spent, not parked.** Bombard for land battles, or block a sea zone each turn: a
