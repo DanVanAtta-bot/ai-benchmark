@@ -41,6 +41,8 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   126 TUV; 50 against 50 gain nothing.
 - **Enemy planes decide where a fleet can sit.** If Germany keeps enough of them, a fleet in the North
   Sea is dead or too late, and a good UK goes for Africa instead of Europe.
+- **France when Germany is weak, else Africa.** A landing that Germany throws out cheaply every turn loses
+  the war for the UK, however good each single landing looks.
 - **Planes multiply other forces or hold the sea.** Beyond that they are too many.
 - **The landing multiple can be calculated.** Against 2 infantry and 1 fighter (16 PUs) the attacker
   brings infantry, artillery, a fighter, a carrier for it, a transport and a destroyer to take hits
