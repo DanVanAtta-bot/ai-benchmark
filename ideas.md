@@ -50,6 +50,11 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   in place, since nobody can leave without exposing the others; fleets suffer less from it.
 - **A naval power that loses its fleet has lost the game.** Losing it is sometimes unavoidable, but
   never by scattering ships or leaving them open to planes one by one.
+- **Build a navy only where it will live or can get away.** On World at War ANZAC saves up two carriers
+  and three fighters, then Yamamoto's main fleet sails down and sinks everything for some battleship
+  damage. That is over 50 TUV for nothing.
+- **Battleships suit the side that already dominates.** Their free hit keeps a sailing fleet whole, but
+  they are too expensive for winning the race.
 - **Enemy planes decide where a fleet can sit.** If Germany keeps enough of them, a fleet in the North
   Sea is dead or too late, and a good UK goes for Africa instead of Europe.
 - **France when Germany is weak, else Africa.** A landing that Germany throws out cheaply every turn loses
@@ -235,6 +240,8 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 |---|---|---|
 | Threat projection as a benchmark number: how much defense the other side must put up next turn | Dan, Dec 27 | **building**. In 549 stored games the existing `exposure_land` at round 3 says something about round 8 that TUV and income don't: partial correlation -0.20 with TUV and -0.22 with income, noise ±0.08; `exposure_air` says nothing |
 | Choose moves by simulating a turn or two and comparing threat projection, ours against theirs | Dan, Dec 27 | **idea**, once the number is proven. October's rules built directly on pins didn't win games, so measure first |
+| Buy no fleet that can't live: with its allies it must hold against the rival's fleet and next build | Dan, Dec 27 | **building**, branch `proto/living-fleet`. `purchaseFleetFirst` (triplea PR 15654) keeps buying ships when the PUs run out before the race is won, and checks safety only one turn ahead |
+| Count one-sided fleet losses: 30 TUV or more lost at sea for at most a third of that | Dan, Dec 27 | **measured** once, 60 games per side of 8 rounds, without the sea PRs: Beta's UK has 0.62 a game and Hard 16's 0.38, 23 against 14 TUV (37 against 23 cases, not yet beyond luck); the US 0.57 and 0.50. Nearly all happen when the fleet is attacked, not when it attacks |
 | Pull a chased fleet back toward an ally while buying planes, then strike the pursuer | Dan, Dec 27 | **idea**, extends the navy run of triplea PR 15652 |
 | Keep friendly fleets grouped at the moment the big enemy fleet moves, by turn order | Dan, Dec 27 | **idea** |
 | Rounds Russia holds Karelia and Caucasus, and German tanks in reach of its factories, as a score | Dan, Dec 27 | **idea**; counted by hand on 40 games: Beta's Russia held Caucasus at round 5 in 9 of 20, Hard's in 16 |
