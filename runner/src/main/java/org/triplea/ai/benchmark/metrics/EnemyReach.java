@@ -9,6 +9,7 @@ import games.strategy.triplea.ai.pro.data.ProTerritory;
 import games.strategy.triplea.ai.pro.data.ProTerritoryManager;
 import games.strategy.triplea.ai.pro.util.ProBattleUtils;
 import games.strategy.triplea.delegate.Matches;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -19,8 +20,8 @@ import java.util.Set;
  * The strongest enemy attack on each territory a player holds or has units in, by Pro AI's own
  * reach model: it takes the strongest single enemy player per territory, not combined alliance
  * attacks, and its strength is {@link ProBattleUtils#estimateStrengthDifference}, where 50 is an
- * even fight. Several metrics read it at the same turn end, so the last result per player is cached
- * until the game state moves on.
+ * even fight. Several metrics read it at the same turn end, so the results are cached until the
+ * game state moves on.
  */
 final class EnemyReach {
   /** An enemy attack likely to win; see the class comment for the scale. */
@@ -33,25 +34,20 @@ final class EnemyReach {
     }
   }
 
-  private record Key(GameData data, int round, int step, String player) {}
+  private record Key(GameData data, int round, int step) {}
 
   private static Key cachedKey;
-  private static Map<Territory, Threat> cached;
+  private static final Map<String, Map<Territory, Threat>> cached = new HashMap<>();
 
   private EnemyReach() {}
 
   static synchronized Map<Territory, Threat> of(final GameData data, final GamePlayer player) {
-    final Key key =
-        new Key(
-            data,
-            data.getSequence().getRound(),
-            data.getSequence().getStepIndex(),
-            player.getName());
+    final Key key = new Key(data, data.getSequence().getRound(), data.getSequence().getStepIndex());
     if (!key.equals(cachedKey)) {
-      cached = compute(data, player);
+      cached.clear();
       cachedKey = key;
     }
-    return cached;
+    return cached.computeIfAbsent(player.getName(), name -> compute(data, player));
   }
 
   private static Map<Territory, Threat> compute(final GameData data, final GamePlayer player) {
