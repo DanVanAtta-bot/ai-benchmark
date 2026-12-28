@@ -36,8 +36,24 @@ Before believing a difference:
 - A `WARNING` about the reference AI means the runs can't be compared at all; about the round cap,
   that only the rounds both played can.
 
-An AI change is not an improvement until it was measured this way. Store what you measured
-(`just keep`), so the next session doesn't have to replay it.
+## When to keep a change
+
+**No worse is the bar** (Dan, Dec 27). Small gains add up, and a run of 120 games can't show them: its
+±3% of TUV at round 8 is wider than most single rules are worth.
+
+- **Keep** a change that does what it is for (a position, or a count over saved games) and isn't
+  clearly worse in full games. Don't drop it, or hold it back, for lacking a clear gain. Say "no
+  worse", never "better", until a run shows it.
+- **Clearly better:** find out why, and push further that way.
+- **Clearly worse** (the interval excludes 0): find out why before giving up the idea. Often the rule
+  is right and its trigger is wrong.
+- **Check the pile, not only the pieces.** Small losses hide as well as small gains do. After every few
+  kept changes, play all of them together against the version before the first, with at least twice
+  the games. In October seven sensible rules, several of them neutral alone, went 7-23 together as the
+  Allies.
+
+Measure every change before keeping it, and store what you measured (`just keep`), so the next session
+doesn't have to replay it.
 
 To check one skill (does it defend a capital, does it use its transports), use the hand-made
 positions: `just positions`, see "Hand-made positions" in `README.md`. They show what an AI can't do,
