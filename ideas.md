@@ -80,6 +80,12 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 | Send each plane where it adds the most, not where the win chance is lowest | Dan's review of game 4, Dec 27 | **built**, branch `proto/no-waste` b5ab1436aa, not measured yet: a plane its attack wins without goes where it gains at least 1 TUV, or stays out. UK round 1 sends bomber and fighter against one fighter in Morocco in 40 of 40 games. By simulation the bomber adds 0.8 TUV there and 3.3 against the fleet in sea zone 5, where a fighter was lost in 10 of 40 |
 | Add a destroyer to air attacks on ships, to take the hit | Dan's review of game 4, Dec 27 | **idea**. US round 1, sea zone 53: +1.5 TUV by simulation with the destroyer from sea zone 44 |
 | Bomb with a bomber that has no better attack, also past an AA gun | Dan's review of game 4, Dec 27 | **idea**; today a bomber is only moved from a won attack to a raid on a factory without AA |
+| Judge a set of attacks by the chance that all the needed ones win; today each is tested alone. Russia's three round 1 attacks all win 35% of the time with dice, 69% in Low Luck. Use it to choose between sets, not to attack less | Dan's "three attacks spread too thin", strategy review, Oct 26 | **idea** |
+| Give enemy transports extra worth as targets | forum and strategy review, Oct 26 | **idea**, could join the threat score |
+| Count objectives and victory cities when deciding whether to retreat, and in bids; `ProRetreatAi.captureValue` knows only production, factory and capital | October notes | **idea** |
+| Weaken any blocker for an ally's next move ("can opener"), not only capitals and factories | forum | **idea**, partly in main |
+| Ask of pins together whether one stack can cover every threatened place | strategy review, Oct 26 | **idea**, large; simple pins were neutral in October |
+| Use the estimate of fighters shooting at escorts when choosing raids; respect the LHTR damage limit | October notes | **idea** |
 
 ## Purchases
 
@@ -93,6 +99,17 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 | Buy a carrier only with fighters to put on it, and place it with the rest of the fleet | Dan's review of game 4, Dec 27 | **idea**; mostly right already, sea zone 7 in 39 of 41 purchases |
 | A US factory in France once it can be held | Dan's review of game 4, Dec 27 | **idea** |
 | Buy planes to match the number of territories traded each turn | Dan's review of game 4, Dec 27 | **idea**, extends the support fighter |
+| Switch "don't get cooked" (cheapest capital defense when the enemy strikes first) off on WW2v3, or limit it. October: -22 ±17 nElo on WW2v3 1941, +43 ±33 on LHTR; main applies it everywhere | October notes | **idea**, cheap to test |
+| Count an enemy's saved PUs in the capital clock; a hoard looks like one normal income | code reading, Dec 27 | **idea** |
+| Limit enemy buys in the capital clock to what the factories can place | AI session, Dec 27 | **built**, draft triplea PR 15653; full games queued |
+| Script Germany's opener: 3 to 4 tanks in round 1 as a threat, two rounds of infantry, then only fast units | Dan, Oct 26 | **idea**; October's opener scripts gained 25 ±13 TUV for Russia |
+| Don't buy units for a stack the enemy can kill. If it can only strafe the stack, pad it with infantry | Dan, Oct 26 | **idea** |
+| Fit the strength estimate to the battle calculator; one margin of 1.2 serves 5 units and 50 | strategy review, Oct 26 | **idea**, can be checked offline |
+| Look for more purchase checks that read the real board while planning on the simulated one; that kind of bug gave October's two biggest purchase fixes | October notes | **idea** |
+| Don't repair damage where the slots aren't needed | forum, October | **idea** |
+| Score support units such as headquarters by what they give, also to AA guns | forum p81500 | **idea** |
+| Look at Classic round 5, where the UK bought tanks for London and no transports, and Oztea, where Germany spent 65% on planes. Both codes changed since; kata `classic-r5-british` and `oztea-r9-germans` | forum, Nov | **idea**, replay first |
+| The US buys no transports on No Man's Land Navalland, so its infantry stays home | AI session, Dec 22 | **idea** |
 
 ## Sea and transports
 
@@ -112,6 +129,13 @@ WW2v3 1941 and 1942, where main scored -61 ±36 TUV.
 | The US picks Germany first or Japan first and sends everything there: Germany if it got hurt in the Pacific and Japan has not invested in Asia, Japan if Japan bought factories and left a strong US fleet | Dan, Dec 27 | **idea** |
 | Japan reacts to the US plan: grow fast in Asia and take India when the US goes to Europe, stay ahead at sea when it does not | Dan, Dec 27 | **idea** |
 | Japan's round 1 factories are a bet on the US going to Europe; 30 PUs is almost a carrier with two fighters | Dan, Dec 27 | **idea** |
+| Leftover transports go to the "safest" sea zone even if it isn't safe, and no warship goes along (`ProNonCombatMoveAi`). October lost about 36 TUV a game to it on Revised; the forum's most common complaint about ships | October notes | **idea**; buying escorts failed (-28 ±39), moving them was never tried |
+| Count own and friendly ships one zone away when buying a fleet; ignoring them decides 22 to 27% of Japan's turns | sea session, Dec 27 | **idea** |
+| The buying order protects a sea zone first and can leave nothing for transports | sea session, Dec 27 | **idea** |
+| Limit the rival's next fleet to its factory slots (`ProPurchaseUtils.findBestFleet`) | sea session, Dec 27 | **idea** |
+| A bid pays for transports and then drops them, since only the cargo is added to a bid's sea zone | sea session, Dec 27 | **idea**, bug; the fix changes the AI's bids, so measure it |
+| Free carrier deck counts allied carriers but only our own planes | October notes | **idea**, bug |
+| Buy a carrier once there is a set number of fighters, or enough to fill it? | question to Dan, Nov 2 | **idea**; Dan, Dec 27: a carrier always has its fighters |
 
 ## Seeing attacks coming
 
@@ -124,6 +148,11 @@ WW2v3 1941 and 1942, where main scored -61 ±36 TUV.
 | Buy only what arrives before the target falls | Dan, Dec 27 | **idea**, position ready (5) |
 | Count troops already aboard enemy transports | hand-made position, Dec 27 | **measured**: fixed by triplea PR 15634 (6) |
 | Beta drops London for a Moscow attack it then drops too | hand-made position, Dec 27 | **idea** (7) |
+| Try a smaller garrison before giving up a factory, and count what the land earns in its worth | garrison check, Dec 27 | **idea**, not urgent: Hard Beta now holds the rebuilt positions in 9 and 10 of 10 |
+| Garrison rich land without a factory that only a landing can reach, such as Paris on Axis Ascension (12 PUs) | forum p81473 | **idea**, changes play on every map: Dan decides the approach |
+| Count enemy armies that attack in turn also outside capitals and factories | October notes | **idea**; nobody showed it costs games |
+| Look two turns ahead for the capital only from round 5 or when enemy stacks are one move away | October notes | **idea**; the general version turtled |
+| If a copy of the board fails, the planner treats all attackers as dead, or an enemy as harmless, without a word (`ProSimulateTurnUtils`, `ProBidPlanner`) | code reading | **idea**, bug, never seen in a game |
 
 These were scored on 565 recorded games, as warnings only; no AI plays with them yet.
 
@@ -157,6 +186,9 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 | Leave something near France to retake it. Partly an artifact: Germany had no PUs in game 4 | Dan's review of game 4, Dec 27 | **idea**, look again in a corrected game |
 | UK measured by the PUs it draws from Germany each turn (target about 30) | Dan, Dec 27 | **idea**, needs a metric |
 | Japan's opening: Hard spends round 1 on a factory in 19 of 20 games, Beta in 14 | Dan and game review, Dec 27 | **idea**, cause not studied |
+| Work out at the start when each power could kill each opponent, and pick at random among the winning plans | Dan, Oct 26 | **idea**, large; one fixed plan scored -60 in October |
+| Count the race between capitals in turns, with the allied help that arrives between two enemy turns | strategy review, Oct 26 | **idea** |
+| Take fewer risks when ahead, more when behind | theory | **idea** |
 
 ## Measuring
 
@@ -164,3 +196,25 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 |---|---|---|
 | Rounds Russia holds Karelia and Caucasus, and German tanks in reach of its factories, as a score | Dan, Dec 27 | **idea**; counted by hand on 40 games: Beta's Russia held Caucasus at round 5 in 9 of 20, Hard's in 16 |
 | Save every benchmark game, so a person can open and review it | Dan, Dec 27 | **built**, `saves/` in each run folder (8142f90) |
+| Score habits next to strong humans, eg ships outgunned per turn: Japan 4.0 against Dan's 2.2, empty decks 3.8 against 1.5 | October notes | **idea**; scripts exist in scratch |
+| Move October's 84 positions with pass rules into `positions/`: 58 opening turns and 26 from Dan's own game | October notes | **idea** |
+| Play full games on Big World; October's gains were flat there (-15 ±29) | October notes | **idea** |
+| Test whether enemy units with a profitable target predict losing; recorded since Nov 1 as `exposure_air` and `exposure_land` | October notes | **idea**; Dan: a tiebreak, never a driver |
+| Land the replay mode that proves a refactoring changed no move (branch `ai-benchmark-replay`) | October notes | **built**, not on main |
+| An opponent that threatens and never strikes, to show over-defending | papers | **idea** |
+| Count per round which share of the US's new units and fleet goes to Europe and to the Pacific | Dan, Dec 27 | **idea**, next, on the saves of the `sea2` run |
+
+## Rules the AI doesn't know well
+
+Small, and mostly without effect on the maps we measure. From the notes of October and November.
+
+- National objectives about having or not having units somewhere.
+- Technology outside the WW2v3 rules; rockets are aimed but never bought; fuel; kamikaze attacks.
+- Paratroopers can't open an attack on a defended place or fly in non-combat.
+- Separate attack and defense values of planes when buying.
+- Triggers don't fire on the copy of the board the AI plans on.
+- Blockade value counts all our ships at sea; the last convoy zone of a land isn't worth more.
+- Victory cities add to casualty choice even when they don't decide the game.
+- The new battle calculator, off by default, leaves out support for AA guns, AA against land units, and
+  an ally's improved artillery. Casualty order ignores destroyers' help against submarines (forum p81985).
+- A factory that a captor can't use, such as Oslo on Axis Ascension, still counts as a prize.

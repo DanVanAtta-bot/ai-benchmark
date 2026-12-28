@@ -326,8 +326,8 @@ benchmark ran it on the default one. Single-commit effects may be too small to s
 | 12 | Human UK round 1: hit Japan's ships, retake Egypt, skip France | human standard | scripted opener e3 | **-15 ±12** | REJECTED | `ai-openers@28d7c51b72` |
 | 13 | Score an attack by the PUs it makes the enemy divert | Dan | - | - | NEVER BUILT | - |
 | 14 | Defend a remote factory with planes (India) | Dan's game | FACTORY_AIR_RESERVE@Allies | Bombay 0/20 → 14/20; -8 ±20 | BUILT, not accepted | gate commits 98c7c4f6d2, b93017224f; `scratch/ai-loop-factorydef` |
-| 15 | Transports that start a turn loaded may land (bug since 2022) | analysis | - | sea attacks 52 → 94 units a game; no gain seen vs Hard | BUILT, open PR #15634 | PR |
-| 16 | The UK counts a neutral as an enemy it can walk to, so it never puts its fleet first | analysis | - | - | BUILT, open PR #15642 | PR |
+| 15 | Transports that start a turn loaded may land (bug since 2022) | analysis | - | sea attacks 52 → 94 units a game; no gain seen vs Hard | SHIPPED Dec 27, #15634 | PR |
+| 16 | The UK counts a neutral as an enemy it can walk to, so it never puts its fleet first | analysis | - | - | SHIPPED Dec 27, #15642 | PR |
 
 ## 2.7 Japan's round 1
 
