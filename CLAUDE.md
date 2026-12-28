@@ -24,6 +24,21 @@ the same opponent, does it do better than another AI did?**
    a result by wins, play both the AI and `Hard 16` with `thorough=true` and tabulate those two; the
    stored baseline stops at 8 rounds.
 
+**Never judge two versions by playing them against each other, not even with sides swapped** (Dan,
+Dec 27). Map balance is often far bigger than what one behavior change is worth, so that mostly measures
+the map. To compare A with B, each plays the same seat of the same map against the same reference, and
+A's result is held against B's:
+
+```
+right:  A (Axis) v Hard 16   against   B (Axis) v Hard 16       and the same for Allies
+wrong:  A (Axis) v B (Allies), then B (Axis) v A (Allies)
+```
+
+This also holds for two variants behind a flag, and for adding up an AI's Axis and Allies margins into
+one number: report the change per seat. One reference can hide a weakness it shares or never
+punishes, so confirm an important result against a second reference (none is stored yet, see
+`ideas.md`).
+
 Before believing a difference:
 
 - Decide what you expect to move before the run, and look at that row. In a column of
