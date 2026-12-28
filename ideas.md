@@ -62,6 +62,10 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   One destroyer is no real escort: a bomber sinks both without loss 57% of the time, and dies 43%.
 - **A destroyer ahead of the fleet blocks submarines**, but it is usually lost, so only for a zone we
   really want.
+- **A ship is with a main fleet, or in water nothing can attack.** Anything between invites a cheap
+  attack: a stray transport pulls a destroyer to it, and the pair is a better target than either.
+- **A carrier gives an ally's fighters extra reach.** The UK carrier sails on the UK's turn, and the US
+  fighters on it then start from there. Use it, and count it when asking what the enemy can hit.
 - **Battleships suit the side that already dominates.** Their free hit keeps a sailing fleet whole, but
   they are too expensive for winning the race.
 - **Enemy planes decide where a fleet can sit.** If Germany keeps enough of them, a fleet in the North
@@ -234,6 +238,8 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 | Give a landing its phases: fleet first, once; then a foothold near the target; then a factory on it; then troops at 1:1 | Dan, Dec 27 | **idea**, needs a plan over several turns; the sea PRs 15651 and 15654 are a start |
 | Weigh a target by what its owner can place before we arrive, and what turning back would cost us | Dan, Dec 27 | **idea**, close to "pick landings by the front expected on arrival" |
 | UK reinforces Karelia by transport when a few units tip the defense | Dan, Dec 27 | **idea** |
+| Every ship ends its turn with a main fleet or in water the enemy can't attack | Dan's review of game 6, Dec 27 | **idea**, next after `proto/living-fleet` and `proto/stay-with-fleet`; covers the row below and the lone destroyer beside a transport. October's fleet grouping cut exposed capital ships from 72 to 55%, but was dropped with its bundle |
+| Fighters on an ally's carrier start from where that carrier moves first: use it, and count it in the enemy's reach | Dan, Dec 27 | **idea**. By reading `ProTerritoryManager`, planes are only counted from where they stand now |
 | Keep lone ships with the fleet: the UK destroyer of sea zone 9 joins it in 29 of 40 games and wanders off alone in the others | Dan's review of game 4, Dec 27 | **idea** |
 | Give up a front territory that falls anyway: leave an AA gun against blitzing, and no allied fighter | Dan's review of game 4, Dec 27 | **idea** |
 | Leave something near France to retake it. Partly an artifact: Germany had no PUs in game 4 | Dan's review of game 4, Dec 27 | **idea**, look again in a corrected game |
