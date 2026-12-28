@@ -102,10 +102,13 @@ WW2v3 1941 and 1942, where main scored -61 ±36 TUV.
 | Sea powers buy the fleet before land units until it is dominant enough | Dan, Dec 26 | **built**, part of https://github.com/triplea-game/triplea/pull/15654; not measured alone |
 | The same, ahead of garrisons, then transports for stranded troops | Dan, Dec 26 | **built**, https://github.com/triplea-game/triplea/pull/15654; a capital that the next landing would take is defended first, which holds London in `sealion-hold` 10 of 10 (0 without it); not measured alone |
 | One plane a turn against landings, once the land attack is winning | Dan, Dec 26 | **built**, `triplea-ai-coast-planes` 1376707c8a; on hold behind the support fighter |
-| An outmatched navy runs to the strongest friendly one, or makes a last stand | Dan, Dec 26 | **built**, https://github.com/triplea-game/triplea/pull/15652; not measured alone. Open: in `sealion-hold` the US Pacific fleet leaves the west coast in round 1 in 6 of 10 games |
+| An outmatched navy runs to the strongest friendly one, or makes a last stand | Dan, Dec 26 | **built**, https://github.com/triplea-game/triplea/pull/15652; not measured alone. |
 | All five together | Dan, Dec 26 | **measured**: -79 ±37, no better than main; `triplea-ai-combo` dff5b025a1 |
 | Pick landings by the front expected on arrival | AI session, Dec 26 | **idea** |
 | An infantry stack in the UK counts as a threat once transports can follow a dominant navy | Dan, Dec 26 | **idea** |
+| The US picks Germany first or Japan first and sends everything there: Germany if it got hurt in the Pacific and Japan has not invested in Asia, Japan if Japan bought factories and left a strong US fleet | Dan, Dec 27 | **idea** |
+| Japan reacts to the US plan: grow fast in Asia and take India when the US goes to Europe, stay ahead at sea when it does not | Dan, Dec 27 | **idea** |
+| Japan's round 1 factories are a bet on the US going to Europe; 30 PUs is almost a carrier with two fighters | Dan, Dec 27 | **idea** |
 
 ## Seeing attacks coming
 
