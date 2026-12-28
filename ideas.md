@@ -33,6 +33,20 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   the coast is paid once; transports go on costing, since their price never fights. With a foothold
   and factories on it the need drops to 1:1. The US often wins Germany first that way: fleet, Spain or
   France, factories, then units that match Germany's while planes and transports keep coming.
+- **A naval power thinks in this order:** first win the sea, then decide where to land.
+- **A naval race is won by one turn.** Even fleets trade evenly; one step ahead wins almost everything,
+  and the loser can't save up enough to catch the survivors plus their reinforcements. So the fleet is
+  a one-time cost, unless the enemy keeps racing; then match what it builds, with planes and a few
+  destroyers against submarines. By simulation 60 destroyers against 50 win 98% of the time and gain
+  126 TUV; 50 against 50 gain nothing.
+- **Enemy planes decide where a fleet can sit.** If Germany keeps enough of them, a fleet in the North
+  Sea is dead or too late, and a good UK goes for Africa instead of Europe.
+- **Planes multiply other forces or hold the sea.** Beyond that they are too many.
+- **The landing multiple can be calculated.** Against 2 infantry and 1 fighter (16 PUs) the attacker
+  brings infantry, artillery, a fighter, a carrier for it, a transport and a destroyer to take hits
+  (45 PUs), so about 2.8 times, and more for the turns at sea. Once the fleet is strong enough only
+  troops and transports remain, about 2 times. A foothold where troops can gather saves the transports.
+- **A few transports always collect islands**, even in the middle of a big plan.
 - **The side that can react faster has the edge** (OODA loop). Tanks and other fast units answer what
   they see, which is one more reason to kill them. A defender at home places units a round or two
   before a fleet arrives; the attacker who turns back loses two rounds sailing.
@@ -187,6 +201,8 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 |---|---|---|
 | Japan should not invade North America | Dan, forum topic 4509 | **idea**, counted Dec 27 in 120 games of 8 rounds: Hard Beta's Japan lands in 52 of 60, mostly Alaska from round 3 to 5, brings about 44 TUV, loses about 18 on land for 9 killed and seldom still holds more than one territory; it took Western United States once. Hard Beta as the US lost it in 0 of 60 |
 | Count what an overseas invasion costs before going for a capital. To invade the US a power needs about 4 times its income: a navy with carriers and fighters off the coast, a chain of transports, then the troops, while the US only matches planes 3:4 and infantry 1:1. That makes UK production in India and Australia, and Russia by Siberia or China, the better targets | Dan, Dec 27 | **built**, branch `proto/overseas` 7196f57cfa, not measured yet; the choice of attacks doesn't read this value. Cause: `ProTerritoryValueUtils.findEnemyCapitalsAndFactoriesValue` pulls troops and transports harder the richer the enemy is and never counts the cost. First version: scale the pull by my income over 2 to 4 times the owner's, by length of the voyage, unless my side has a factory on that land mass, so landings in Europe keep their value |
+| Calculate what each landing costs and how many turns of income that is, then pick the target: the fleet that survives the enemy planes and ships in reach, less the fleet we have; then troops and transports against the defenders at arrival, including what they place meanwhile. Too many turns: another target, as the UK's Africa | Dan, Dec 27 | **building**, branch `proto/landing-cost`, on the sea PRs; replaces the fixed multiple of `proto/overseas` |
+| Buying the fleet first ignores an enemy that has planes but no warship (`purchaseFleetFirst`, triplea PR 15654), such as Germany against the UK | code reading, Dec 27 | **idea**, covered by the row above if it works |
 | Give a landing its phases: fleet first, once; then a foothold near the target; then a factory on it; then troops at 1:1 | Dan, Dec 27 | **idea**, needs a plan over several turns; the sea PRs 15651 and 15654 are a start |
 | Weigh a target by what its owner can place before we arrive, and what turning back would cost us | Dan, Dec 27 | **idea**, close to "pick landings by the front expected on arrival" |
 | UK reinforces Karelia by transport when a few units tip the defense | Dan, Dec 27 | **idea** |
