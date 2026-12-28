@@ -53,6 +53,14 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 - **Build a navy only where it will live or can get away.** On World at War ANZAC saves up two carriers
   and three fighters, then Yamamoto's main fleet sails down and sinks everything for some battleship
   damage. That is over 50 TUV for nothing.
+- **Count what the enemy has in range before parking a fleet.** It is a simple sum. If the odds are
+  close, one more destroyer or fighter decides between a narrow hold and a disaster. Ask what the zone
+  gains: if two zones threaten the same coasts, take the safer one, near home and its new ships.
+- **An ally's plane on the carrier is part of the fleet.** It must not fly off before the enemy moves.
+- **A lone transport may be bait.** Park it unguarded where the bomber that sinks it can only land on
+  ground we take next turn: a transport for a bomber is a great trade. Don't tie a destroyer to it.
+- **A destroyer ahead of the fleet blocks submarines**, but it is usually lost, so only for a zone we
+  really want.
 - **Battleships suit the side that already dominates.** Their free hit keeps a sailing fleet whole, but
   they are too expensive for winning the race.
 - **Enemy planes decide where a fleet can sit.** If Germany keeps enough of them, a fleet in the North
@@ -240,6 +248,9 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 |---|---|---|
 | Threat projection as a benchmark number: how much defense the other side must put up next turn | Dan, Dec 27 | **building**. In 549 stored games the existing `exposure_land` at round 3 says something about round 8 that TUV and income don't: partial correlation -0.20 with TUV and -0.22 with income, noise ±0.08; `exposure_air` says nothing |
 | Choose moves by simulating a turn or two and comparing threat projection, ours against theirs | Dan, Dec 27 | **idea**, once the number is proven. October's rules built directly on pins didn't win games, so measure first |
+| Keep a plane with an ally's fleet when it saves the fleet | Dan's review of game 6, Dec 27 | **building**, branch `proto/stay-with-fleet`. The US fighter left the UK carrier in sz6: Germany's win chance rose from 44% to 84%, the expected loss from 11 to 28 TUV. With the fighter and one destroyer more it is 19% and 0 TUV |
+| Leave a lone transport unguarded where the bomber that sinks it is lost next turn | Dan's review of game 6, Dec 27 | **idea** |
+| Choose the fleet's zone by what it threatens and what can hit it, eg sz3 instead of sz6 | Dan's review of game 6, Dec 27 | **idea**, after `proto/living-fleet` |
 | Buy no fleet that can't live: with its allies it must hold against the rival's fleet and next build | Dan, Dec 27 | **building**, branch `proto/living-fleet`. `purchaseFleetFirst` (triplea PR 15654) keeps buying ships when the PUs run out before the race is won, and checks safety only one turn ahead |
 | Count one-sided fleet losses: 30 TUV or more lost at sea for at most a third of that | Dan, Dec 27 | **measured** once, 60 games per side of 8 rounds, without the sea PRs: Beta's UK has 0.62 a game and Hard 16's 0.38, 23 against 14 TUV (37 against 23 cases); the US 0.57 and 0.50. Leaving out round 1, 17 against 4 cases for the UK and 18 against 7 for the US, so Beta does lose fleets more often. Nearly all happen when the fleet is attacked, not when it attacks |
 | Pull a chased fleet back toward an ally while buying planes, then strike the pursuer | Dan, Dec 27 | **idea**, extends the navy run of triplea PR 15652 |
