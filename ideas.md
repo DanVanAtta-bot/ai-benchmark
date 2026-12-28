@@ -59,6 +59,7 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 - **An ally's plane on the carrier is part of the fleet.** It must not fly off before the enemy moves.
 - **A lone transport may be bait.** Park it unguarded where the bomber that sinks it can only land on
   ground we take next turn: a transport for a bomber is a great trade. Don't tie a destroyer to it.
+  One destroyer is no real escort: a bomber sinks both without loss 57% of the time, and dies 43%.
 - **A destroyer ahead of the fleet blocks submarines**, but it is usually lost, so only for a zone we
   really want.
 - **Battleships suit the side that already dominates.** Their free hit keeps a sailing fleet whole, but
@@ -252,6 +253,7 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 | Bring back October's neutral ideas that today's code still lacks | Dan, Dec 27 | **building**, branch `proto/october`. October dropped them only for lacking a clear gain; its losers stay out until we know why they lost |
 | Keep a plane with an ally's fleet when it saves the fleet | Dan's review of game 6, Dec 27 | **building**, branch `proto/stay-with-fleet`. The US fighter left the UK carrier in sz6: Germany's win chance rose from 44% to 84%, the expected loss from 11 to 28 TUV. With the fighter and one destroyer more it is 19% and 0 TUV, and that destroyer was there: it stood in sz8 beside a US transport |
 | Leave a lone transport unguarded where the bomber that sinks it is lost next turn | Dan's review of game 6, Dec 27 | **idea** |
+| Don't leave one destroyer with a lone transport in a bomber's reach: send it to the fleet, or escort in strength | Dan's review of game 6, Dec 27 | **idea**, goes with the two rows around it; the code today moves ships to defend any own transport it can make hold |
 | Choose the fleet's zone by what it threatens and what can hit it, eg sz3 instead of sz6 | Dan's review of game 6, Dec 27 | **idea**, after `proto/living-fleet` |
 | Buy no fleet that can't live: with its allies it must hold against the rival's fleet and next build | Dan, Dec 27 | **building**, branch `proto/living-fleet`. `purchaseFleetFirst` (triplea PR 15654) keeps buying ships when the PUs run out before the race is won, and checks safety only one turn ahead |
 | Count one-sided fleet losses: 30 TUV or more lost at sea for at most a third of that | Dan, Dec 27 | **measured** once, 60 games per side of 8 rounds, without the sea PRs: Beta's UK has 0.62 a game and Hard 16's 0.38, 23 against 14 TUV (37 against 23 cases); the US 0.57 and 0.50. Leaving out round 1, 17 against 4 cases for the UK and 18 against 7 for the US, so Beta does lose fleets more often. Nearly all happen when the fleet is attacked, not when it attacks |
