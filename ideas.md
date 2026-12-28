@@ -362,7 +362,7 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 
 | Idea | From | Status |
 |---|---|---|
-| Judge a stack of "no worse" changes as a whole, not only layer by layer | runs of Dec 28 | **measured**: the safety rules, landing costs and October's four rules each passed alone or on a base, but together with the main-fleet rule they lose 3.2% TUV ±3.0 and 4.5% production ±4.2 at round 8 against land and sea alone. That stack is dropped as a base |
+| Judge a stack of "no worse" changes as a whole, not only layer by layer | runs of Dec 28 | **measured**: the safety rules, landing costs and October's four rules each passed alone or on a base, but together with the main-fleet rule they lose 3.2% TUV ±3.0 and 4.5% production ±4.2 at round 8 against land and sea alone. The principles stay (Dan, Dec 28): each half plays alone next, then we look for the detail that is missing in each |
 | Movement points per power and round: available, spent toward an objective, lost; idle units split into "could have moved" and "had nowhere to go", apart from those that hold something | Dan, Dec 28 | **counting** on 120 games with `proto/attack-vector`; becomes a benchmark number if it tracks who wins beyond TUV and income |
 | Longer World at War games as a benchmark; only the first round is played today | Dan, Dec 27: rules should hold there first | **idea**. One round takes 5 to 6 minutes a game on a busy box, so longer games fit only a night, or few of them |
 | Study how Russia falls on World at War: units spent on trades against units left in Moscow, by round | Dan, Dec 27 | **idea**, needs the row above |
