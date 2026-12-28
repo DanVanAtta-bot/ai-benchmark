@@ -116,9 +116,11 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   so send no more than the capture needs. Attack power 6 is close to one sure hit; beyond that the
   bomber should bomb or fight elsewhere. Whatever ends its turn next to the enemy will be traded for
   the enemy's cheapest units.
-- **Unused planes join a battle when it costs them nothing.** No AA gun, cheaper units ahead of them to take
-  hits, a safe landing and no other job: then more firepower turns a 1% disaster into 0.1%, and we get
-  "diced" less. Fighters that sat on the carrier while Hawaii was attacked are the example.
+- **Fighters on the spot join the attack beside them.** In case 5 Japan landed 2 infantry on Hawaii while its
+  4 fighters sat on carriers in the same sea zone and did nothing. They could have attacked at no risk
+  and landed on the same carriers, so bad dice matter less. This is narrow: planes already there, a battle
+  fought anyway, infantry ahead of them, no AA gun, back to where they started, no other job that turn.
+  It is no reason to fly planes in from elsewhere: a bomber that isn't needed should bomb.
 - **Bring something cheap to lose.** Infantry on land, destroyers and submarines at sea take the hits,
   so planes, tanks and big ships survive. The usual attack on one ship is a destroyer with a bomber
   or two fighters.
@@ -326,7 +328,7 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 | **Movement as a budget of its own:** count each unit's movement points as spent toward an objective or lost, reach objectives with the least, and let movement break ties between moves of about equal PU result. No exchange rate between movement, factory slots and PUs | Dan, Dec 27 and 28: "I don't think we are currently valuing that, and it hurts your play"; "it's a multi-dimensional thing" | **idea**, starts with the counts of `proto/attack-vector`. Battles today value a unit by its price alone |
 | Unload troops onto land they can take instead of keeping them aboard | Dan's review of 8 cases, Dec 28 | **building**, same branch |
 | Trades and captures that will be retaken use infantry and artillery when they are in reach, never tanks; planes never stand alone on land | Dan's review of 8 cases, Dec 28 | **building**, `proto/cheap-captures`; compare October's cheaper units in trades (`proto/october`) |
-| Send every plane without a job into a battle where it risks nothing, even when it adds little | Dan, Dec 28, case 5 | **idea**, next after `proto/cheap-captures` (same code). main does the opposite since triplea PR 15664: `reassignSparePlanes` takes a plane out of an attack that wins without it, and leaves it idle when no attack gains enough |
+| Fighters on carriers beside a landing join it when they risk nothing, can land on the same carriers and have no other job that turn. Nothing broader | Dan, Dec 28, case 5 | **idea**, after `proto/cheap-captures` (same code). `reassignSparePlanes` (triplea PR 15664) was in that build and drops a plane that gains less than 1 TUV |
 | Leave a coast to its land units when the fleet can't stop the landing | Dan's review of 8 cases, Dec 28 | **idea**, case 2 |
 | Use a doomed fleet as a blocker, one ship a turn | Dan's review of 8 cases, Dec 28 | **idea**, case 6 |
 | Japan should not invade North America | Dan, forum topic 4509 | **idea**, counted Dec 27 in 120 games of 8 rounds: Hard Beta's Japan lands in 52 of 60, mostly Alaska from round 3 to 5, brings about 44 TUV, loses about 18 on land for 9 killed and seldom still holds more than one territory; it took Western United States once. Hard Beta as the US lost it in 0 of 60 |
