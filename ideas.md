@@ -68,8 +68,12 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   attacks someone without a navy: Japan against China may spread out to cover its transports and take
   more ground. Only a very large map such as World at War gives a real reason for two main fleets.
 - **After winning the sea, twist the knife.** One round to settle the lead, then everything goes into
-  land attack power, threats and income. What is taken then can't be taken back, islands least of all,
-  because that needs the sea. The shift is permanent, so this is where the most force pays most.
+  land attack power, threats and income. What is taken overseas then can't be taken back without the
+  sea, so the shift is permanent.
+- **The target is economic damage or a kill, never islands as such.** The UK wants France, or Italy to
+  knock it out; if neither works, Africa, which is income too. Threatening Italy and Germany at once
+  spreads the Axis. Japan's islands fall first to a winning US because they lie on the way: they are
+  strategic, or a by-product of its transport chain toward Japan.
 - **A carrier gives an ally's fighters extra reach.** The UK carrier sails on the UK's turn, and the US
   fighters on it then start from there. Use it, and count it when asking what the enemy can hit.
 - **Battleships suit the side that already dominates.** Their free hit keeps a sailing fleet whole, but
@@ -245,7 +249,7 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 | Weigh a target by what its owner can place before we arrive, and what turning back would cost us | Dan, Dec 27 | **idea**, close to "pick landings by the front expected on arrival" |
 | UK reinforces Karelia by transport when a few units tip the defense | Dan, Dec 27 | **idea** |
 | Every ship ends its turn with a main fleet or in water the enemy can't attack | Dan's review of game 6, Dec 27 | **idea**, next after `proto/living-fleet` and `proto/stay-with-fleet`; covers the row below and the lone destroyer beside a transport. October's fleet grouping cut exposed capital ships from 72 to 55%, but was dropped with its bundle |
-| Once the enemy's navy is no threat, stop buying warships and let the fleet split to cover landings and take income and islands; until then one main fleet | Dan, Dec 27 | **idea**, the phase after `purchaseFleetFirst` (triplea PR 15654), which stops buying when the race is won but doesn't change how the fleet is used |
+| Once the enemy's navy is no threat, stop buying warships and let the fleet split to cover landings; aim for the most economic damage or a kill, not for islands; until then one main fleet | Dan, Dec 27 | **idea**, the phase after `purchaseFleetFirst` (triplea PR 15654), which stops buying when the race is won but doesn't change how the fleet is used |
 | Fighters on an ally's carrier start from where that carrier moves first: use it, and count it in the enemy's reach | Dan, Dec 27 | **idea**. By reading `ProTerritoryManager`, planes are only counted from where they stand now |
 | Keep lone ships with the fleet: the UK destroyer of sea zone 9 joins it in 29 of 40 games and wanders off alone in the others | Dan's review of game 4, Dec 27 | **idea** |
 | Give up a front territory that falls anyway: leave an AA gun against blitzing, and no allied fighter | Dan's review of game 4, Dec 27 | **idea** |
