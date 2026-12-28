@@ -74,6 +74,9 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   knock it out; if neither works, Africa, which is income too. Threatening Italy and Germany at once
   spreads the Axis. Japan's islands fall first to a winning US because they lie on the way: they are
   strategic, or a by-product of its transport chain toward Japan.
+- **A unit that does something beats one that sits.** Not by trading it away and not at the cost of the
+  main goal. When all else is equal, use it: a US fleet crossing a safe Pacific spreads out to take as
+  many islands on its way as it can, instead of staying grouped.
 - **A carrier gives an ally's fighters extra reach.** The UK carrier sails on the UK's turn, and the US
   fighters on it then start from there. Use it, and count it when asking what the enemy can hit.
 - **Battleships suit the side that already dominates.** Their free hit keeps a sailing fleet whole, but
@@ -250,6 +253,7 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 | UK reinforces Karelia by transport when a few units tip the defense | Dan, Dec 27 | **idea** |
 | Every ship ends its turn with a main fleet or in water the enemy can't attack | Dan's review of game 6, Dec 27 | **idea**, next after `proto/living-fleet` and `proto/stay-with-fleet`; covers the row below and the lone destroyer beside a transport. October's fleet grouping cut exposed capital ships from 72 to 55%, but was dropped with its bundle |
 | Once the enemy's navy is no threat, stop buying warships and let the fleet split to cover landings; aim for the most economic damage or a kill, not for islands; until then one main fleet | Dan, Dec 27 | **idea**, the phase after `purchaseFleetFirst` (triplea PR 15654), which stops buying when the race is won but doesn't change how the fleet is used |
+| At the end of the move, give units with nothing to do a free gain: an empty territory or island on the way, no battle risked, the unit not lost next turn, and still on time for the main goal | Dan, Dec 27 | **idea**, a last step that never overrides an earlier one. October has two relatives in `ideas-october.md`: idle units that make a capture holdable (retakes -25%, games flat) and topping up thin attacks (never built) |
 | Fighters on an ally's carrier start from where that carrier moves first: use it, and count it in the enemy's reach | Dan, Dec 27 | **idea**. By reading `ProTerritoryManager`, planes are only counted from where they stand now |
 | Keep lone ships with the fleet: the UK destroyer of sea zone 9 joins it in 29 of 40 games and wanders off alone in the others | Dan's review of game 4, Dec 27 | **idea** |
 | Give up a front territory that falls anyway: leave an AA gun against blitzing, and no allied fighter | Dan's review of game 4, Dec 27 | **idea** |
