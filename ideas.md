@@ -87,7 +87,7 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   brings infantry, artillery, a fighter, a carrier for it, a transport and a destroyer to take hits
   (45 PUs), so about 2.8 times, and more for the turns at sea. Once the fleet is strong enough only
   troops and transports remain, about 2 times. A foothold where troops can gather saves the transports.
-- **A few transports always collect islands**, even in the middle of a big plan.
+- **Japan usually keeps a spare transport or two to pick up islands**, beside its main plan.
 - **The side that can react faster has the edge** (OODA loop). Tanks and other fast units answer what
   they see, which is one more reason to kill them. A defender at home places units a round or two
   before a fleet arrives; the attacker who turns back loses two rounds sailing.
