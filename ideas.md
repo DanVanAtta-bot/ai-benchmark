@@ -16,6 +16,8 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   no longer need next turn, over all the places it could hit. Places we can readily counterattack
   need fewer. On WW2v3 1941 a German tank in East Poland reaches six Russian territories, an
   infantry two.
+- **Threat projection is probably the best sign of how well a country does.** Simulate the next turns,
+  raise ours and lower theirs.
 - **Kill the fast units first.** Without tanks and fighters, Germany's infantry rebuilds too slowly
   to threaten anything, and it is contained.
 - **Units far from home are worth more dead**, since replacements take turns to arrive.
@@ -39,6 +41,15 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   a one-time cost, unless the enemy keeps racing; then match what it builds, with planes and a few
   destroyers against submarines. By simulation 60 destroyers against 50 win 98% of the time and gain
   126 TUV; 50 against 50 gain nothing.
+- **Winning the sea means winning an area, not every ocean.** A fleet that chases ours is seen first.
+  We build planes each round and pull back toward an ally; when it arrives far from home, without
+  reinforcements, our fleet, the ally's ships and three or four rounds of new planes destroy it.
+  Planes are the cheapest strength and hit points at sea, so fighting near someone's land favors them.
+- **Several countries together are strong on defense and weak on attack.** They defend as one and
+  attack one at a time. A few US ships beside the UK fleet can turn the odds. On land such stacks lock
+  in place, since nobody can leave without exposing the others; fleets suffer less from it.
+- **A naval power that loses its fleet has lost the game.** Losing it is sometimes unavoidable, but
+  never by scattering ships or leaving them open to planes one by one.
 - **Enemy planes decide where a fleet can sit.** If Germany keeps enough of them, a fleet in the North
   Sea is dead or too late, and a good UK goes for Africa instead of Europe.
 - **France when Germany is weak, else Africa.** A landing that Germany throws out cheaply every turn loses
@@ -222,13 +233,17 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 
 | Idea | From | Status |
 |---|---|---|
+| Threat projection as a benchmark number: how much defense the other side must put up next turn | Dan, Dec 27 | **building**. In 549 stored games the existing `exposure_land` at round 3 says something about round 8 that TUV and income don't: partial correlation -0.20 with TUV and -0.22 with income, noise ±0.08; `exposure_air` says nothing |
+| Choose moves by simulating a turn or two and comparing threat projection, ours against theirs | Dan, Dec 27 | **idea**, once the number is proven. October's rules built directly on pins didn't win games, so measure first |
+| Pull a chased fleet back toward an ally while buying planes, then strike the pursuer | Dan, Dec 27 | **idea**, extends the navy run of triplea PR 15652 |
+| Keep friendly fleets grouped at the moment the big enemy fleet moves, by turn order | Dan, Dec 27 | **idea** |
 | Rounds Russia holds Karelia and Caucasus, and German tanks in reach of its factories, as a score | Dan, Dec 27 | **idea**; counted by hand on 40 games: Beta's Russia held Caucasus at round 5 in 9 of 20, Hard's in 16 |
 | Save every benchmark game, so a person can open and review it | Dan, Dec 27 | **built**, `saves/` in each run folder (8142f90) |
 | Score habits next to strong humans, eg ships outgunned per turn: Japan 4.0 against Dan's 2.2, empty decks 3.8 against 1.5 | October notes | **idea**; scripts exist in scratch |
 | Move October's 84 positions with pass rules into `positions/`: 58 opening turns and 26 from Dan's own game | October notes | **idea** |
 | Play full games on Big World; October's gains were flat there (-15 ±29) | October notes | **idea** |
 | Study and play longer games on World at War, where threats show a turn or two earlier; today it is played for 1 round | Dan, Dec 27 | **idea** |
-| Test whether enemy units with a profitable target predict losing; recorded since Nov 1 as `exposure_air` and `exposure_land` | October notes | **idea**; Dan: a tiebreak, never a driver |
+| Test whether enemy units with a profitable target predict losing; recorded since Nov 1 as `exposure_air` and `exposure_land` | October notes | **measured**: `exposure_land` does, `exposure_air` doesn't, see threat projection. Dan, Nov 1: a tiebreak, never a driver |
 | Land the replay mode that proves a refactoring changed no move (branch `ai-benchmark-replay`) | October notes | **built**, not on main |
 | An opponent that threatens and never strikes, to show over-defending | papers | **idea** |
 | Count per round which share of the US's new units and fleet goes to Europe and to the Pacific | Dan, Dec 27 | **idea**, next, on the saves of the `sea2` run |
