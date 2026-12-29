@@ -37,11 +37,12 @@ import org.triplea.ai.benchmark.metrics.Metrics;
  *
  * <p>Args: {@code --kata-dir <dir> (--list | --out <dir> --ai <name> --kata <glob> [--workers <n>]
  * [--minutes <n>] [--thorough true] [--answer <name>] [--baseline <run dir>] [--triplea <dir>] |
- * --save-start <file> --kata <name> [--ai <name>] | --battles <run dir>)}. No pair starts after
- * {@code --minutes} (0: no deadline); {@code --thorough} plays each kata's {@code thorough_rounds};
- * {@code --answer} plays each position's first turn from its {@code <name>.json}; a baseline run
- * lets {@link EarlyStop} end a kata early. {@code --save-start} writes a kata's start as a save.
- * {@code --battles} adds the battles to a finished run recorded without them, from its saves.
+ * --save-start <file> --kata <name> [--ai <name>] | --battles <run dir> | --cut <save>)}. No pair
+ * starts after {@code --minutes} (0: no deadline); {@code --thorough} plays each kata's {@code
+ * thorough_rounds}; {@code --answer} plays each position's first turn from its {@code <name>.json};
+ * a baseline run lets {@link EarlyStop} end a kata early. {@code --save-start} writes a kata's
+ * start as a save. {@code --battles} adds the battles to a finished run recorded without them, from
+ * its saves. {@code --cut} makes a small position of a turn in a save, see {@link PositionCutter}.
  * {@link WorkerPool} starts this same class with {@code --play} for each game.
  */
 public final class BenchmarkMain {
@@ -69,6 +70,10 @@ public final class BenchmarkMain {
     }
     if (opts.containsKey("battles")) {
       addBattles(catalog, Path.of(opts.get("battles")));
+      System.exit(0);
+    }
+    if (opts.containsKey("cut")) {
+      cut(catalog, opts);
       System.exit(0);
     }
     if (opts.containsKey("play")) {
@@ -160,6 +165,26 @@ public final class BenchmarkMain {
       GameDataManager.saveGame(out, data);
     }
     System.out.println("SAVED " + file);
+  }
+
+  private static void cut(final KataCatalog catalog, final Map<String, String> opts)
+      throws IOException {
+    HeadlessEngine.bootstrap();
+    final String name = require(opts, "name");
+    final String stamp = DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss").format(LocalDateTime.now());
+    final Path runs = Path.of(require(opts, "out")).resolve("cuts").resolve(stamp + "-" + name);
+    PositionCutter.cut(
+        catalog,
+        new PositionCutter.Turn(
+            Path.of(opts.get("cut")),
+            Integer.parseInt(require(opts, "round")),
+            require(opts, "player"),
+            require(opts, "goal")),
+        Path.of(require(opts, "drafts")).resolve(name),
+        new PositionCutter.Player(
+            require(opts, "ai"),
+            Integer.parseInt(require(opts, "workers")),
+            Files.createDirectories(runs)));
   }
 
   /** Adds the battles to the games of a finished run that lack them and have a save. */
@@ -347,7 +372,7 @@ public final class BenchmarkMain {
       final List<Map<String, Object>> battles =
           BattleLog.read(saveFile(sinks.runDir(), gameId), seat, eventsAtStart);
       record.put("goal_met", Goal.met(kata, data, battles));
-      record.put("tuv_swing", Goal.tuvSwing(battles));
+      record.put("tuv_swing", Goal.tuvSwing(Goal.counted(kata, battles)));
       record.put("error", null);
       record.put("battles", battles);
       if (!scripted.isEmpty()) {

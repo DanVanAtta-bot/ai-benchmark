@@ -8,7 +8,8 @@ import javax.annotation.Nullable;
 
 /**
  * A position's pass or fail: which player must own which territories when the game stops, the least
- * TUV its battles must have won, and the most units of a type the seat may lose in them.
+ * TUV its battles must have won, and the most units of a type the seat may lose in them. The
+ * battles are all of the game's, or those at the goal's place.
  */
 final class Goal {
   private Goal() {}
@@ -20,6 +21,14 @@ final class Goal {
                 e.getValue().stream()
                     .map(name -> data.getMap().getTerritoryOrNull(name))
                     .allMatch(t -> t.getOwner().getName().equals(e.getKey())));
+  }
+
+  /** The battles the kata's goal counts. */
+  static List<Map<String, Object>> counted(
+      final Kata kata, final List<Map<String, Object>> battles) {
+    return kata.goalPlace() == null
+        ? battles
+        : battles.stream().filter(b -> kata.goalPlace().equals(b.get("place"))).toList();
   }
 
   /** What the enemy lost in a game's {@link BattleLog} battles minus what the seat lost. */
@@ -43,10 +52,11 @@ final class Goal {
     if (kata.goal().isEmpty() && kata.minTuvSwing() == null && kata.maxLost().isEmpty()) {
       return null;
     }
+    final List<Map<String, Object>> counted = counted(kata, battles);
     return met(kata.goal(), data)
-        && (kata.minTuvSwing() == null || tuvSwing(battles) >= kata.minTuvSwing())
+        && (kata.minTuvSwing() == null || tuvSwing(counted) >= kata.minTuvSwing())
         && kata.maxLost().entrySet().stream()
-            .allMatch(e -> seatLost(battles, e.getKey()) <= e.getValue());
+            .allMatch(e -> seatLost(counted, e.getKey()) <= e.getValue());
   }
 
   private static int lostTuv(final Map<String, Object> battle, final String side) {
@@ -55,6 +65,9 @@ final class Goal {
 
   /** Fails on a player, territory or unit type the map lacks, before any game starts. */
   static void check(final Kata kata, final GameState data) {
+    if (kata.goalPlace() != null && data.getMap().getTerritoryOrNull(kata.goalPlace()) == null) {
+      throw new IllegalArgumentException(kata.name() + ": goal: no place " + kata.goalPlace());
+    }
     for (final String type : kata.maxLost().keySet()) {
       if (data.getUnitTypeList().getUnitType(type).isEmpty()) {
         throw new IllegalArgumentException(kata.name() + ": goal: no unit type " + type);

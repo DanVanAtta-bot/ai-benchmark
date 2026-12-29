@@ -55,7 +55,7 @@ class KataParserTest {
                         units: {British: {transport: 1, infantry: 1}}
                         cargo: {British: [{infantry: 1}]}
                 seats: [Allies]
-                goal: {British: [London], tuv_swing: -3, max_lost: {armour: 1}}
+                goal: {British: [London], place: London, tuv_swing: -3, max_lost: {armour: 1}}
                 limits: {rounds: 2}
                 """);
 
@@ -69,6 +69,7 @@ class KataParserTest {
                 + "\"@British\":{\"u\":{\"res|PUs\":30}}}");
     assertThat(kata.start().position().clear()).isTrue();
     assertThat(kata.goal()).isEqualTo(Map.of("British", List.of("London")));
+    assertThat(kata.goalPlace()).isEqualTo("London");
     assertThat(kata.minTuvSwing()).isEqualTo(-3);
     assertThat(kata.maxLost()).isEqualTo(Map.of("armour", 1));
     assertThat(kata.scripts())

@@ -41,6 +41,7 @@ public final class KataParser {
           "scripts",
           "goal");
   private static final Set<String> START_KEYS = Set.of("map", "save", "human", "position");
+  private static final String PLACE = "place";
   private static final String TUV_SWING = "tuv_swing";
   private static final String MAX_LOST = "max_lost";
   private static final Set<String> POSITION_KEYS =
@@ -149,6 +150,7 @@ public final class KataParser {
         root.containsKey("bid") ? inside(kataDir, root.get("bid"), "bid") : null,
         withAnswer(kataDir, start, scripts(kataDir, root.getOrDefault("scripts", List.of()))),
         goal(root.getOrDefault("goal", Map.of())),
+        goalPlace(asMap(root.getOrDefault("goal", Map.of()), "goal")),
         minTuvSwing(asMap(root.getOrDefault("goal", Map.of()), "goal").get(TUV_SWING)),
         maxLost(asMap(root.getOrDefault("goal", Map.of()), "goal").get(MAX_LOST)));
   }
@@ -181,11 +183,23 @@ public final class KataParser {
     asMap(value, "goal")
         .forEach(
             (player, names) -> {
-              if (!player.equals(TUV_SWING) && !player.equals(MAX_LOST)) {
+              if (!Set.of(PLACE, TUV_SWING, MAX_LOST).contains(player)) {
                 goal.put(player, stringList(names, "goal." + player));
               }
             });
     return goal;
+  }
+
+  /** Where the battles that {@code tuv_swing} and {@code max_lost} count are, or null: anywhere. */
+  @Nullable
+  private static String goalPlace(final Map<String, Object> goal) {
+    if (!goal.containsKey(PLACE)) {
+      return null;
+    }
+    if (!goal.containsKey(TUV_SWING) && !goal.containsKey(MAX_LOST)) {
+      throw new IllegalArgumentException("goal.place goes with tuv_swing or max_lost");
+    }
+    return string(goal.get(PLACE), "goal.place");
   }
 
   /** The least a game's {@link Goal#tuvSwing} may be, or null when the goal doesn't ask. */

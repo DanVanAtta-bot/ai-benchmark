@@ -62,7 +62,8 @@ and overnight: a run takes half an hour and can't see less than about 3%. An AI 
 tactical scenario won't win on a whole map either.
 
 1. A blunder found in a game becomes a scenario (`positions/`, see "Hand-made positions" in
-   `README.md`), and a new rule has to pass the ones it is about before it plays full games.
+   `README.md`), and a new rule has to pass the ones it is about before it plays full games. `just
+   cut-position` cuts one out of a save.
 2. Every scenario gets a twin where the opposite move is right, so that no rule passes by always doing
    the same thing.
 3. About a third is held back: report them, never tune on them. October's rules worked on the games

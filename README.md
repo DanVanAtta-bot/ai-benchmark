@@ -171,7 +171,7 @@ won the seat at least that many TUV net: what the enemy lost minus what the seat
 reply included, without factories and AA guns. Use it for a blunder that costs units and not land.
 `just positions` prints the mean swing next to the passes, which tells two builds apart sooner than
 the passes do. `max_lost: {armour: 1}` caps what the seat may lose of a unit type, for a blunder TUV
-can't see: three tanks cost what five infantry do.
+can't see: three tanks cost what five infantry do. `place: <territory>` limits both to the battles there.
 
 ```yaml
 description: Germany can land six units in London next turn. London must be reinforced now
@@ -198,6 +198,35 @@ one nearly always fail. If the enemy has to attack for the position to mean anyt
 attack, or an AI that leaves the place empty passes because nobody came. Take away what else could
 decide it: allies' planes and transports that would come to the rescue, or a counterattack that makes
 the "right" move a bad one.
+
+### Cut a position out of a game
+
+A blunder seen in a saved game becomes a position with one command. It plays a frozen build (see
+`freeze`), and takes a few minutes:
+
+```
+just build=<name> cut-position <save> <round> <player> <name> '<goal>'
+just build=main cut-position game.tsvg 5 Americans empty-carriers '{place: 51 Sea Zone, max_lost: {carrier: 1}}'
+just kata_dir=drafts build=main kata=empty-carriers play    # play the result
+```
+
+Name the turn that made the mistake, not the one that paid for it, and a `goal` the saved game missed:
+a `place` with `tuv_swing`, `max_lost` or both. The power whose attack made it miss the goal ends each
+play. The recipe
+
+1. exports the turn start and plays the full board 20 times. If the AI meets the goal in more than
+   half of them, it stops there and writes nothing;
+2. empties the board region by region (connected chunks, two steps deep, everything beyond the place's
+   neighbors), then takes the other powers' PUs. It tries all at once, then halves, the farthest
+   first, and keeps a cut if the goal is still missed at most 20 points less often. Capitals and
+   factories keep their buildings, guns and slow units, so no AI sees a free capital;
+3. plays the result 20 more times, takes back the last cuts if it fails that, and plays it 10 times
+   with Low Luck, which can change what the AI picks;
+4. writes `drafts/<name>/`, with the measured numbers on top of `kata.yaml`.
+
+A draft isn't a position yet: check in `build/cuts/` that the goal is missed for the reason you meant,
+write `good.json` and `bad.json`, and move the folder to `positions/`. The export leaves out tech and
+bombing damage; the recipe warns when the turn had any.
 
 ## Early stop against a stored run
 

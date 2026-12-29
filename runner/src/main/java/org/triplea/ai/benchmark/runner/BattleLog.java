@@ -28,7 +28,9 @@ import java.util.TreeMap;
 import java.util.TreeSet;
 import java.util.UUID;
 import java.util.function.Predicate;
+import java.util.stream.Stream;
 import javax.annotation.Nullable;
+import javax.swing.tree.TreeNode;
 import org.triplea.ai.benchmark.runner.BenchmarkMain.Sides;
 import org.triplea.java.collections.IntegerMap;
 
@@ -60,6 +62,15 @@ final class BattleLog {
   /** The events in a game's history so far; a kata that starts from a save has some. */
   static int countEvents(final GameData data) {
     return events(data).size();
+  }
+
+  /** The events in a game's history before one of its steps. */
+  static int countEventsBefore(final Step step) {
+    return (int)
+        nodes((HistoryNode) step.getRoot())
+            .takeWhile(node -> node != step)
+            .filter(BattleLog::isStepEvent)
+            .count();
   }
 
   /** The battles of {@code save} in order, leaving out the first {@code skip} events. */
@@ -190,12 +201,19 @@ final class BattleLog {
   }
 
   private static List<Event> events(final GameData data) {
-    return Collections.list(((HistoryNode) data.getHistory().getRoot()).preorderEnumeration())
-        .stream()
-        .filter(Event.class::isInstance)
+    return nodes((HistoryNode) data.getHistory().getRoot())
+        .filter(BattleLog::isStepEvent)
         .map(Event.class::cast)
-        .filter(event -> event.getParent() instanceof Step)
         .toList();
+  }
+
+  /** Every node of a history, in the order things happened. */
+  static Stream<TreeNode> nodes(final HistoryNode root) {
+    return Collections.list(root.preorderEnumeration()).stream();
+  }
+
+  private static boolean isStepEvent(final TreeNode node) {
+    return node instanceof Event && node.getParent() instanceof Step;
   }
 
   private static boolean isBattle(final Event event) {

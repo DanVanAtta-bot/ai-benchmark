@@ -23,6 +23,7 @@ public record Kata(
     @Nullable Path bid,
     List<Script> scripts,
     Map<String, List<String>> goal,
+    @Nullable String goalPlace,
     @Nullable Integer minTuvSwing,
     Map<String, Integer> maxLost) {
 
@@ -113,6 +114,7 @@ public record Kata(
                         "file", dir.relativize(s.file()).toString()))
             .toList());
     json.put("goal", goal);
+    json.put("goal_place", goalPlace);
     json.put("min_tuv_swing", minTuvSwing);
     json.put("max_lost", maxLost);
     return json;

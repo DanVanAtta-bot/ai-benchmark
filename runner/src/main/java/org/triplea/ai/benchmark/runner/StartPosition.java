@@ -1,5 +1,6 @@
 package org.triplea.ai.benchmark.runner;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -19,9 +20,11 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.function.Predicate;
 import org.triplea.java.collections.IntegerMap;
 
 /**
@@ -118,8 +121,88 @@ final class StartPosition {
         position.getAsJsonObject("territories"));
   }
 
-  private static boolean isBidStep(final String stepName) {
+  static boolean isBidStep(final String stepName) {
     return stepName.toLowerCase().contains("bid");
+  }
+
+  /**
+   * A forum-save export that holds one turn start, for {@link #read}: the options {@code data} is
+   * played with, and the board as {@link #entry} describes each territory and player.
+   */
+  static String export(
+      final GameData data, final int round, final String player, final JsonObject territories) {
+    final JsonObject options = new JsonObject();
+    data.getProperties()
+        .getEditablePropertiesByName()
+        .keySet()
+        .forEach(
+            name -> {
+              final Object value = data.getProperties().get(name);
+              if (value != null) {
+                options.addProperty(name, String.valueOf(value));
+              }
+            });
+    final JsonObject meta = new JsonObject();
+    meta.addProperty("t", "meta");
+    meta.add("options", options);
+    final JsonObject position = new JsonObject();
+    position.addProperty("t", "position");
+    position.addProperty("round", round);
+    position.addProperty("player", player);
+    position.add("territories", territories);
+    final JsonObject step = new JsonObject();
+    step.addProperty("t", "step");
+    step.addProperty("round", round);
+    step.addProperty("step", "turn start");
+    step.addProperty("player", player);
+    return meta + "\n" + position + "\n" + step + "\n";
+  }
+
+  /** A territory as the export writes it, with only the units to {@code keep}. */
+  static JsonObject entry(final Territory territory, final Predicate<Unit> keep) {
+    final JsonObject units = new JsonObject();
+    final Map<Unit, JsonObject> loads = new LinkedHashMap<>();
+    for (final Unit unit : territory.getUnitCollection().getMatches(keep)) {
+      count(units, key(unit) + (unit.getHits() > 0 ? "|hit" + unit.getHits() : ""));
+      if (unit.getTransportedBy() != null) {
+        count(loads.computeIfAbsent(unit.getTransportedBy(), t -> new JsonObject()), key(unit));
+      }
+    }
+    final JsonObject entry = new JsonObject();
+    entry.addProperty("o", territory.getOwner().getName());
+    entry.add("u", units);
+    if (!loads.isEmpty()) {
+      final JsonArray cargo = new JsonArray();
+      loads.forEach(
+          (transport, load) -> {
+            final JsonObject loaded = new JsonObject();
+            loaded.addProperty("by", key(transport));
+            loaded.add("u", load);
+            cargo.add(loaded);
+          });
+      entry.add("cargo", cargo);
+    }
+    return entry;
+  }
+
+  /** A player's unplaced units and resources as the export writes them under {@code @<player>}. */
+  static JsonObject entry(final GamePlayer player) {
+    final JsonObject units = new JsonObject();
+    for (final Resource resource : player.getData().getResourceList().getResources()) {
+      units.addProperty("res|" + resource.getName(), player.getResources().getQuantity(resource));
+    }
+    player.getUnitCollection().getUnits().forEach(unit -> count(units, key(unit)));
+    final JsonObject entry = new JsonObject();
+    entry.add("u", units);
+    return entry;
+  }
+
+  private static String key(final Unit unit) {
+    return unit.getOwner().getName() + "|" + unit.getType().getName();
+  }
+
+  private static void count(final JsonObject units, final String key) {
+    units.addProperty(key, (units.has(key) ? units.get(key).getAsInt() : 0) + 1);
   }
 
   /**

@@ -64,6 +64,14 @@ positions:
 passes:
     @{{just}} triplea='{{triplea}}' db "with latest as (select kata, ai, coalesce(answer, '') answer, git_sha, max(run) run from games join runs using (run) where goal_met is not null group by 1, 2, 3, 4) select kata position, ai || iif(answer = '', '', ', ' || answer || ' answer') player, substr(git_sha, 1, 7) triplea, sum(goal_met) || ' of ' || count(*) passed, iif(count(tuv_swing) = 0, '', printf('%+.1f ± %.1f', avg(tuv_swing), 1.96 * sqrt(max(0, avg(tuv_swing * tuv_swing) - avg(tuv_swing) * avg(tuv_swing)) / max(1, count(*) - 1)))) tuv_swing from latest join games using (run, kata) where goal_met is not null group by run, kata order by 1, answer, 2, run"
 
+# Cut <player>'s turn in <round> of a saved game down to drafts/<name>, keeping the blunder {{ai}} made; needs build=<name>. <goal>: what the game missed, eg '{place: 7 Sea Zone, max_lost: {carrier: 1}}'
+cut-position save round player name goal:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    [ -d '{{builds}}/{{build}}/lib' ] || { echo "name a frozen build to play: just build=<name> cut-position ... (see freeze)" >&2; exit 1; }
+    {{take_lock}}
+    java -Xmx{{heap}} '-Dai.benchmark.build={{builds}}/{{build}}' -cp '{{builds}}/{{build}}/lib/*' org.triplea.ai.benchmark.runner.BenchmarkMain --kata-dir '{{justfile_directory()}}/kata' --drafts '{{justfile_directory()}}/drafts' --out '{{out}}' --ai '{{ai}}' --workers {{ if workers == "0" { "3" } else { workers } }} --cut {{quote(save)}} --round {{round}} --player {{quote(player)}} --name {{quote(name)}} --goal {{quote(goal)}}
+
 # Play a hand-made position yourself in the TripleA client, all sides
 open-position name: (show-position name "")
 
