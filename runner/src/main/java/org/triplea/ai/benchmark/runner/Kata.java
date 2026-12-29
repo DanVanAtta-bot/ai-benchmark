@@ -24,6 +24,7 @@ public record Kata(
     List<Script> scripts,
     Map<String, List<String>> goal,
     @Nullable String goalPlace,
+    boolean goalAttacked,
     @Nullable Integer minTuvSwing,
     Map<String, Integer> maxLost) {
 
@@ -115,6 +116,7 @@ public record Kata(
             .toList());
     json.put("goal", goal);
     json.put("goal_place", goalPlace);
+    json.put("goal_attacked", goalAttacked);
     json.put("min_tuv_swing", minTuvSwing);
     json.put("max_lost", maxLost);
     return json;

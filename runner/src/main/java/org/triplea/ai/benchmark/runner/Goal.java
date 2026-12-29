@@ -9,7 +9,7 @@ import javax.annotation.Nullable;
 /**
  * A position's pass or fail: which player must own which territories when the game stops, the least
  * TUV its battles must have won, and the most units of a type the seat may lose in them. The
- * battles are all of the game's, or those at the goal's place.
+ * battles are all of the game's, or those at the goal's place, or those where the enemy attacked.
  */
 final class Goal {
   private Goal() {}
@@ -26,9 +26,10 @@ final class Goal {
   /** The battles the kata's goal counts. */
   static List<Map<String, Object>> counted(
       final Kata kata, final List<Map<String, Object>> battles) {
-    return kata.goalPlace() == null
-        ? battles
-        : battles.stream().filter(b -> kata.goalPlace().equals(b.get("place"))).toList();
+    return battles.stream()
+        .filter(b -> kata.goalPlace() == null || kata.goalPlace().equals(b.get("place")))
+        .filter(b -> !kata.goalAttacked() || Boolean.FALSE.equals(b.get("seat_attacks")))
+        .toList();
   }
 
   /** What the enemy lost in a game's {@link BattleLog} battles minus what the seat lost. */

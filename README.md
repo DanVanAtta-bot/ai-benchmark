@@ -171,7 +171,8 @@ won the seat at least that many TUV net: what the enemy lost minus what the seat
 reply included, without factories and AA guns. Use it for a blunder that costs units and not land.
 `just positions` prints the mean swing next to the passes, which tells two builds apart sooner than
 the passes do. `max_lost: {armour: 1}` caps what the seat may lose of a unit type, for a blunder TUV
-can't see: three tanks cost what five infantry do. `place: <territory>` limits both to the battles there.
+can't see: three tanks cost what five infantry do. `place: <territory>` limits both to the battles there,
+and `attacked: true` to those the enemy started, for units left where it can kill them.
 
 ```yaml
 description: Germany can land six units in London next turn. London must be reinforced now
@@ -206,12 +207,12 @@ A blunder seen in a saved game becomes a position with one command. It plays a f
 
 ```
 just build=<name> cut-position <save> <round> <player> <name> '<goal>'
-just build=main cut-position game.tsvg 5 Americans empty-carriers '{place: 51 Sea Zone, max_lost: {carrier: 1}}'
+just build=main cut-position game.tsvg 5 Americans empty-carriers '{place: 51 Sea Zone, attacked: true, max_lost: {carrier: 0}}'
 just kata_dir=drafts build=main kata=empty-carriers play    # play the result
 ```
 
 Name the turn that made the mistake, not the one that paid for it, and a `goal` the saved game missed:
-a `place` with `tuv_swing`, `max_lost` or both. The power whose attack made it miss the goal ends each
+a `place` with `tuv_swing`, `max_lost` or both, and mostly `attacked`. The power whose attack made it miss the goal ends each
 play. The recipe
 
 1. exports the turn start and plays the full board 20 times. If the AI meets the goal in more than

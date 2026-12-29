@@ -42,6 +42,7 @@ public final class KataParser {
           "goal");
   private static final Set<String> START_KEYS = Set.of("map", "save", "human", "position");
   private static final String PLACE = "place";
+  private static final String ATTACKED = "attacked";
   private static final String TUV_SWING = "tuv_swing";
   private static final String MAX_LOST = "max_lost";
   private static final Set<String> POSITION_KEYS =
@@ -151,6 +152,9 @@ public final class KataParser {
         withAnswer(kataDir, start, scripts(kataDir, root.getOrDefault("scripts", List.of()))),
         goal(root.getOrDefault("goal", Map.of())),
         goalPlace(asMap(root.getOrDefault("goal", Map.of()), "goal")),
+        bool(
+            asMap(root.getOrDefault("goal", Map.of()), "goal").getOrDefault(ATTACKED, false),
+            "goal.attacked"),
         minTuvSwing(asMap(root.getOrDefault("goal", Map.of()), "goal").get(TUV_SWING)),
         maxLost(asMap(root.getOrDefault("goal", Map.of()), "goal").get(MAX_LOST)));
   }
@@ -183,7 +187,7 @@ public final class KataParser {
     asMap(value, "goal")
         .forEach(
             (player, names) -> {
-              if (!Set.of(PLACE, TUV_SWING, MAX_LOST).contains(player)) {
+              if (!Set.of(PLACE, ATTACKED, TUV_SWING, MAX_LOST).contains(player)) {
                 goal.put(player, stringList(names, "goal." + player));
               }
             });

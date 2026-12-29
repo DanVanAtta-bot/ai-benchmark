@@ -10,7 +10,9 @@ import org.junit.jupiter.api.Test;
 
 class GoalTest {
   private static final List<Map<String, Object>> LOST_TWO_CARRIERS_AT_SEA_AND_A_TANK_ON_LAND =
-      List.of(battle("Sea", 28, Map.of("carrier", 2)), battle("Land", 5, Map.of("armour", 1)));
+      List.of(
+          battle("Sea", false, 28, Map.of("carrier", 2)),
+          battle("Land", true, 5, Map.of("armour", 1)));
 
   @Test
   void aGoalWithAPlaceCountsOnlyTheBattlesThere() {
@@ -24,6 +26,12 @@ class GoalTest {
   void aGoalWithoutAPlaceCountsEveryBattle() {
     assertThat(met("{tuv_swing: -33}")).isTrue();
     assertThat(met("{tuv_swing: -32}")).isFalse();
+  }
+
+  @Test
+  void anAttackedGoalLeavesOutTheBattlesTheSeatStarted() {
+    assertThat(met("{attacked: true, max_lost: {armour: 0}}")).isTrue();
+    assertThat(met("{attacked: true, max_lost: {carrier: 0}}")).isFalse();
   }
 
   @Test
@@ -41,10 +49,18 @@ class GoalTest {
   }
 
   private static Map<String, Object> battle(
-      final String place, final int lostTuv, final Map<String, Integer> lost) {
+      final String place,
+      final boolean seatAttacks,
+      final int lostTuv,
+      final Map<String, Integer> lost) {
     return Map.of(
-        "place", place,
-        "seat", Map.of("lost_tuv", lostTuv, "lost", Map.of("Germans", lost)),
-        "enemy", Map.of("lost_tuv", 0, "lost", Map.of()));
+        "place",
+        place,
+        "seat_attacks",
+        seatAttacks,
+        "seat",
+        Map.of("lost_tuv", lostTuv, "lost", Map.of("Germans", lost)),
+        "enemy",
+        Map.of("lost_tuv", 0, "lost", Map.of()));
   }
 }
