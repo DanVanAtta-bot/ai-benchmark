@@ -1,0 +1,47 @@
+description: Two enemy carriers with four fighters stand in reach, and nothing can strike back. The carriers must join the attack for their hits
+start:
+  map: ../../kata/ww2v3-1941/WW2v3-1941.xml
+  position:
+    round: 5
+    player: Americans
+    clear: true
+    pus: {Americans: 49, British: 0, Chinese: 0, Germans: 0, Italians: 0, Japanese: 0, Russians: 0}
+    territories:
+      Australia: {units: {British: {aaGun: 1}}}
+      Borneo: {owner: Japanese, units: {Japanese: {infantry: 1}}}
+      Buryatia S.S.R.: {units: {Russians: {infantry: 1}}}
+      Caroline Islands: {units: {Japanese: {infantry: 1}}}
+      Caucasus: {units: {Russians: {infantry: 2, aaGun: 1, factory: 1}}}
+      Eastern United States: {units: {Americans: {infantry: 7, aaGun: 1, factory: 1}}}
+      Germany: {units: {Germans: {infantry: 16, artillery: 2, aaGun: 1, factory: 1}}}
+      Italy: {units: {Italians: {aaGun: 1, factory: 1}}}
+      Iwo Jima: {owner: Americans, units: {Americans: {armour: 1}}}
+      Japan: {units: {Japanese: {infantry: 1, artillery: 1, armour: 1, aaGun: 1, factory: 1}}}
+      Karelia S.S.R.: {units: {Russians: {infantry: 1, artillery: 1, aaGun: 1, factory: 1}}}
+      Manchuria: {units: {Japanese: {infantry: 2, artillery: 1, aaGun: 1, factory: 1}}}
+      Midway: {units: {Americans: {infantry: 1}}}
+      Russia: {units: {Russians: {aaGun: 1, factory: 1}}}
+      United Kingdom: {units: {British: {infantry: 7, aaGun: 1, factory: 1}}}
+      Wake Island: {units: {Americans: {infantry: 1}}}
+      Western Canada: {units: {Americans: {infantry: 9, artillery: 1, armour: 3}}}
+      Western United States: {units: {Americans: {infantry: 1, aaGun: 1, factory: 1}, British: {infantry: 1, armour: 1, fighter: 1}}}
+      51 Sea Zone: {units: {Japanese: {fighter: 4, transport: 2, carrier: 2}}}
+      59 Sea Zone: {units: {Americans: {fighter: 4, transport: 1, destroyer: 1, carrier: 4}}}
+      Alaska: {owner: Japanese}
+      Bulgaria Romania: {owner: Russians}
+      East Indies: {owner: Japanese}
+      Finland: {owner: Russians}
+      France: {owner: British}
+      Fukien: {owner: Japanese}
+      Hupeh: {owner: Japanese}
+      Kwangtung: {owner: Japanese}
+      Libya: {owner: British}
+      Morocco Algeria: {owner: Americans}
+      Norway: {owner: Russians}
+      Philippine Islands: {owner: Japanese}
+      Suiyuan: {owner: Japanese}
+      Yunnan: {owner: Japanese}
+props: {Low Luck: true, Projection of Power: false, Honorable Surrender: true}
+seats: [Allies]
+goal: {tuv_swing: 8}
+limits: {rounds: 6, stop_after: Japanese, min_games: 10, max_games: 10}

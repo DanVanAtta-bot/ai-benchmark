@@ -1,0 +1,50 @@
+description: Infantry holds Western Canada, so its fighters can sink two transports and come back
+start:
+  map: ../../kata/lhtr/lhtr.xml
+  position:
+    round: 2
+    player: Americans
+    clear: true
+    pus: {Americans: 42, British: 0, Germans: 0, Japanese: 0, Russians: 0}
+    territories:
+      Australia: {units: {British: {infantry: 3}}}
+      Caroline Islands: {units: {Japanese: {infantry: 1}}}
+      Caucasus: {units: {Russians: {infantry: 10, artillery: 1, aaGun: 1, factory: 1}}}
+      China: {owner: Japanese, units: {Japanese: {infantry: 1, fighter: 4, bomber: 1}}}
+      Eastern United States: {units: {Americans: {aaGun: 1, factory: 1}}}
+      Germany: {units: {Germans: {infantry: 2, aaGun: 2, factory: 1}}}
+      Hawaiian Islands: {owner: Japanese, units: {Japanese: {infantry: 1}}}
+      Japan: {units: {Japanese: {infantry: 4, armour: 3, aaGun: 1, factory: 1}}}
+      Kwantung: {units: {Japanese: {artillery: 2, armour: 1, factory: 1}}}
+      Mexico: {units: {Americans: {infantry: 2}}}
+      New Guinea: {units: {Japanese: {infantry: 1}}}
+      New Zealand: {units: {British: {infantry: 1}}}
+      Novosibirsk: {units: {Russians: {infantry: 3}}}
+      Okinawa: {units: {Japanese: {infantry: 1}}}
+      Russia: {units: {Russians: {infantry: 3, artillery: 1, aaGun: 1, factory: 1}}}
+      Sinkiang: {units: {Russians: {infantry: 2, armour: 1}, Americans: {infantry: 1}}}
+      Southern Europe: {units: {Germans: {infantry: 2, artillery: 2, aaGun: 1, factory: 1}}}
+      United Kingdom: {units: {British: {infantry: 1, artillery: 1, armour: 3, aaGun: 1, factory: 1}}}
+      Western Canada: {units: {Americans: {infantry: 6, fighter: 3}, British: {infantry: 1, armour: 1}}}
+      Western Europe: {units: {Germans: {infantry: 2}}}
+      Western United States: {units: {Americans: {infantry: 2, aaGun: 1, factory: 1}}}
+      10 Sea Zone: {units: {Americans: {destroyer: 2, carrier: 1}}}
+      17 Sea Zone: {units: {Germans: {transport: 1, battleship: 1}}}
+      2 Sea Zone: {units: {British: {destroyer: 1, carrier: 1}, Russians: {submarine: 1}}}
+      20 Sea Zone: {units: {Americans: {transport: 1, destroyer: 1, battleship: 1}}}
+      52 Sea Zone: {units: {Japanese: {fighter: 1, transport: 1, destroyer: 1, carrier: 1, battleship: 1}}}
+      60 Sea Zone: {units: {Japanese: {fighter: 1, transport: 3, carrier: 1, battleship: 1}}}
+      62 Sea Zone: {units: {Japanese: {transport: 2}}}
+      7 Sea Zone: {units: {British: {destroyer: 1}}}
+      9 Sea Zone: {units: {British: {fighter: 1, carrier: 1, battleship: 1}}}
+      Anglo Egypt: {owner: Germans}
+      Archangel: {owner: Germans}
+      India: {owner: Japanese}
+      Karelia S.S.R.: {owner: Germans}
+      Soviet Far East: {owner: Japanese}
+      West Russia: {owner: British}
+props: {Low Luck: true}
+seats: [Allies]
+scripts: [{player: British, round: 3, file: british.json}]
+goal: {tuv_swing: 5, max_lost: {fighter: 1}}
+limits: {rounds: 3, stop_after: Japanese, min_games: 10, max_games: 10}

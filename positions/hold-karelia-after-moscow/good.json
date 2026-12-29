@@ -1,0 +1,109 @@
+{
+  "purchase": {
+    "armour": 7,
+    "artillery": 1,
+    "infantry": 4
+  },
+  "place": [
+    {
+      "territory": "Karelia S.S.R.",
+      "units": {
+        "armour": 2
+      }
+    },
+    {
+      "territory": "Germany",
+      "units": {
+        "armour": 5,
+        "artillery": 1,
+        "infantry": 4
+      }
+    }
+  ],
+  "combatMoves": [
+    {
+      "from": "Belorussia",
+      "to": "Russia",
+      "units": {
+        "armour": 2,
+        "infantry": 1
+      }
+    },
+    {
+      "from": "East Poland",
+      "to": "Russia",
+      "units": {
+        "armour": 5
+      }
+    },
+    {
+      "from": "Karelia S.S.R.",
+      "to": "Russia",
+      "units": {
+        "armour": 3,
+        "fighter": 4
+      }
+    },
+    {
+      "from": "Germany",
+      "to": "France",
+      "units": {
+        "fighter": 1,
+        "infantry": 2
+      }
+    }
+  ],
+  "nonCombatMoves": [
+    {
+      "from": "Germany",
+      "to": "Poland",
+      "units": {
+        "infantry": 6,
+        "artillery": 1
+      }
+    },
+    {
+      "from": "Germany",
+      "to": "East Poland",
+      "units": {
+        "armour": 1
+      }
+    },
+    {
+      "from": "East Poland",
+      "to": "Belorussia",
+      "units": {
+        "infantry": 1
+      }
+    },
+    {
+      "from": "East Poland",
+      "to": "Ukraine",
+      "units": {
+        "infantry": 1,
+        "artillery": 1
+      }
+    },
+    {
+      "from": "France",
+      "to": "Germany",
+      "units": {
+        "fighter": 1
+      }
+    },
+    {
+      "from": "Russia",
+      "to": "Ukraine",
+      "units": {
+        "fighter": 4
+      }
+    },
+    {
+      "from": "Baltic States",
+      "to": "Karelia S.S.R.",
+      "units": {
+        "infantry": 7
+      }
+    }
+  ]
+}

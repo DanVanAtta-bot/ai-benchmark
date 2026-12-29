@@ -1,0 +1,54 @@
+description: Three battleships can bombard Karelia while three transports gather in the Channel. One battleship and the carriers must guard them
+start:
+  map: ../../kata/ww2v3-1942/WW2v3-1942.xml
+  position:
+    round: 4
+    player: British
+    clear: true
+    pus: {Americans: 0, British: 67, Chinese: 0, Germans: 0, Italians: 0, Japanese: 0, Russians: 0}
+    territories:
+      Archangel: {owner: Germans, units: {Germans: {armour: 1}}}
+      Balkans: {units: {Italians: {artillery: 1, armour: 1}}}
+      Belorussia: {units: {Germans: {infantry: 2, armour: 2}}}
+      Brazil: {units: {Americans: {infantry: 1}}}
+      Bulgaria Romania: {units: {Germans: {infantry: 1, armour: 3, bomber: 1}}}
+      Caucasus: {units: {Russians: {infantry: 6, fighter: 1, bomber: 1, aaGun: 1, factory: 1}, British: {fighter: 2}}}
+      East Poland: {units: {Germans: {armour: 2, fighter: 4}, Italians: {infantry: 1, armour: 2}}}
+      Eastern Ukraine: {units: {Germans: {infantry: 1, armour: 3}}}
+      Eastern United States: {units: {Americans: {infantry: 7, armour: 4, aaGun: 1, factory: 1}}}
+      France: {units: {Italians: {infantry: 1, artillery: 1, armour: 1}}}
+      Germany: {units: {Germans: {infantry: 8, aaGun: 2, factory: 1}, Japanese: {fighter: 2}, Italians: {fighter: 1}}}
+      Italian Africa: {units: {Americans: {bomber: 2}}}
+      Italy: {units: {Italians: {armour: 2, aaGun: 1, factory: 1}}}
+      Japan: {units: {Japanese: {infantry: 2, aaGun: 1, factory: 1}}}
+      Karelia S.S.R.: {owner: Germans, units: {Germans: {infantry: 1, fighter: 1, aaGun: 1, factory: 1}}}
+      Libya: {owner: British, units: {British: {infantry: 1, artillery: 1}}}
+      Manchuria: {units: {Japanese: {infantry: 2, aaGun: 1, factory: 1}}}
+      Norway: {units: {Germans: {armour: 1}}}
+      Poland: {units: {Germans: {infantry: 1, artillery: 2}}}
+      Russia: {units: {Russians: {infantry: 10, artillery: 1, aaGun: 1, factory: 1}}}
+      Trans-Jordan: {units: {British: {infantry: 2, artillery: 1}}}
+      United Kingdom: {units: {British: {infantry: 3, armour: 3, fighter: 2, bomber: 1, aaGun: 1, factory: 1}}}
+      Western Canada: {units: {Americans: {infantry: 5, armour: 1}}}
+      Western United States: {units: {Americans: {infantry: 1, aaGun: 1, factory: 1}, British: {infantry: 2}}}
+      14 Sea Zone: {units: {Italians: {transport: 1, cruiser: 2, battleship: 1}}}
+      24 Sea Zone: {units: {Japanese: {carrier: 1, battleship: 1}}}
+      56 Sea Zone: {units: {Americans: {fighter: 4, destroyer: 3, carrier: 2}}}
+      6 Sea Zone: {units: {British: {fighter: 2, transport: 1, destroyer: 1, cruiser: 1, carrier: 2}}}
+      7 Sea Zone: {units: {Americans: {destroyer: 1}, British: {transport: 2, battleship: 3}}}
+      8 Sea Zone: {units: {Russians: {submarine: 1}}}
+      Buryatia S.S.R.: {owner: Japanese}
+      East Indies: {owner: British}
+      French Indo-China Thailand: {owner: Americans}
+      Fukien: {owner: Japanese}
+      Morocco Algeria: {owner: British}
+      Solomon Islands: {owner: British}
+      Soviet Far East: {owner: Japanese}
+      Stanovoj Chrebet: {owner: Japanese}
+      Suiyuan: {owner: Japanese}
+      Ukraine: {owner: Russians}
+      Yakut S.S.R.: {owner: Japanese}
+props: {Low Luck: true, Projection of Power: false, Honorable Surrender: true}
+seats: [Allies]
+goal: {tuv_swing: 3, max_lost: {transport: 1}}
+limits: {rounds: 5, stop_after: Japanese, min_games: 10, max_games: 10}

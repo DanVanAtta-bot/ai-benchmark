@@ -1,0 +1,50 @@
+description: Germany can take Moscow, but then the British land in Karelia. New tanks there are lost, so one infantry is enough
+start:
+  map: ../../kata/ww2v3-1942/WW2v3-1942.xml
+  position:
+    round: 4
+    player: Germans
+    clear: true
+    pus: {Americans: 0, British: 0, Chinese: 0, Germans: 51, Italians: 0, Japanese: 0, Russians: 0}
+    territories:
+      Archangel: {units: {Russians: {infantry: 1}}}
+      Balkans: {units: {Italians: {infantry: 2}}}
+      Belorussia: {units: {Germans: {infantry: 1, armour: 2}}}
+      Bulgaria Romania: {units: {Italians: {armour: 3}}}
+      Caucasus: {units: {Russians: {infantry: 3, fighter: 1, aaGun: 1, factory: 1}, British: {fighter: 1, bomber: 1}}}
+      East Poland: {units: {Italians: {artillery: 1}, Germans: {infantry: 2, artillery: 1, armour: 5}}}
+      Eastern Ukraine: {units: {Italians: {infantry: 1}}}
+      Eastern United States: {units: {Americans: {aaGun: 1, factory: 1}}}
+      Finland: {owner: Russians, units: {British: {armour: 1}}}
+      France: {owner: Americans, units: {Americans: {infantry: 1}}}
+      Germany: {units: {Germans: {infantry: 11, artillery: 1, armour: 1, fighter: 1, aaGun: 2, factory: 1}, Italians: {fighter: 1}, Japanese: {fighter: 1}}}
+      Italy: {units: {Italians: {infantry: 5, artillery: 1, aaGun: 1, factory: 1}}}
+      Japan: {units: {Japanese: {infantry: 4, aaGun: 1, factory: 1}}}
+      Karelia S.S.R.: {owner: Germans, units: {Germans: {armour: 3, fighter: 4, aaGun: 1, factory: 1}}}
+      Norway: {owner: British, units: {Americans: {infantry: 1, armour: 1}}}
+      Russia: {units: {Russians: {infantry: 6, artillery: 3, armour: 2, fighter: 1, bomber: 1, aaGun: 1, factory: 1}}}
+      Ukraine: {units: {Italians: {infantry: 1}}}
+      United Kingdom: {units: {British: {infantry: 5, aaGun: 1, factory: 1}, Americans: {bomber: 2}}}
+      Western United States: {units: {Americans: {infantry: 3, aaGun: 1, factory: 1}, British: {infantry: 2}}}
+      2 Sea Zone: {units: {British: {transport: 1}}}
+      6 Sea Zone: {units: {Russians: {submarine: 1}, Americans: {fighter: 1, transport: 1, destroyer: 1, carrier: 1}, British: {fighter: 1, destroyer: 2, cruiser: 1, carrier: 1}}}
+      7 Sea Zone: {units: {British: {fighter: 1, transport: 3, cruiser: 1, carrier: 2, battleship: 1}, Americans: {fighter: 1, transport: 1, destroyer: 1}}}
+      Alaska: {owner: Japanese}
+      Anglo-Egypt Sudan: {owner: Germans}
+      Buryatia S.S.R.: {owner: Japanese}
+      Egypt: {owner: Italians}
+      Fukien: {owner: Japanese}
+      Hawaiian Islands: {owner: Japanese}
+      India: {owner: Italians}
+      Midway: {owner: Japanese}
+      Soviet Far East: {owner: Japanese}
+      Stanovoj Chrebet: {owner: Japanese}
+      Trans-Jordan: {owner: Italians}
+      Western Canada: {owner: Japanese}
+      Yunnan: {owner: Japanese}
+props: {Low Luck: true, Projection of Power: false, Honorable Surrender: true}
+seats: [Axis]
+reference_ai: Hard
+scripts: [{player: British, round: 4, file: british.json}]
+goal: {Germans: [Russia], place: Karelia S.S.R., attacked: true, max_lost: {armour: 0, fighter: 0}}
+limits: {rounds: 4, stop_after: British, min_games: 10, max_games: 10}

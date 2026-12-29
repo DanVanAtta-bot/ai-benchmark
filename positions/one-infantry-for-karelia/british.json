@@ -1,0 +1,117 @@
+{
+  "purchase": {},
+  "combatMoves": [
+    {
+      "from": "United Kingdom",
+      "route": [
+        "United Kingdom",
+        "7 Sea Zone"
+      ],
+      "units": {
+        "infantry": 2
+      }
+    },
+    {
+      "from": "7 Sea Zone",
+      "route": [
+        "7 Sea Zone",
+        "6 Sea Zone",
+        "5 Sea Zone"
+      ],
+      "units": {
+        "infantry": 2,
+        "transport": 3
+      }
+    },
+    {
+      "from": "5 Sea Zone",
+      "route": [
+        "5 Sea Zone",
+        "Karelia S.S.R."
+      ],
+      "units": {
+        "infantry": 2
+      }
+    },
+    {
+      "from": "United Kingdom",
+      "route": [
+        "United Kingdom",
+        "2 Sea Zone"
+      ],
+      "units": {
+        "infantry": 2
+      }
+    },
+    {
+      "from": "2 Sea Zone",
+      "route": [
+        "2 Sea Zone",
+        "3 Sea Zone",
+        "4 Sea Zone"
+      ],
+      "units": {
+        "infantry": 2,
+        "transport": 1
+      }
+    },
+    {
+      "from": "4 Sea Zone",
+      "route": [
+        "4 Sea Zone",
+        "Karelia S.S.R."
+      ],
+      "units": {
+        "infantry": 2
+      }
+    },
+    {
+      "from": "Finland",
+      "to": "Karelia S.S.R.",
+      "units": {
+        "armour": 1
+      }
+    },
+    {
+      "from": "Caucasus",
+      "to": "Karelia S.S.R.",
+      "units": {
+        "bomber": 1
+      }
+    },
+    {
+      "from": "6 Sea Zone",
+      "route": [
+        "6 Sea Zone",
+        "5 Sea Zone",
+        "Karelia S.S.R."
+      ],
+      "units": {
+        "fighter": 1
+      }
+    },
+    {
+      "from": "7 Sea Zone",
+      "route": [
+        "7 Sea Zone",
+        "6 Sea Zone",
+        "5 Sea Zone"
+      ],
+      "units": {
+        "battleship": 1,
+        "cruiser": 1
+      }
+    },
+    {
+      "from": "6 Sea Zone",
+      "route": [
+        "6 Sea Zone",
+        "3 Sea Zone",
+        "4 Sea Zone"
+      ],
+      "units": {
+        "cruiser": 1
+      }
+    }
+  ]
+}

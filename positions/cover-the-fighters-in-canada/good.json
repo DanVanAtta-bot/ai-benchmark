@@ -1,0 +1,58 @@
+{
+  "purchase": {
+    "destroyer": 2,
+    "infantry": 1
+  },
+  "place": [
+    {
+      "territory": "United Kingdom",
+      "units": {
+        "infantry": 1
+      }
+    },
+    {
+      "territory": "3 Sea Zone",
+      "units": {
+        "destroyer": 2
+      }
+    }
+  ],
+  "combatMoves": [],
+  "nonCombatMoves": [
+    {
+      "from": "9 Sea Zone",
+      "route": [
+        "9 Sea Zone",
+        "10 Sea Zone",
+        "19 Sea Zone"
+      ],
+      "units": {
+        "battleship": 1,
+        "carrier": 1
+      }
+    },
+    {
+      "from": "9 Sea Zone",
+      "route": [
+        "9 Sea Zone",
+        "10 Sea Zone",
+        "19 Sea Zone"
+      ],
+      "units": {
+        "fighter": 1
+      }
+    },
+    {
+      "from": "2 Sea Zone",
+      "route": [
+        "2 Sea Zone",
+        "8 Sea Zone",
+        "7 Sea Zone"
+      ],
+      "units": {
+        "carrier": 1,
+        "destroyer": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "purchase": {
+    "infantry": 6,
+    "artillery": 6
+  },
+  "place": [
+    {
+      "territory": "Western United States",
+      "units": {
+        "infantry": 5,
+        "artillery": 5
+      }
+    },
+    {
+      "territory": "Eastern United States",
+      "units": {
+        "infantry": 1,
+        "artillery": 1
+      }
+    }
+  ],
+  "combatMoves": [],
+  "nonCombatMoves": [
+    {
+      "from": "10 Sea Zone",
+      "route": [
+        "10 Sea Zone",
+        "19 Sea Zone",
+        "20 Sea Zone"
+      ],
+      "units": {
+        "carrier": 1,
+        "destroyer": 2
+      }
+    },
+    {
+      "from": "Western Canada",
+      "to": "Western United States",
+      "units": {
+        "fighter": 3
+      }
+    }
+  ]
+}

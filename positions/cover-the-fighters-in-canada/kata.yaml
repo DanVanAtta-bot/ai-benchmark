@@ -1,0 +1,40 @@
+description: Two American fighters stand in Western Canada, where Japan can land. The British units there must stay with them
+start:
+  map: ../../kata/lhtr/lhtr.xml
+  position:
+    round: 3
+    player: British
+    clear: true
+    pus: {Americans: 0, British: 30, Germans: 0, Japanese: 0, Russians: 0}
+    territories:
+      Caucasus: {units: {Russians: {aaGun: 1, factory: 1}}}
+      Eastern Canada: {units: {Americans: {bomber: 1}}}
+      Eastern United States: {units: {Americans: {infantry: 4, artillery: 1, armour: 3, aaGun: 1, factory: 1}}}
+      Germany: {units: {Germans: {infantry: 4, aaGun: 2, factory: 1}}}
+      Hawaiian Islands: {owner: Japanese, units: {Japanese: {infantry: 1}}}
+      Japan: {units: {Japanese: {infantry: 4, aaGun: 1, factory: 1}}}
+      Kwantung: {units: {Japanese: {artillery: 2, factory: 1}}}
+      Midway: {units: {Americans: {infantry: 1}}}
+      Panama: {units: {Americans: {infantry: 1}}}
+      Russia: {units: {Russians: {infantry: 16, artillery: 2, aaGun: 1, factory: 1}}}
+      Southern Europe: {units: {Germans: {infantry: 3, artillery: 1, aaGun: 1, factory: 1}}}
+      Soviet Far East: {owner: Japanese, units: {Japanese: {infantry: 1, artillery: 1}}}
+      United Kingdom: {units: {British: {infantry: 1, artillery: 1, aaGun: 1, factory: 1}}}
+      Western Canada: {units: {Americans: {infantry: 1, fighter: 2}, British: {infantry: 1, armour: 1}}}
+      Western United States: {units: {Americans: {infantry: 4, fighter: 1, aaGun: 1, factory: 1}}}
+      10 Sea Zone: {units: {Americans: {transport: 1}}}
+      2 Sea Zone: {units: {British: {destroyer: 1, carrier: 1}}}
+      20 Sea Zone: {units: {Americans: {transport: 1, destroyer: 3, carrier: 1, battleship: 1}}}
+      52 Sea Zone: {units: {Japanese: {fighter: 1, transport: 1, destroyer: 1, carrier: 1, battleship: 1}}}
+      60 Sea Zone: {units: {Japanese: {fighter: 1, transport: 2, carrier: 1, battleship: 1}}}
+      9 Sea Zone: {units: {British: {fighter: 1, carrier: 1, battleship: 1}}}
+      Anglo Egypt: {owner: Germans}
+      Archangel: {owner: Germans}
+      China: {owner: Japanese}
+      French Equatorial Africa: {owner: Germans}
+      French West Africa: {owner: Germans}
+      India: {owner: Japanese}
+      Karelia S.S.R.: {owner: Germans}
+seats: [Allies]
+goal: {place: Western Canada, max_lost: {fighter: 0}}
+limits: {rounds: 3, stop_after: Japanese, min_games: 10, max_games: 10}

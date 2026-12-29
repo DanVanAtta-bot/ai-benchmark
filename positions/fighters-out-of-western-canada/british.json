@@ -1,0 +1,14 @@
+{
+  "purchase": {},
+  "combatMoves": [],
+  "nonCombatMoves": [
+    {
+      "from": "Western Canada",
+      "to": "Western United States",
+      "units": {
+        "armour": 1,
+        "infantry": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "purchase": {
+    "fighter": 3,
+    "infantry": 4,
+    "transport": 1
+  },
+  "place": [
+    {
+      "territory": "United Kingdom",
+      "units": {
+        "infantry": 4,
+        "fighter": 3
+      }
+    },
+    {
+      "territory": "2 Sea Zone",
+      "units": {
+        "transport": 1
+      }
+    }
+  ],
+  "combatMoves": [
+    {
+      "from": "United Kingdom",
+      "to": "France",
+      "units": {
+        "bomber": 1,
+        "fighter": 3
+      }
+    },
+    {
+      "from": "United Kingdom",
+      "route": [
+        "United Kingdom",
+        "7 Sea Zone"
+      ],
+      "units": {
+        "armour": 2,
+        "infantry": 2
+      }
+    },
+    {
+      "from": "7 Sea Zone",
+      "route": [
+        "7 Sea Zone",
+        "6 Sea Zone",
+        "5 Sea Zone"
+      ],
+      "units": {
+        "transport": 2,
+        "armour": 2,
+        "infantry": 2
+      }
+    },
+    {
+      "from": "5 Sea Zone",
+      "route": [
+        "5 Sea Zone",
+        "Karelia S.S.R."
+      ],
+      "units": {
+        "armour": 2,
+        "infantry": 2
+      }
+    },
+    {
+      "from": "United Kingdom",
+      "route": [
+        "United Kingdom",
+        "6 Sea Zone"
+      ],
+      "units": {
+        "armour": 1,
+        "infantry": 1
+      }
+    },
+    {
+      "from": "6 Sea Zone",
+      "route": [
+        "6 Sea Zone",
+        "7 Sea Zone"
+      ],
+      "units": {
+        "transport": 1,
+        "armour": 1,
+        "infantry": 1
+      }
+    },
+    {
+      "from": "7 Sea Zone",
+      "route": [
+        "7 Sea Zone",
+        "France"
+      ],
+      "units": {
+        "armour": 1,
+        "infantry": 1
+      }
+    },
+    {
+      "from": "7 Sea Zone",
+      "route": [
+        "7 Sea Zone",
+        "6 Sea Zone",
+        "5 Sea Zone"
+      ],
+      "units": {
+        "battleship": 3
+      }
+    }
+  ],
+  "nonCombatMoves": [
+    {
+      "from": "Western United States",
+      "to": "Western Canada",
+      "units": {
+        "infantry": 2
+      }
+    },
+    {
+      "from": "Libya",
+      "to": "Egypt",
+      "units": {
+        "infantry": 1,
+        "artillery": 1
+      }
+    },
+    {
+      "from": "Trans-Jordan",
+      "to": "Egypt",
+      "units": {
+        "infantry": 2,
+        "artillery": 1
+      }
+    },
+    {
+      "from": "Caucasus",
+      "to": "Russia",
+      "units": {
+        "fighter": 2
+      }
+    },
+    {
+      "from": "France",
+      "to": "United Kingdom",
+      "units": {
+        "bomber": 1
+      }
+    },
+    {
+      "from": "France",
+      "to": "United Kingdom",
+      "units": {
+        "fighter": 3
+      }
+    }
+  ]
+}

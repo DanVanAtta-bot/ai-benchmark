@@ -1,0 +1,71 @@
+{
+  "purchase": {
+    "armour": 1,
+    "infantry": 2,
+    "transport": 4
+  },
+  "place": [
+    {
+      "territory": "Eastern United States",
+      "units": {
+        "armour": 1,
+        "infantry": 2
+      }
+    },
+    {
+      "territory": "10 Sea Zone",
+      "units": {
+        "transport": 4
+      }
+    }
+  ],
+  "combatMoves": [
+    {
+      "from": "59 Sea Zone",
+      "route": [
+        "59 Sea Zone",
+        "60 Sea Zone",
+        "51 Sea Zone"
+      ],
+      "units": {
+        "destroyer": 1
+      }
+    },
+    {
+      "from": "59 Sea Zone",
+      "route": [
+        "59 Sea Zone",
+        "60 Sea Zone",
+        "51 Sea Zone"
+      ],
+      "units": {
+        "fighter": 4
+      }
+    }
+  ],
+  "nonCombatMoves": [
+    {
+      "from": "59 Sea Zone",
+      "route": [
+        "59 Sea Zone",
+        "57 Sea Zone",
+        "56 Sea Zone"
+      ],
+      "units": {
+        "carrier": 4,
+        "transport": 1
+      }
+    },
+    {
+      "from": "51 Sea Zone",
+      "route": [
+        "51 Sea Zone",
+        "53 Sea Zone",
+        "56 Sea Zone"
+      ],
+      "units": {
+        "fighter": 4
+      }
+    }
+  ]
+}

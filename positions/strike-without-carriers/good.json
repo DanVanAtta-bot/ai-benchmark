@@ -1,0 +1,88 @@
+{
+  "purchase": {
+    "fighter": 3,
+    "destroyer": 1
+  },
+  "place": [
+    {
+      "territory": "56 Sea Zone",
+      "units": {
+        "fighter": 3,
+        "destroyer": 1
+      }
+    }
+  ],
+  "combatMoves": [
+    {
+      "from": "59 Sea Zone",
+      "route": [
+        "59 Sea Zone",
+        "60 Sea Zone",
+        "51 Sea Zone"
+      ],
+      "units": {
+        "destroyer": 2
+      }
+    },
+    {
+      "from": "59 Sea Zone",
+      "route": [
+        "59 Sea Zone",
+        "60 Sea Zone",
+        "51 Sea Zone"
+      ],
+      "units": {
+        "fighter": 4
+      }
+    },
+    {
+      "from": "Western United States",
+      "route": [
+        "Western United States",
+        "56 Sea Zone",
+        "53 Sea Zone",
+        "51 Sea Zone"
+      ],
+      "units": {
+        "bomber": 1
+      }
+    }
+  ],
+  "nonCombatMoves": [
+    {
+      "from": "59 Sea Zone",
+      "route": [
+        "59 Sea Zone",
+        "57 Sea Zone",
+        "56 Sea Zone"
+      ],
+      "units": {
+        "carrier": 3,
+        "transport": 1
+      }
+    },
+    {
+      "from": "51 Sea Zone",
+      "route": [
+        "51 Sea Zone",
+        "53 Sea Zone",
+        "56 Sea Zone"
+      ],
+      "units": {
+        "fighter": 4
+      }
+    },
+    {
+      "from": "51 Sea Zone",
+      "route": [
+        "51 Sea Zone",
+        "53 Sea Zone",
+        "56 Sea Zone",
+        "Western United States"
+      ],
+      "units": {
+        "bomber": 1
+      }
+    }
+  ]
+}
