@@ -49,8 +49,19 @@ final class PlayTurn {
   record Turn(GamePlayer player, int round) {
     /** The turn of the game's step, or of the first step after it that is a player's and no bid. */
     static Turn next(final GameData data) {
+      return from(data.getSequence(), data.getSequence().getStepIndex());
+    }
+
+    /**
+     * As {@link #next}, but a turn that only has its end left is over: the client autosaves there.
+     */
+    static Turn toPlay(final GameData data) {
       final GameSequence sequence = data.getSequence();
-      for (int i = sequence.getStepIndex(); i < 2 * sequence.size(); i++) {
+      return from(sequence, sequence.getStepIndex() + (atEndOfTurn(data) ? 1 : 0));
+    }
+
+    private static Turn from(final GameSequence sequence, final int first) {
+      for (int i = first; i < 2 * sequence.size(); i++) {
         final GameStep step = sequence.getStep(i % sequence.size());
         if (step.getPlayerId() != null && !StartPosition.isBidStep(step.getName())) {
           return new Turn(step.getPlayerId(), sequence.getRound() + i / sequence.size());
@@ -126,13 +137,17 @@ final class PlayTurn {
     return true;
   }
 
+  private static boolean atEndOfTurn(final GameData data) {
+    return GameStep.isEndTurnStepName(data.getSequence().getStep().getName());
+  }
+
   /** Plays the turn, up to the first step that isn't the player's. */
   static Result play(final GameData data, final KataScript script, final PlainRandomSource dice) {
     final List<String> unknown = script.unknownNames(data);
     if (!unknown.isEmpty()) {
       throw new IllegalArgumentException("Not on this map: " + unknown);
     }
-    final Turn turn = Turn.next(data);
+    final Turn turn = Turn.toPlay(data);
     // The save keeps who plays whom, which is what the client selects when it opens it.
     final Map<GamePlayer, String> playedBy = new HashMap<>();
     data.getPlayerList().getPlayers().forEach(p -> playedBy.put(p, p.getWhoAmI()));
@@ -155,6 +170,9 @@ final class PlayTurn {
                 AiRegistry.scripted(AI, Map.of(turn.round(), script), scripted::add)),
             dice);
     try {
+      if (atEndOfTurn(data)) {
+        game.runNextStep();
+      }
       while (!game.isGameOver() && Turn.next(data).equals(turn)) {
         if (GameStep.isBattleStepName(data.getSequence().getStep().getName())) {
           odds.putAll(odds(data, turn.player()));

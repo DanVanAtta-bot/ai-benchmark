@@ -87,6 +87,22 @@ class PlayTurnTest {
   }
 
   @Test
+  void aSaveFromTheEndOfATurnPlaysTheNextPlayersTurn() throws Exception {
+    final GameData data = PlayTurn.load(start);
+    while (!data.getSequence().getStep().getName().equals("germanEndTurn")) {
+      data.getSequence().next();
+    }
+    final String idle =
+        "{\"purchase\": {\"infantry\": 1}, \"combatMoves\": [], \"nonCombatMoves\": []}";
+
+    final PlayTurn.Result result =
+        PlayTurn.play(data, KataScript.read(script(idle)), new PlainRandomSource(1));
+
+    assertThat(result.turn().player().getName()).isEqualTo("Russians");
+    assertThat(PlayTurn.Turn.next(data).player().getName()).isEqualTo("Japanese");
+  }
+
+  @Test
   void aRefusedMoveWritesNothingUnlessForced() throws Exception {
     final Path after = dir.resolve("after.tsvg");
     final Path script =
