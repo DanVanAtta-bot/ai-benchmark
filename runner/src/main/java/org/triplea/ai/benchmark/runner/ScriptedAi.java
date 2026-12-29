@@ -14,6 +14,7 @@ import games.strategy.triplea.delegate.Matches;
 import games.strategy.triplea.delegate.remote.IAbstractPlaceDelegate;
 import games.strategy.triplea.delegate.remote.IMoveDelegate;
 import games.strategy.triplea.delegate.remote.IPurchaseDelegate;
+import games.strategy.triplea.delegate.remote.ITechDelegate;
 import games.strategy.triplea.util.TransportUtils;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -31,6 +32,9 @@ import org.triplea.java.collections.IntegerMap;
  * are the AI's own. What the script did, and what it could not do, goes to {@link #log()}.
  */
 final class ScriptedAi extends ProAi {
+  /** Marks a line of {@link #log()} whose action was refused, or only done in part. */
+  static final String FAILED = " FAILED: ";
+
   private final Map<Integer, KataScript> scripts;
   private final List<String> log = new ArrayList<>();
 
@@ -50,6 +54,16 @@ final class ScriptedAi extends ProAi {
   @Nullable
   private KataScript script(final GameState data) {
     return scripts.get(data.getSequence().getRound());
+  }
+
+  /** The AI's tech rolls would spend PUs a scripted purchase counts on. */
+  @Override
+  protected void tech(
+      final ITechDelegate techDelegate, final GameData data, final GamePlayer player) {
+    final KataScript script = script(data);
+    if (script == null || script.purchase == null) {
+      super.tech(techDelegate, data, player);
+    }
   }
 
   @Override
@@ -110,18 +124,19 @@ final class ScriptedAi extends ProAi {
       for (final KataScript.Placement placement : script.place) {
         final Territory at = territory(data, placement.territory);
         final List<Unit> units = new ArrayList<>();
+        final List<String> missing = new ArrayList<>();
         placement.units.forEach(
             (type, count) -> {
               final List<Unit> ofType =
                   player.getUnitCollection().getMatches(Matches.unitIsOfType(unitType(data, type)));
               ofType.removeAll(units);
-              units.addAll(ofType.subList(0, Math.min(count, ofType.size())));
+              units.addAll(take(type, count, ofType, missing));
             });
         // The two-argument overload is a default method, which the remote delegate proxy rejects.
         final String error =
             placeDelegate
                 .placeUnits(units, at, IAbstractPlaceDelegate.BidMode.NOT_BID)
-                .orElse(null);
+                .orElse(shortage(missing));
         record(data, "place " + placement.units + " @ " + placement.territory, error);
       }
       // Whatever is left goes where the AI wants it, not where its purchase plan said.
@@ -141,6 +156,7 @@ final class ScriptedAi extends ProAi {
     final String what = phase + " " + move.units + " " + move.from + " -> " + destination(move);
     final Territory from = territory(data, move.from);
     final List<Unit> units = new ArrayList<>();
+    final List<String> missing = new ArrayList<>();
     move.units.forEach(
         (type, count) -> {
           final List<Unit> candidates =
@@ -150,7 +166,7 @@ final class ScriptedAi extends ProAi {
                           .and(Matches.unitIsOfType(unitType(data, type))));
           candidates.removeAll(units);
           candidates.sort(Comparator.comparing(Unit::getMovementLeft).reversed());
-          units.addAll(candidates.subList(0, Math.min(count, candidates.size())));
+          units.addAll(take(type, count, candidates, missing));
         });
     if (units.isEmpty()) {
       record(data, what, "no such units");
@@ -181,7 +197,23 @@ final class ScriptedAi extends ProAi {
     record(
         data,
         what,
-        moveDel.performMove(new MoveDescription(units, route.get(), transports)).orElse(null));
+        moveDel
+            .performMove(new MoveDescription(units, route.get(), transports))
+            .orElse(shortage(missing)));
+  }
+
+  /** The first {@code count} units, or all there are, noting in {@code missing} what is short. */
+  private static List<Unit> take(
+      final String type, final int count, final List<Unit> units, final List<String> missing) {
+    if (units.size() < count) {
+      missing.add(units.size() + " of " + count + " " + type);
+    }
+    return units.subList(0, Math.min(count, units.size()));
+  }
+
+  @Nullable
+  private static String shortage(final List<String> missing) {
+    return missing.isEmpty() ? null : "done with only " + String.join(", ", missing);
   }
 
   private static String destination(final KataScript.Move move) {
@@ -223,7 +255,7 @@ final class ScriptedAi extends ProAi {
             + getName()
             + ": "
             + action
-            + (error == null ? "" : " FAILED: " + error));
+            + (error == null ? "" : FAILED + error));
   }
 
   private static ProductionRule ruleFor(final GamePlayer player, final String unit) {

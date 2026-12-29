@@ -28,6 +28,7 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.TreeMap;
 import java.util.function.Consumer;
+import javax.annotation.Nullable;
 import org.triplea.ai.benchmark.metrics.Metric;
 import org.triplea.ai.benchmark.metrics.Metrics;
 
@@ -37,7 +38,8 @@ import org.triplea.ai.benchmark.metrics.Metrics;
  *
  * <p>Args: {@code --kata-dir <dir> (--list | --out <dir> --ai <name> --kata <glob> [--workers <n>]
  * [--minutes <n>] [--thorough true] [--answer <name>] [--baseline <run dir>] [--triplea <dir>] |
- * --save-start <file> --kata <name> [--ai <name>] | --battles <run dir> | --cut <save>)}. No pair
+ * --save-start <file> --kata <name> [--ai <name>] | --battles <run dir> | --cut <save> |
+ * --show-save <save> | --play-turn <save> [--to <save>] [--script <json>] [--force true])}. No pair
  * starts after {@code --minutes} (0: no deadline); {@code --thorough} plays each kata's {@code
  * thorough_rounds}; {@code --answer} plays each position's first turn from its {@code <name>.json};
  * a baseline run lets {@link EarlyStop} end a kata early. {@code --save-start} writes a kata's
@@ -67,6 +69,21 @@ public final class BenchmarkMain {
           Path.of(opts.get("save-start")),
           opts.getOrDefault("ai", ""));
       System.exit(0);
+    }
+    if (opts.containsKey("show-save")) {
+      HeadlessEngine.bootstrap();
+      SaveSummary.of(PlayTurn.load(Path.of(opts.get("show-save")))).forEach(System.out::println);
+      System.exit(0);
+    }
+    if (opts.containsKey("play-turn")) {
+      HeadlessEngine.bootstrap();
+      final boolean done =
+          PlayTurn.run(
+              Path.of(opts.get("play-turn")),
+              path(opts, "to"),
+              path(opts, "script"),
+              Boolean.parseBoolean(opts.get("force")));
+      System.exit(done ? 0 : 1);
     }
     if (opts.containsKey("battles")) {
       addBattles(catalog, Path.of(opts.get("battles")));
@@ -553,6 +570,13 @@ public final class BenchmarkMain {
       throw new IllegalArgumentException("Missing --" + key);
     }
     return value;
+  }
+
+  /** An optional file; null if it is left out or empty. */
+  @Nullable
+  private static Path path(final Map<String, String> opts, final String key) {
+    final String value = opts.getOrDefault(key, "");
+    return value.isEmpty() ? null : Path.of(value);
   }
 
   private static Map<String, String> parseArgs(final String[] args) {

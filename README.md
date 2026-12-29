@@ -140,9 +140,34 @@ phase is optional and the AI plays any phase left out:
 ```
 
 A move list replaces the AI's moves for that phase unless `aiFinishesMoves` is true; units the
-script doesn't place, the AI places; an unaffordable purchase falls back to the AI's. Names are
+script doesn't place, the AI places; an unaffordable purchase falls back to the AI's. With a scripted
+purchase the player rolls no tech, which would spend the same PUs. Names are
 checked against the map before any game starts. What each scripted action did, with `FAILED:` and
 the engine's reason when it was refused, is the game's `script_log`.
+
+## Play against Claude by save file
+
+A person plays in the TripleA client, Claude from a script, and they hand a save back and forth:
+
+```
+just show-save game.tsvg                          # whose turn, the board, what happened since
+just dry-run game.tsvg turn.json                  # odds of each battle, what is refused; writes nothing
+just play-turn game.tsvg next.tsvg turn.json      # play that one turn; without a script, Hard Beta does
+just force=true play-turn game.tsvg next.tsvg turn.json   # save although something was refused
+```
+
+The script is a scripted turn as above. Hard Beta plays the phases it leaves out, and chooses the
+other players' casualties during the turn. Any `FAILED` line, a move with fewer units than asked
+included, means nothing is written. The same save always rolls the same dice, so a corrected script
+doesn't get a second roll; a dry run rolls others.
+
+- In the client: SINGLEPLAYER, Saved Game, pick the file, leave every player on Human, PLAY. Claude's
+  powers stay on Human too, or an AI plays their turn at once. Click through your own powers only,
+  and save (Ctrl+S) as soon as the next turn is Claude's. Who plays whom is kept in the save.
+- You pick the casualties of Claude's units when you attack them; the default is usually right.
+- `triplea` must be the client's version or close to it. Keep the saves in a folder both users can
+  write, eg: under `/home/dan/work`. Clients from before Dec 27, 2026 write saves only their owner
+  can read; `chmod g+r` those.
 
 ## Hand-made positions
 

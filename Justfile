@@ -20,6 +20,8 @@ answer := ""
 # A frozen build (see freeze) to play instead of the current source
 build := ""
 heap := "2g"
+# true makes play-turn save even if part of the script was refused
+force := "false"
 gradlew := justfile_directory() / "gradlew"
 gradle := gradlew + " -q '-Ptriplea=" + triplea + "'"
 out := clean(justfile_directory() / "build")
@@ -82,6 +84,18 @@ watch-position name: (show-position name ai)
 show-position name player:
     @{{gradle}} :runner:saveStart -PkataDir=positions "-Pkata={{name}}" "-Pai={{player}}" "-Pfile={{out}}/positions/{{name}}.tsvg"
     @{{triplea / "gradlew"}} -q -p {{triplea}} :game-headed:run --args="{{out}}/positions/{{name}}.tsvg"
+
+# Print a saved game: whose turn, the board, and what happened since that player's last turn
+show-save save:
+    @{{gradle}} :runner:showSave "-Psave={{absolute_path(save)}}"
+
+# Play the one turn <save> waits for, from <script> (Hard Beta plays what it leaves out), and write <out> for the client. A refused action writes nothing, unless force=true
+play-turn save out script="":
+    @{{gradle}} :runner:playTurn "-Psave={{absolute_path(save)}}" "-Pto={{absolute_path(out)}}" "-Pscript={{ if script == "" { "" } else { absolute_path(script) } }}" -Pforce={{force}}
+
+# Like play-turn, with other dice and nothing written: the odds of each battle, and what is refused
+dry-run save script="":
+    @{{gradle}} :runner:playTurn "-Psave={{absolute_path(save)}}" "-Pscript={{ if script == "" { "" } else { absolute_path(script) } }}"
 
 # Play without tabulating or locking: the caller holds the run lock
 [private]

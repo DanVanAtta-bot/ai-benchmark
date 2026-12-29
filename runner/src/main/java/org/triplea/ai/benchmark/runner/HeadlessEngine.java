@@ -9,6 +9,8 @@ import games.strategy.engine.framework.GameDataManager;
 import games.strategy.engine.framework.GameRunner;
 import games.strategy.engine.framework.ServerGame;
 import games.strategy.engine.framework.startup.ui.PlayerTypes;
+import games.strategy.engine.random.IRandomSource;
+import games.strategy.engine.random.PlainRandomSource;
 import games.strategy.net.LocalNoOpMessenger;
 import games.strategy.net.Messengers;
 import games.strategy.triplea.settings.ClientSetting;
@@ -85,6 +87,16 @@ final class HeadlessEngine {
       final PlayerTypes.Type seatAi,
       final PlayerTypes.Type otherAi,
       final Map<String, PlayerTypes.Type> overrides) {
+    return newGame(data, seatPlayers, seatAi, otherAi, overrides, new PlainRandomSource());
+  }
+
+  static ServerGame newGame(
+      final GameData data,
+      final List<GamePlayer> seatPlayers,
+      final PlayerTypes.Type seatAi,
+      final PlayerTypes.Type otherAi,
+      final Map<String, PlayerTypes.Type> overrides,
+      final IRandomSource dice) {
     final Map<String, PlayerTypes.Type> types = new HashMap<>();
     for (final GamePlayer player : data.getPlayerList().getPlayers()) {
       types.put(player.getName(), seatPlayers.contains(player) ? seatAi : otherAi);
@@ -95,6 +107,7 @@ final class HeadlessEngine {
     final ServerGame game =
         new ServerGame(
             data, players, new HashMap<>(), new Messengers(new LocalNoOpMessenger()), launchAction);
+    game.setRandomSource(dice);
     game.setDelegateAutosavesEnabled(false);
     game.setStopGameOnDelegateExecutionStop(true);
     data.getGameLoader().startGame(game, players, launchAction, null);
