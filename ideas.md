@@ -205,6 +205,22 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   one or two infantry as bait; more is a target worth killing.
 - **A doomed fleet is spent, not parked.** Bombard for land battles, or block a sea zone each turn: a
   cruiser in sea zone 13 keeps the US out of the Mediterranean.
+- **When a place will be lost, lose the minimum.** As in poker: after taking Moscow, Karelia needed one
+  infantry or nobody, not two tanks and two allied fighters. One infantry makes the enemy commit
+  something, two also threaten what is next door. Fighters never defend land that falls: they are
+  strategic, and losing them costs naval power and a turn as well.
+- **Judge a sea attack after the counterattack.** A fleet of 98 TUV that attacks 82 gains 14 in the battle
+  and loses the 16 it had too much on the way back. The attackers should be worth less than the
+  defenders and still have more hits and firepower: destroyers, fighters, bombers. Carriers attack
+  poorly and stay behind.
+- **A fleet stands where it reaches something.** With no transports of its own and no enemy ships in reach, a
+  strong fleet does nothing, however safe it is. One zone over the UK fleet would have threatened Italy
+  from four sea zones. Compare the zones by what the fleet can hit from them next turn.
+- **How much a tactical loss may cost.** A swing of -1 or -2 is fine if it draws a plane away or opens another front,
+  up to -4 can be tactical, and beyond that whole units are lost for nothing. One infantry on one
+  transport into France is about -1; three transports without an escort are -21.
+- **Open more fronts than the enemy has planes.** Planes make trading land cheap, so a power wants about as
+  many as it has territories to trade. Each extra landing makes Germany send land units instead.
 - **Italy guards the rear.** It retakes France and shields German stacks, so German units can attack.
 - **Trading UK units for German ones helps the Allies,** even at 50:50, above all for planes: Germany has
   to attack, and allies stack only in defense. A German unit also does two jobs, attacking Russia and
@@ -347,6 +363,11 @@ These were scored on 565 recorded games, as warnings only; no AI plays with them
 | Trades and captures that will be retaken use infantry and artillery when they are in reach, never tanks; planes never stand alone on land | Dan's review of 8 cases, Dec 28 | **three versions measured.** v1 (`proto/cheap-captures`) and v2 (`proto/trade2`) lose 3 to 4% TUV: they leave units out, and thin attacks then lose more planes and tanks. v3 (`proto/trade3` 97d0b55549) only swaps a tank or plane for cheaper idle land units: level with main (-2.1% TUV ±2.9), below the plane rules it stands on. The freed tanks die elsewhere (26 a game either way), and together with the attack vector (8f83dd7af1) it is **worse**: -3.8% TUV gap ±3.0, -4.6% production gap ±4.0 against the plane rules; Germany kills less in its land attacks. **Missing detail found** in the scenario `cheap-units-retake-france`: tanks are handed out before infantry when they reach fewer targets, and the check that Berlin holds counts tanks two steps away as zero, so it kept the infantry home and undid v3's swap. `proto/cheap-first` fixes both: 0 of 30 to 20 of 20 there, the opposite scenario still 20 of 20, full games tonight. Planes alone on land: **works**, see the plane rules row |
 | Planes without a job join a battle that carries no risk for them, unless moving them where they are needed more is the better use of their movement. Fighters on carriers beside a landing are the clearest case | Dan, Dec 28, case 5 | **built**, `proto/idle-planes` f10edbac65, full games with `proto/lost-planes` running. Cause of case 5: `reassignSparePlanes` (triplea PR 15664) pulled the fighters out of a landing that won 92% without them |
 | Leave a coast to its land units when the fleet can't stop the landing | Dan's review of 8 cases, Dec 28 | **idea**, case 2 |
+| In land that falls anyway, leave the cheapest one or two units and move tanks and planes out, allied ones too | Dan's review of 5 cases, Dec 28 | **building**, `proto/lose-little` |
+| Choose which ships and planes attack at sea by what is left after the counterattack: carriers stay behind, bombers and cheap ships go. The attack itself isn't called off | Dan's review of 5 cases, Dec 28 | **building**, `proto/sea-force` |
+| Place fleets by what they can hit next turn, not only by safety | Dan's review of 5 cases, Dec 28 | **idea**, sea zone 7 against 6 in case 4 |
+| Count national objectives in what a capture is worth, and in the production gap | Dan's review of 5 cases, Dec 28 | **idea**; they are on in both WW2v3 maps, check what the AI and the metric count |
+| Reckless sea attacks may pay against Hard only because it over-extends when it strikes back | Dan's side note, Dec 28 | **no sign of it so far**: in 120 games Hard 16 won 198 sea battles by 20 TUV or more and Hard Beta 182. In the same zone and within a round, the winner was struck back in 27% and 25%, for 3 TUV per win on both sides. Losses after it moved on aren't counted |
 | Use a doomed fleet as a blocker, one ship a turn | Dan's review of 8 cases, Dec 28 | **idea**, case 6 |
 | Japan should not invade North America | Dan, forum topic 4509 | **idea**, counted Dec 27 in 120 games of 8 rounds: Hard Beta's Japan lands in 52 of 60, mostly Alaska from round 3 to 5, brings about 44 TUV, loses about 18 on land for 9 killed and seldom still holds more than one territory; it took Western United States once. Hard Beta as the US lost it in 0 of 60 |
 | Count what an overseas invasion costs before going for a capital. To invade the US a power needs about 4 times its income: a navy with carriers and fighters off the coast, a chain of transports, then the troops, while the US only matches planes 3:4 and infantry 1:1. That makes UK production in India and Australia, and Russia by Siberia or China, the better targets | Dan, Dec 27 | **built**, branch `proto/overseas` 7196f57cfa, not measured yet; the choice of attacks doesn't read this value. Cause: `ProTerritoryValueUtils.findEnemyCapitalsAndFactoriesValue` pulls troops and transports harder the richer the enemy is and never counts the cost. First version: scale the pull by my income over 2 to 4 times the owner's, by length of the voyage, unless my side has a factory on that land mass, so landings in Europe keep their value |
