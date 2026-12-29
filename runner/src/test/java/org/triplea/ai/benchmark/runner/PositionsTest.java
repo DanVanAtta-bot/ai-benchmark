@@ -48,7 +48,7 @@ class PositionsTest {
     assertThat(positions).isNotEmpty();
     for (final Kata kata : positions) {
       final GameData data = HeadlessEngine.load(kata);
-      assertThat(kata.minTuvSwing() != null || !kata.goal().isEmpty()).as(kata.name()).isTrue();
+      assertThat(kata.minTuvSwing() != null || !kata.maxLost().isEmpty() || !kata.goal().isEmpty()).as(kata.name()).isTrue();
       Goal.check(kata, data);
       for (final Kata.Script script : kata.scripts()) {
         assertThat(KataScript.read(script.file()).unknownNames(data))

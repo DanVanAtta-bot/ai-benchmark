@@ -55,7 +55,7 @@ class KataParserTest {
                         units: {British: {transport: 1, infantry: 1}}
                         cargo: {British: [{infantry: 1}]}
                 seats: [Allies]
-                goal: {British: [London], tuv_swing: -3}
+                goal: {British: [London], tuv_swing: -3, max_lost: {armour: 1}}
                 limits: {rounds: 2}
                 """);
 
@@ -70,6 +70,7 @@ class KataParserTest {
     assertThat(kata.start().position().clear()).isTrue();
     assertThat(kata.goal()).isEqualTo(Map.of("British", List.of("London")));
     assertThat(kata.minTuvSwing()).isEqualTo(-3);
+    assertThat(kata.maxLost()).isEqualTo(Map.of("armour", 1));
     assertThat(kata.scripts())
         .containsExactly(new Kata.Script("British", 2, KATA_DIR.resolve("good.json")));
   }

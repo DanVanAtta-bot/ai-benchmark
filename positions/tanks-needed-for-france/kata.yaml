@@ -1,0 +1,21 @@
+description: France can be retaken and held, but only if the tanks go too, since there is little infantry and no strong counterattack
+start:
+  map: ../../kata/ww2v3-1941/WW2v3-1941.xml
+  position:
+    round: 5
+    player: Germans
+    clear: true
+    pus: {Germans: 0, Russians: 0, Japanese: 0, British: 0, Italians: 0, Americans: 0}
+    territories:
+      France: {owner: Americans, units: {Americans: {infantry: 5, artillery: 1}}}
+      Germany: {units: {Germans: {infantry: 3, fighter: 2, aaGun: 1, factory: 1}, Italians: {infantry: 8}}}
+      Italy: {units: {Germans: {armour: 5}, Italians: {infantry: 4, aaGun: 1, factory: 1}}}
+      7 Sea Zone: {units: {British: {destroyer: 2, transport: 1}}}
+      United Kingdom: {units: {British: {infantry: 3, aaGun: 1, factory: 1}}}
+      Russia: {units: {Russians: {infantry: 2, aaGun: 1, factory: 1}}}
+      Japan: {units: {Japanese: {infantry: 4, aaGun: 1, factory: 1}}}
+      Eastern United States: {units: {Americans: {infantry: 4, aaGun: 1, factory: 1}}}
+props: {Low Luck: true}
+seats: [Axis]
+goal: {Germans: [France], tuv_swing: 0}
+limits: {rounds: 5, stop_after: British, min_games: 10, max_games: 10}

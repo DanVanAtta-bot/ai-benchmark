@@ -346,14 +346,8 @@ public final class BenchmarkMain {
       record.put("end", outcome.end());
       final List<Map<String, Object>> battles =
           BattleLog.read(saveFile(sinks.runDir(), gameId), seat, eventsAtStart);
-      final int tuvSwing = Goal.tuvSwing(battles);
-      final Integer minTuvSwing = kata.minTuvSwing();
-      record.put(
-          "goal_met",
-          kata.goal().isEmpty() && minTuvSwing == null
-              ? null
-              : Goal.met(kata.goal(), data) && (minTuvSwing == null || tuvSwing >= minTuvSwing));
-      record.put("tuv_swing", tuvSwing);
+      record.put("goal_met", Goal.met(kata, data, battles));
+      record.put("tuv_swing", Goal.tuvSwing(battles));
       record.put("error", null);
       record.put("battles", battles);
       if (!scripted.isEmpty()) {

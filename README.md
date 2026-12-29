@@ -170,7 +170,8 @@ the AIs should care about.
 won the seat at least that many TUV net: what the enemy lost minus what the seat lost, the enemy's
 reply included, without factories and AA guns. Use it for a blunder that costs units and not land.
 `just positions` prints the mean swing next to the passes, which tells two builds apart sooner than
-the passes do.
+the passes do. `max_lost: {armour: 1}` caps what the seat may lose of a unit type, for a blunder TUV
+can't see: three tanks cost what five infantry do.
 
 ```yaml
 description: Germany can land six units in London next turn. London must be reinforced now

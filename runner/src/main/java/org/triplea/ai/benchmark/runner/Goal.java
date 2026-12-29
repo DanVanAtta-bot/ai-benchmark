@@ -4,10 +4,11 @@ import games.strategy.engine.data.GameState;
 import games.strategy.engine.data.Territory;
 import java.util.List;
 import java.util.Map;
+import javax.annotation.Nullable;
 
 /**
- * A position's pass or fail: which player must own which territories when the game stops, and the
- * least TUV its battles must have won.
+ * A position's pass or fail: which player must own which territories when the game stops, the
+ * least TUV its battles must have won, and the most units of a type the seat may lose in them.
  */
 final class Goal {
   private Goal() {}
@@ -26,12 +27,39 @@ final class Goal {
     return battles.stream().mapToInt(b -> lostTuv(b, "enemy") - lostTuv(b, "seat")).sum();
   }
 
+  /** How many units of a type the seat lost in a game's {@link BattleLog} battles. */
+  static int seatLost(final List<Map<String, Object>> battles, final String type) {
+    return battles.stream()
+        .map(b -> (Map<?, ?>) ((Map<?, ?>) b.get("seat")).get("lost"))
+        .flatMap(byPlayer -> byPlayer.values().stream())
+        .mapToInt(byType -> ((Map<?, ?>) byType).get(type) instanceof Integer n ? n : 0)
+        .sum();
+  }
+
+  /** Every part of the kata's goal, or null when it has none. */
+  @Nullable
+  static Boolean met(
+      final Kata kata, final GameState data, final List<Map<String, Object>> battles) {
+    if (kata.goal().isEmpty() && kata.minTuvSwing() == null && kata.maxLost().isEmpty()) {
+      return null;
+    }
+    return met(kata.goal(), data)
+        && (kata.minTuvSwing() == null || tuvSwing(battles) >= kata.minTuvSwing())
+        && kata.maxLost().entrySet().stream()
+            .allMatch(e -> seatLost(battles, e.getKey()) <= e.getValue());
+  }
+
   private static int lostTuv(final Map<String, Object> battle, final String side) {
     return (Integer) ((Map<?, ?>) battle.get(side)).get("lost_tuv");
   }
 
-  /** Fails on a player or territory the map lacks, before any game starts. */
+  /** Fails on a player, territory or unit type the map lacks, before any game starts. */
   static void check(final Kata kata, final GameState data) {
+    for (final String type : kata.maxLost().keySet()) {
+      if (data.getUnitTypeList().getUnitType(type).isEmpty()) {
+        throw new IllegalArgumentException(kata.name() + ": goal: no unit type " + type);
+      }
+    }
     kata.goal()
         .forEach(
             (player, names) -> {

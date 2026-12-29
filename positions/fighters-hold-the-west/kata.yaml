@@ -1,0 +1,26 @@
+description: Four fighters can sink two transports and then only land in Western Europe. Infantry from Germany must hold it with them, since new infantry guards Berlin
+start:
+  map: ../../kata/lhtr/lhtr.xml
+  position:
+    round: 3
+    player: Germans
+    clear: true
+    pus: {Germans: 27, British: 0}
+    territories:
+      Germany: {units: {Germans: {infantry: 4, aaGun: 1, factory: 1}}}
+      Western Europe: {units: {Germans: {infantry: 1}}}
+      Eastern Europe: {units: {Germans: {infantry: 2, fighter: 2}}}
+      Algeria: {owner: Americans}
+      Karelia S.S.R.: {owner: Germans}
+      Balkans: {units: {Germans: {infantry: 2, fighter: 2}}}
+      13 Sea Zone: {units: {British: {transport: 2}}}
+      2 Sea Zone: {units: {British: {battleship: 1, destroyer: 1, transport: 3}}}
+      United Kingdom: {units: {British: {infantry: 3, armour: 3, fighter: 1, aaGun: 1, factory: 1}}}
+      Southern Europe: {units: {Germans: {infantry: 2, aaGun: 1, factory: 1}}}
+      Russia: {units: {Russians: {infantry: 2, aaGun: 1, factory: 1}}}
+      Japan: {units: {Japanese: {infantry: 4, aaGun: 1, factory: 1}}}
+      Eastern United States: {units: {Americans: {infantry: 4, aaGun: 1, factory: 1}}}
+props: {Low Luck: true}
+seats: [Axis]
+goal: {tuv_swing: 0}
+limits: {rounds: 3, stop_after: British, min_games: 10, max_games: 10}

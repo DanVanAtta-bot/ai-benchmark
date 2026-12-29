@@ -1,0 +1,18 @@
+{
+  "purchase": {},
+  "combatMoves": [],
+  "nonCombatMoves": [
+    {
+      "from": "53 Sea Zone",
+      "route": [
+        "53 Sea Zone",
+        "51 Sea Zone",
+        "50 Sea Zone"
+      ],
+      "units": {
+        "carrier": 2,
+        "fighter": 4
+      }
+    }
+  ]
+}

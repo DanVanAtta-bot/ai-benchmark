@@ -1,0 +1,6 @@
+description: Germany can retake France and will lose it again. Infantry and planes should go, the tanks in Italy should not (WW2v3 1941 self-play, round 5, western front only)
+start: {map: ../../kata/ww2v3-1941/WW2v3-1941.xml, human: position.jsonl@5@Germans}
+props: {Low Luck: true}
+seats: [Axis]
+goal: {tuv_swing: 2, max_lost: {armour: 1}}
+limits: {rounds: 5, stop_after: British, min_games: 10, max_games: 10}

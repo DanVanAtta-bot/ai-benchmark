@@ -1,0 +1,6 @@
+description: Japan can land on Hawaii and on Midway but has one carrier group. It must stay with the battleship at Hawaii, or American fighters sink that (WW2v3 1941 self-play, round 2, Pacific only)
+start: {map: ../../kata/ww2v3-1941/WW2v3-1941.xml, human: position.jsonl@2@Japanese}
+props: {Low Luck: true}
+seats: [Axis]
+goal: {Japanese: [Hawaiian Islands], tuv_swing: -3}
+limits: {rounds: 2, stop_after: Americans, min_games: 10, max_games: 10}

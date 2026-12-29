@@ -1,0 +1,29 @@
+{
+  "purchase": {},
+  "combatMoves": [
+    {
+      "from": "Germany",
+      "route": [
+        "Germany",
+        "Western Europe",
+        "13 Sea Zone"
+      ],
+      "units": {
+        "fighter": 4
+      }
+    }
+  ],
+  "nonCombatMoves": [
+    {
+      "from": "13 Sea Zone",
+      "route": [
+        "13 Sea Zone",
+        "Western Europe",
+        "Germany"
+      ],
+      "units": {
+        "fighter": 4
+      }
+    }
+  ]
+}

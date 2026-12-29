@@ -1,0 +1,61 @@
+{
+  "purchase": {
+    "infantry": 9
+  },
+  "place": [
+    {
+      "territory": "Germany",
+      "units": {
+        "infantry": 9
+      }
+    }
+  ],
+  "combatMoves": [
+    {
+      "from": "Eastern Europe",
+      "route": [
+        "Eastern Europe",
+        "Germany",
+        "Western Europe",
+        "13 Sea Zone"
+      ],
+      "units": {
+        "fighter": 2
+      }
+    },
+    {
+      "from": "Balkans",
+      "route": [
+        "Balkans",
+        "Southern Europe",
+        "14 Sea Zone",
+        "13 Sea Zone"
+      ],
+      "units": {
+        "fighter": 2
+      }
+    }
+  ],
+  "nonCombatMoves": [
+    {
+      "from": "13 Sea Zone",
+      "route": [
+        "13 Sea Zone",
+        "Western Europe"
+      ],
+      "units": {
+        "fighter": 4
+      }
+    },
+    {
+      "from": "Western Europe",
+      "route": [
+        "Western Europe",
+        "Germany"
+      ],
+      "units": {
+        "infantry": 1
+      }
+    }
+  ]
+}

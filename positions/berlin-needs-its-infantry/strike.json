@@ -1,0 +1,51 @@
+{
+  "purchase": {},
+  "combatMoves": [
+    {
+      "from": "United Kingdom",
+      "route": [
+        "United Kingdom",
+        "6 Sea Zone"
+      ],
+      "units": {
+        "infantry": 3,
+        "armour": 3
+      }
+    },
+    {
+      "from": "6 Sea Zone",
+      "route": [
+        "6 Sea Zone",
+        "5 Sea Zone"
+      ],
+      "units": {
+        "transport": 3,
+        "infantry": 3,
+        "armour": 3,
+        "battleship": 1
+      }
+    },
+    {
+      "from": "6 Sea Zone",
+      "route": [
+        "6 Sea Zone",
+        "5 Sea Zone",
+        "Germany"
+      ],
+      "units": {
+        "fighter": 2
+      }
+    },
+    {
+      "from": "5 Sea Zone",
+      "route": [
+        "5 Sea Zone",
+        "Germany"
+      ],
+      "units": {
+        "infantry": 3,
+        "armour": 3
+      }
+    }
+  ]
+}

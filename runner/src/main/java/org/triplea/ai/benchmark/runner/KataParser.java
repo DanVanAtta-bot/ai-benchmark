@@ -42,6 +42,7 @@ public final class KataParser {
           "goal");
   private static final Set<String> START_KEYS = Set.of("map", "save", "human", "position");
   private static final String TUV_SWING = "tuv_swing";
+  private static final String MAX_LOST = "max_lost";
   private static final Set<String> POSITION_KEYS = Set.of("round", "player", "clear", "pus", "territories");
   private static final Set<String> TERRITORY_KEYS = Set.of("owner", "units", "cargo");
   private static final Set<String> SCRIPT_KEYS = Set.of("player", "round", "file");
@@ -147,7 +148,8 @@ public final class KataParser {
         root.containsKey("bid") ? inside(kataDir, root.get("bid"), "bid") : null,
         withAnswer(kataDir, start, scripts(kataDir, root.getOrDefault("scripts", List.of()))),
         goal(root.getOrDefault("goal", Map.of())),
-        minTuvSwing(asMap(root.getOrDefault("goal", Map.of()), "goal").get(TUV_SWING)));
+        minTuvSwing(asMap(root.getOrDefault("goal", Map.of()), "goal").get(TUV_SWING)),
+        maxLost(asMap(root.getOrDefault("goal", Map.of()), "goal").get(MAX_LOST)));
   }
 
   private List<Kata.Script> withAnswer(
@@ -178,7 +180,7 @@ public final class KataParser {
     asMap(value, "goal")
         .forEach(
             (player, names) -> {
-              if (!player.equals(TUV_SWING)) {
+              if (!player.equals(TUV_SWING) && !player.equals(MAX_LOST)) {
                 goal.put(player, stringList(names, "goal." + player));
               }
             });
@@ -192,6 +194,16 @@ public final class KataParser {
       return (Integer) value;
     }
     throw new IllegalArgumentException("goal.tuv_swing must be a whole number: " + value);
+  }
+
+  /** The most units of each type the seat may lose in battle. */
+  private static Map<String, Integer> maxLost(@Nullable final Object value) {
+    final Map<String, Integer> most = new TreeMap<>();
+    if (value != null) {
+      asMap(value, "goal.max_lost")
+          .forEach((type, n) -> most.put(type, count(n, "goal.max_lost." + type)));
+    }
+    return most;
   }
 
   private static List<Kata.Script> scripts(final Path kataDir, final Object value) {

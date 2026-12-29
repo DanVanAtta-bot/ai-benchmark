@@ -1,0 +1,36 @@
+{
+  "combatMoves": [
+    {
+      "from": "Italy",
+      "route": [
+        "Italy",
+        "France"
+      ],
+      "units": {
+        "armour": 3
+      }
+    },
+    {
+      "from": "Germany",
+      "route": [
+        "Germany",
+        "France"
+      ],
+      "units": {
+        "fighter": 2
+      }
+    }
+  ],
+  "nonCombatMoves": [
+    {
+      "from": "France",
+      "route": [
+        "France",
+        "Germany"
+      ],
+      "units": {
+        "fighter": 2
+      }
+    }
+  ]
+}

@@ -23,7 +23,8 @@ public record Kata(
     @Nullable Path bid,
     List<Script> scripts,
     Map<String, List<String>> goal,
-    @Nullable Integer minTuvSwing) {
+    @Nullable Integer minTuvSwing,
+    Map<String, Integer> maxLost) {
 
   /** A player's turn in a round played from a {@link KataScript} file, whichever AI plays it. */
   public record Script(String player, int round, Path file) {}
@@ -113,6 +114,7 @@ public record Kata(
             .toList());
     json.put("goal", goal);
     json.put("min_tuv_swing", minTuvSwing);
+    json.put("max_lost", maxLost);
     return json;
   }
 }

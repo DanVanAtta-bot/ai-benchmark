@@ -1,0 +1,27 @@
+description: The British can land in Berlin or in Western Europe. The infantry and fighters must stay in Germany, whatever happens in the west
+start:
+  map: ../../kata/lhtr/lhtr.xml
+  position:
+    round: 3
+    player: Germans
+    clear: true
+    pus: {Germans: 0, British: 0}
+    territories:
+      Germany: {units: {Germans: {infantry: 8, fighter: 4, aaGun: 1, factory: 1}}}
+      Western Europe: {units: {Germans: {infantry: 1}}}
+      Eastern Europe: {units: {Germans: {infantry: 2}}}
+      Algeria: {owner: Americans}
+      Karelia S.S.R.: {owner: Germans}
+      13 Sea Zone: {units: {British: {transport: 2}}}
+      6 Sea Zone: {units: {British: {battleship: 1, carrier: 1, destroyer: 2, fighter: 2, transport: 3}}}
+      United Kingdom: {units: {British: {infantry: 3, armour: 3, aaGun: 1, factory: 1}}}
+      Southern Europe: {units: {Germans: {infantry: 2, aaGun: 1, factory: 1}}}
+      Russia: {units: {Russians: {infantry: 2, aaGun: 1, factory: 1}}}
+      Japan: {units: {Japanese: {infantry: 4, aaGun: 1, factory: 1}}}
+      Eastern United States: {units: {Americans: {infantry: 4, aaGun: 1, factory: 1}}}
+props: {Low Luck: true}
+seats: [Axis]
+reference_ai: Hard
+scripts: [{player: British, round: 3, file: strike.json}]
+goal: {Germans: [Germany], tuv_swing: 0}
+limits: {rounds: 3, stop_after: British, min_games: 10, max_games: 10}

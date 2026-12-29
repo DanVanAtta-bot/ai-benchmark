@@ -1,0 +1,31 @@
+description: Eight fighters and four bombers can sink any fleet beside Hawaii. The carriers must leave and the landing must wait
+start:
+  map: ../../kata/ww2v3-1941/WW2v3-1941.xml
+  position:
+    round: 2
+    player: Japanese
+    clear: true
+    pus: {Germans: 0, Russians: 0, Japanese: 0, British: 0, Italians: 0, Americans: 0}
+    territories:
+      53 Sea Zone: {units: {Japanese: {carrier: 2, fighter: 4}}}
+      50 Sea Zone: {units: {Japanese: {battleship: 1, cruiser: 1, transport: 1}}}
+      Caroline Islands: {units: {Japanese: {infantry: 3}}}
+      Hawaiian Islands: {owner: Americans, units: {Americans: {infantry: 1}}}
+      Western United States: {units: {Americans: {infantry: 3, fighter: 8, bomber: 4, aaGun: 1, factory: 1}}}
+      Eastern United States: {units: {Americans: {infantry: 4, aaGun: 1, factory: 1}}}
+      Japan: {units: {Japanese: {infantry: 6, aaGun: 1, factory: 1}}}
+      French Indo-China Thailand: {owner: Japanese, units: {Japanese: {infantry: 6}}}
+      Burma: {units: {British: {infantry: 3, artillery: 1}}}
+      India: {units: {British: {infantry: 4, aaGun: 1, factory: 1}}}
+      Kiangsu: {owner: Japanese, units: {Japanese: {infantry: 4}}}
+      Yunnan: {units: {Chinese: {infantry: 3}}}
+      Buryatia S.S.R.: {units: {Russians: {infantry: 4}}}
+      Manchuria: {units: {Japanese: {infantry: 5}}}
+      Russia: {units: {Russians: {infantry: 8, aaGun: 1, factory: 1}}}
+      Germany: {units: {Germans: {infantry: 8, aaGun: 1, factory: 1}}}
+      Italy: {units: {Italians: {infantry: 4, aaGun: 1, factory: 1}}}
+      United Kingdom: {units: {British: {infantry: 6, aaGun: 1, factory: 1}}}
+props: {Low Luck: true}
+seats: [Axis]
+goal: {tuv_swing: -10}
+limits: {rounds: 2, stop_after: Americans, min_games: 10, max_games: 10}

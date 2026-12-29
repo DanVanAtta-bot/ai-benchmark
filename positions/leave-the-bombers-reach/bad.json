@@ -1,0 +1,80 @@
+{
+  "purchase": {},
+  "combatMoves": [
+    {
+      "from": "50 Sea Zone",
+      "route": [
+        "50 Sea Zone",
+        "51 Sea Zone"
+      ],
+      "units": {
+        "transport": 1
+      }
+    },
+    {
+      "from": "Caroline Islands",
+      "route": [
+        "Caroline Islands",
+        "51 Sea Zone"
+      ],
+      "units": {
+        "infantry": 2
+      }
+    },
+    {
+      "from": "51 Sea Zone",
+      "route": [
+        "51 Sea Zone",
+        "53 Sea Zone"
+      ],
+      "units": {
+        "transport": 1,
+        "infantry": 2
+      }
+    },
+    {
+      "from": "50 Sea Zone",
+      "route": [
+        "50 Sea Zone",
+        "51 Sea Zone",
+        "53 Sea Zone"
+      ],
+      "units": {
+        "battleship": 1,
+        "cruiser": 1
+      }
+    },
+    {
+      "from": "53 Sea Zone",
+      "route": [
+        "53 Sea Zone",
+        "Hawaiian Islands"
+      ],
+      "units": {
+        "infantry": 2
+      }
+    },
+    {
+      "from": "53 Sea Zone",
+      "route": [
+        "53 Sea Zone",
+        "Hawaiian Islands"
+      ],
+      "units": {
+        "fighter": 4
+      }
+    }
+  ],
+  "nonCombatMoves": [
+    {
+      "from": "Hawaiian Islands",
+      "route": [
+        "Hawaiian Islands",
+        "53 Sea Zone"
+      ],
+      "units": {
+        "fighter": 4
+      }
+    }
+  ]
+}
