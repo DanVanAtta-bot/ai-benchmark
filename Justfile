@@ -62,7 +62,7 @@ positions:
 
 # How often each AI met each position's goal and the mean TUV its battles won, by its latest run on each triplea commit
 passes:
-    @{{just}} triplea='{{triplea}}' db "with latest as (select kata, ai, coalesce(answer, '') answer, git_sha, max(run) run from games join runs using (run) where goal_met is not null group by 1, 2, 3, 4) select kata position, ai || iif(answer = '', '', ', ' || answer || ' answer') player, substr(git_sha, 1, 7) triplea, sum(goal_met) || ' of ' || count(*) passed, printf('%+.1f ± %.1f', avg(tuv_swing), 1.96 * sqrt(max(0, avg(tuv_swing * tuv_swing) - avg(tuv_swing) * avg(tuv_swing)) / max(1, count(*) - 1))) tuv_swing from latest join games using (run, kata) where goal_met is not null group by run, kata order by 1, answer, 2, run"
+    @{{just}} triplea='{{triplea}}' db "with latest as (select kata, ai, coalesce(answer, '') answer, git_sha, max(run) run from games join runs using (run) where goal_met is not null group by 1, 2, 3, 4) select kata position, ai || iif(answer = '', '', ', ' || answer || ' answer') player, substr(git_sha, 1, 7) triplea, sum(goal_met) || ' of ' || count(*) passed, iif(count(tuv_swing) = 0, '', printf('%+.1f ± %.1f', avg(tuv_swing), 1.96 * sqrt(max(0, avg(tuv_swing * tuv_swing) - avg(tuv_swing) * avg(tuv_swing)) / max(1, count(*) - 1)))) tuv_swing from latest join games using (run, kata) where goal_met is not null group by run, kata order by 1, answer, 2, run"
 
 # Play a hand-made position yourself in the TripleA client, all sides
 open-position name: (show-position name "")
