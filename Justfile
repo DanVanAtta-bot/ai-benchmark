@@ -28,6 +28,9 @@ out := clean(justfile_directory() / "build")
 builds := out / "builds"
 baseline_arg := if baseline == "" { "" } else { canonicalize(baseline) }
 play_command := if build == "" { gradle + " :runner:runBenchmark '-Pai=" + ai + "' '-Pkata=" + kata + "' -Pworkers=" + workers + " -Pminutes=" + minutes + " -Pthorough=" + thorough + " -Pheap=" + heap + " -PkataDir=" + kata_dir + " -Panswer=" + answer + " '-Pbaseline=" + baseline_arg + "'" } else { "java -Xmx" + heap + " -Dai.benchmark.build=" + builds / build + " -cp '" + builds / build / "lib/*' org.triplea.ai.benchmark.runner.BenchmarkMain --kata-dir " + justfile_directory() / kata_dir + " --out " + out + " --ai '" + ai + "' --kata '" + kata + "' --workers " + workers + " --minutes " + minutes + " --thorough " + thorough + " --answer '" + answer + "' --baseline '" + baseline_arg + "'" }
+# Runs the runner on a save: <cli><args><cli_end>
+cli := if build == "" { gradle + " :runner:cli \"--args=" } else { "java -Xmx" + heap + " -cp '" + builds / build / "lib/*' org.triplea.ai.benchmark.runner.BenchmarkMain " }
+cli_end := if build == "" { "\"" } else { "" }
 # Hard 16 against itself: how each seat goes when both sides play the same AI
 standard := justfile_directory() / "results/baselines/hard-16"
 # One run at a time on this box: a second waits for the first. Held until the recipe's shell exits
@@ -87,15 +90,23 @@ show-position name player:
 
 # Print a saved game: whose turn, the board, and what happened since that player's last turn
 show-save save:
-    @{{gradle}} :runner:showSave "-Psave={{absolute_path(save)}}"
+    @{{cli}}--show-save '{{absolute_path(save)}}'{{cli_end}}
 
-# Play the one turn <save> waits for, from <script> (Hard Beta plays what it leaves out), and write <out> for the client. A refused action writes nothing, unless force=true
+# Play the one turn <save> waits for, by Hard Beta (of build=<name>, else the source) or from <script>, and write <out> for the client. A refused action writes nothing, unless force=true
 play-turn save out script="":
-    @{{gradle}} :runner:playTurn "-Psave={{absolute_path(save)}}" "-Pto={{absolute_path(out)}}" "-Pscript={{ if script == "" { "" } else { absolute_path(script) } }}" -Pforce={{force}}
+    @{{cli}}--play-turn '{{absolute_path(save)}}' --to '{{absolute_path(out)}}' --force {{force}}{{ if script == "" { "" } else { " --script '" + absolute_path(script) + "'" } }}{{cli_end}}
 
-# Like play-turn, with other dice and nothing written: the odds of each battle, and what is refused
+# Like play-turn, with other dice and nothing written
 dry-run save script="":
-    @{{gradle}} :runner:playTurn "-Psave={{absolute_path(save)}}" "-Pscript={{ if script == "" { "" } else { absolute_path(script) } }}"
+    @{{cli}}--play-turn '{{absolute_path(save)}}'{{ if script == "" { "" } else { " --script '" + absolute_path(script) + "'" } }}{{cli_end}}
+
+# What two plays of the same turn did differently: purchases, moves, placements and how battles ended
+compare-turns first second:
+    @{{cli}}--compare-turns '{{absolute_path(first)}}' --with '{{absolute_path(second)}}'{{cli_end}}
+
+# The lines about <territory> in the AI's log of a turn that play-turn wrote, by step
+why out territory:
+    @awk -v name={{quote(territory)}} '/^===/ { step = $0; next } index($0, name) { if (step) print step; step = ""; print }' '{{out}}.log'
 
 # Play without tabulating or locking: the caller holds the run lock
 [private]

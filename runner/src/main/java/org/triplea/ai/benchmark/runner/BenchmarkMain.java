@@ -39,13 +39,14 @@ import org.triplea.ai.benchmark.metrics.Metrics;
  * <p>Args: {@code --kata-dir <dir> (--list | --out <dir> --ai <name> --kata <glob> [--workers <n>]
  * [--minutes <n>] [--thorough true] [--answer <name>] [--baseline <run dir>] [--triplea <dir>] |
  * --save-start <file> --kata <name> [--ai <name>] | --battles <run dir> | --cut <save> |
- * --show-save <save> | --play-turn <save> [--to <save>] [--script <json>] [--force true])}. No pair
- * starts after {@code --minutes} (0: no deadline); {@code --thorough} plays each kata's {@code
- * thorough_rounds}; {@code --answer} plays each position's first turn from its {@code <name>.json};
- * a baseline run lets {@link EarlyStop} end a kata early. {@code --save-start} writes a kata's
- * start as a save. {@code --battles} adds the battles to a finished run recorded without them, from
- * its saves. {@code --cut} makes a small position of a turn in a save, see {@link PositionCutter}.
- * {@link WorkerPool} starts this same class with {@code --play} for each game.
+ * --show-save <save> | --compare-turns <save> --with <save> | --play-turn <save> [--to <save>]
+ * [--script <json>] [--force true])}; those on a save need no kata folder. No pair starts after
+ * {@code --minutes} (0: no deadline); {@code --thorough} plays each kata's {@code thorough_rounds};
+ * {@code --answer} plays each position's first turn from its {@code <name>.json}; a baseline run
+ * lets {@link EarlyStop} end a kata early. {@code --save-start} writes a kata's start as a save.
+ * {@code --battles} adds the battles to a finished run recorded without them, from its saves.
+ * {@code --cut} makes a small position of a turn in a save, see {@link PositionCutter}. {@link
+ * WorkerPool} starts this same class with {@code --play} for each game.
  */
 public final class BenchmarkMain {
   /** System property naming the frozen build folder this JVM runs from, if any. */
@@ -55,6 +56,30 @@ public final class BenchmarkMain {
 
   public static void main(final String[] args) throws IOException {
     final Map<String, String> opts = parseArgs(args);
+    if (opts.containsKey("show-save")) {
+      HeadlessEngine.bootstrap();
+      SaveSummary.of(PlayTurn.load(Path.of(opts.get("show-save")))).forEach(System.out::println);
+      System.exit(0);
+    }
+    if (opts.containsKey("compare-turns")) {
+      HeadlessEngine.bootstrap();
+      final List<String> differences =
+          SaveSummary.compare(
+              PlayTurn.load(Path.of(opts.get("compare-turns"))),
+              PlayTurn.load(Path.of(require(opts, "with"))));
+      (differences.isEmpty() ? List.of("SAME TURN") : differences).forEach(System.out::println);
+      System.exit(0);
+    }
+    if (opts.containsKey("play-turn")) {
+      HeadlessEngine.bootstrap();
+      final boolean done =
+          PlayTurn.run(
+              Path.of(opts.get("play-turn")),
+              path(opts, "to"),
+              path(opts, "script"),
+              Boolean.parseBoolean(opts.get("force")));
+      System.exit(done ? 0 : 1);
+    }
     final KataCatalog catalog =
         new KataCatalog(
             Path.of(require(opts, "kata-dir")),
@@ -69,21 +94,6 @@ public final class BenchmarkMain {
           Path.of(opts.get("save-start")),
           opts.getOrDefault("ai", ""));
       System.exit(0);
-    }
-    if (opts.containsKey("show-save")) {
-      HeadlessEngine.bootstrap();
-      SaveSummary.of(PlayTurn.load(Path.of(opts.get("show-save")))).forEach(System.out::println);
-      System.exit(0);
-    }
-    if (opts.containsKey("play-turn")) {
-      HeadlessEngine.bootstrap();
-      final boolean done =
-          PlayTurn.run(
-              Path.of(opts.get("play-turn")),
-              path(opts, "to"),
-              path(opts, "script"),
-              Boolean.parseBoolean(opts.get("force")));
-      System.exit(done ? 0 : 1);
     }
     if (opts.containsKey("battles")) {
       addBattles(catalog, Path.of(opts.get("battles")));

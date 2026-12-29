@@ -4,20 +4,31 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import games.strategy.engine.data.GameData;
 import games.strategy.engine.data.GamePlayer;
+import games.strategy.engine.data.GameStep;
+import games.strategy.engine.data.MoveDescription;
+import games.strategy.engine.data.Route;
 import games.strategy.engine.data.Territory;
 import games.strategy.engine.data.Unit;
+import games.strategy.engine.history.Event;
 import games.strategy.engine.history.HistoryNode;
 import games.strategy.engine.history.Round;
 import games.strategy.engine.history.Step;
 import games.strategy.triplea.Constants;
 import games.strategy.triplea.attachments.TerritoryAttachment;
 import games.strategy.triplea.delegate.Matches;
+import games.strategy.triplea.delegate.data.PlacementDescription;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.TreeMap;
 import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 /** A saved game as text, short enough to read and plan a turn from. */
 final class SaveSummary {
@@ -66,10 +77,116 @@ final class SaveSummary {
     return lines;
   }
 
-  /** The last turn in the history, which is the player's: every purchase, move and battle. */
-  static List<String> turn(final GameData data, final GamePlayer player) {
+  /** The turn just played, shortly: what was bought, each attack, the moves, and what is left. */
+  static List<String> account(final PlayTurn.Result result) {
+    final GamePlayer player = result.turn().player();
+    final List<String> lines = new ArrayList<>();
+    lastTurn(result.data())
+        .forEach(
+            (what, how) -> {
+              final String odds = result.odds().get(what.replaceFirst("^battle ", ""));
+              lines.add(what + ": " + how + (odds == null ? "" : " (before: " + odds + ")"));
+            });
+    result
+        .odds()
+        .forEach(
+            (what, units) -> {
+              if (what.startsWith("raid on ")) {
+                lines.add(what + ": " + units);
+              }
+            });
+    lines.add("");
+    lines.add("LEFT NEXT TO AN ENEMY (number = production)");
+    territories(
+            result.data(),
+            t ->
+                (t.getOwner().equals(player) || t.anyUnitsMatch(Matches.unitIsOwnedBy(player)))
+                    && isNextToEnemy(t, player))
+        .forEach(t -> lines.add(line(t, player)));
+    return lines;
+  }
+
+  /** What differs between two plays of the same turn, eg: by two builds of the AI. */
+  static List<String> compare(final GameData first, final GameData second) {
+    if (!lastPlayer(first).equals(lastPlayer(second))
+        || first.getSequence().getRound() != second.getSequence().getRound()) {
+      throw new IllegalArgumentException("Not the same turn: one ends with another player's");
+    }
+    final Map<String, String> before = lastTurn(first);
+    final Map<String, String> after = lastTurn(second);
+    final Set<String> all = new LinkedHashSet<>(before.keySet());
+    all.addAll(after.keySet());
+    return all.stream()
+        .filter(what -> !Objects.equals(before.get(what), after.get(what)))
+        .map(
+            what ->
+                what
+                    + "\n  1: "
+                    + before.getOrDefault(what, "-")
+                    + "\n  2: "
+                    + after.getOrDefault(what, "-"))
+        .toList();
+  }
+
+  /**
+   * The last turn in the history: what was bought, moved, fought and placed, and how many or how it
+   * ended. Moves between the same two places in one phase are one entry.
+   */
+  private static Map<String, String> lastTurn(final GameData data) {
     final List<Step> steps = steps(data);
-    return events(steps.subList(turnStart(steps, player), steps.size()));
+    final Map<String, Map<String, Integer>> units = new LinkedHashMap<>();
+    final Map<String, String> turn = new LinkedHashMap<>();
+    for (final Step step : steps.subList(turnStart(steps, lastPlayer(data)), steps.size())) {
+      for (final HistoryNode node : children(step)) {
+        final Event event = (Event) node;
+        final String title = event.getTitle();
+        final Object what = event.getRenderingData();
+        if (what instanceof MoveDescription move) {
+          final Route route = move.getRoute();
+          final String phase =
+              GameStep.isNonCombatMoveStepName(step.getStepName()) ? "move " : "attack move ";
+          count(units, phase + route.getStart() + " -> " + route.getEnd(), move.getUnits());
+        } else if (what instanceof PlacementDescription placement) {
+          count(units, "place " + title.replaceFirst("^.* placed in ", ""), placement.getUnits());
+        } else if (title.startsWith("Battle in ")) {
+          turn.put("battle " + title.substring("Battle in ".length()), outcome(event));
+        } else if (GameStep.isPurchaseStepName(step.getStepName())) {
+          turn.put("buy", title.replaceFirst("^.* buy ", "").replaceFirst(";.*", ""));
+        }
+      }
+    }
+    units.forEach((action, counts) -> turn.put(action, text(counts)));
+    return turn;
+  }
+
+  /** The player whose turn the history ends with. */
+  private static GamePlayer lastPlayer(final GameData data) {
+    return steps(data).stream()
+        .flatMap(step -> step.getPlayerId().stream())
+        .reduce((earlier, later) -> later)
+        .orElseThrow(() -> new IllegalArgumentException("No turn was played in this game"));
+  }
+
+  private static String outcome(final Event battle) {
+    return children(battle).stream()
+        .map(HistoryNode::getTitle)
+        .filter(title -> title.endsWith(" win") || title.contains("Battle score"))
+        .map(title -> title.replaceFirst(".* for attacker is ", "TUV change for the attacker "))
+        .collect(Collectors.joining(", "));
+  }
+
+  private static void count(
+      final Map<String, Map<String, Integer>> all,
+      final String action,
+      final Collection<Unit> units) {
+    final Map<String, Integer> counts = all.computeIfAbsent(action, a -> new TreeMap<>());
+    units.forEach(unit -> counts.merge(unit.getType().getName(), 1, Integer::sum));
+  }
+
+  private static String text(final Map<String, Integer> counts) {
+    return counts.entrySet().stream()
+        .map(e -> e.getKey() + " " + e.getValue())
+        .collect(Collectors.joining(", "));
   }
 
   /** Everything since the player's last turn, or since the start, with what it did this turn. */

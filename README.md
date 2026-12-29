@@ -145,29 +145,42 @@ purchase the player rolls no tech, which would spend the same PUs. Names are
 checked against the map before any game starts. What each scripted action did, with `FAILED:` and
 the engine's reason when it was refused, is the game's `script_log`.
 
-## Play against Claude by save file
+## Play a game against Hard Beta, turn by turn
 
-A person plays in the TripleA client, Claude from a script, and they hand a save back and forth:
+A person plays in the TripleA client and saves; the AI's turn is played here, looked at together, and
+played again with a changed AI before the game goes on:
 
 ```
-just show-save game.tsvg                          # whose turn, the board, what happened since
-just dry-run game.tsvg turn.json                  # odds of each battle, what is refused; writes nothing
-just play-turn game.tsvg next.tsvg turn.json      # play that one turn; without a script, Hard Beta does
-just force=true play-turn game.tsvg next.tsvg turn.json   # save although something was refused
+just show-save game.tsvg                             # whose turn, the board, what happened since
+just triplea=<clone> freeze before                   # a build to play with; again after each AI change
+just build=before play-turn game.tsvg before.tsvg    # that one turn, by Hard Beta of that build
+just why before.tsvg Ukraine                         # the AI's log lines about a territory
+just build=after play-turn game.tsvg after.tsvg
+just build=after compare-turns before.tsvg after.tsvg   # purchases, moves and battles that differ
 ```
 
-The script is a scripted turn as above. Hard Beta plays the phases it leaves out, and chooses the
-other players' casualties during the turn. Any `FAILED` line, a move with fewer units than asked
-included, means nothing is written. The same save always rolls the same dice, so a corrected script
-doesn't get a second roll; a dry run rolls others.
+`play-turn` prints what was bought, each attack with its odds and expected TUV swing (by the AI's own
+calculator, before the battles), the moves, and what stands next to an enemy at the end. It never
+changes the save it plays from or overwrites another. Without `build=` it plays the current source.
+The same save always rolls the same dice, so two builds have the same luck until their battles
+differ. The AI itself is not repeatable: one build can buy and move differently each time, so play
+each build a few times before crediting a difference to the change.
 
-- In the client: SINGLEPLAYER, Saved Game, pick the file, leave every player on Human, PLAY. Claude's
-  powers stay on Human too, or an AI plays their turn at once. Click through your own powers only,
-  and save (Ctrl+S) as soon as the next turn is Claude's. Who plays whom is kept in the save.
-- You pick the casualties of Claude's units when you attack them; the default is usually right.
+A script (see Scripted turns) can play the turn instead; Hard Beta plays the phases it leaves out:
+
+```
+just dry-run game.tsvg turn.json                 # odds and refused moves, with other dice; writes nothing
+just play-turn game.tsvg next.tsvg turn.json     # any FAILED line, also too few units: writes nothing
+just force=true play-turn game.tsvg next.tsvg turn.json   # save all the same
+```
+
+- In the client: SINGLEPLAYER, Saved Game, pick the file, leave every player on Human, PLAY. The
+  AI's powers stay on Human too, or the client plays their turn at once. Save (Ctrl+S) as soon as the
+  next turn is the AI's. Who plays whom is kept in the save.
+- You pick the casualties of the AI's units when you attack them; Hard Beta picks yours.
 - `triplea` must be the client's version or close to it. Keep the saves in a folder both users can
-  write, eg: under `/home/dan/work`. Clients from before Dec 27, 2026 write saves only their owner
-  can read; `chmod g+r` those.
+  write, eg: under `/home/dan/work`. Clients from before Dec 27, 2026 (triplea #15496) write saves
+  only their owner can read; `chmod g+r` those.
 
 ## Hand-made positions
 

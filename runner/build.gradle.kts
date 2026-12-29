@@ -79,25 +79,10 @@ tasks.register<JavaExec>("listKata") {
     args("--kata-dir", kataDir, "--list")
 }
 
-tasks.register<JavaExec>("showSave") {
+tasks.register<JavaExec>("cli") {
     group = "ai benchmark"
-    description = "Prints a saved game: the board, and what happened since the next player's last turn (-Psave=)."
-    classpath = sourceSets["main"].runtimeClasspath
-    mainClass = "org.triplea.ai.benchmark.runner.BenchmarkMain"
-    args("--kata-dir", kataDir, "--show-save", providers.gradleProperty("save").getOrElse(""))
-}
-
-tasks.register<JavaExec>("playTurn") {
-    group = "ai benchmark"
-    description = "Plays the next player's turn of a saved game (-Psave=, -Pto= or nothing for a dry run, -Pscript=, -Pforce=)."
+    description = "Runs the runner with --args=, see BenchmarkMain."
     classpath = sourceSets["main"].runtimeClasspath
     mainClass = "org.triplea.ai.benchmark.runner.BenchmarkMain"
     maxHeapSize = "2g"
-    args(
-        "--kata-dir", kataDir,
-        "--play-turn", providers.gradleProperty("save").getOrElse(""),
-        "--to", providers.gradleProperty("to").getOrElse(""),
-        "--script", providers.gradleProperty("script").getOrElse(""),
-        "--force", providers.gradleProperty("force").getOrElse("false"),
-    )
 }

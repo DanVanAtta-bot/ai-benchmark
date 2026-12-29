@@ -13,6 +13,7 @@ import games.strategy.engine.random.PlainRandomSource;
 import games.strategy.triplea.Properties;
 import games.strategy.triplea.ai.pro.ProData;
 import games.strategy.triplea.ai.pro.data.ProBattleResult;
+import games.strategy.triplea.ai.pro.logging.ProLogUi;
 import games.strategy.triplea.ai.pro.util.ProOddsCalculator;
 import games.strategy.triplea.delegate.Matches;
 import games.strategy.triplea.delegate.battle.BattleDelegate;
@@ -27,17 +28,19 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import javax.annotation.Nullable;
 
 /**
- * Plays the one turn a saved game waits for, from a script, and saves the game for the client. The
- * AI plays every phase the script leaves out, and makes the choices the other players have during
- * the turn, eg: their casualties.
+ * Plays the one turn a saved game waits for and saves the game for the client. The AI plays it, or
+ * the phases a script leaves out, and makes the choices the other players have during the turn, eg:
+ * their casualties.
  */
 final class PlayTurn {
   private static final String AI = "Hard Beta";
@@ -61,9 +64,15 @@ final class PlayTurn {
    * What happened.
    *
    * @param actions what each scripted action did
-   * @param odds the chances of each battle, before any was fought
+   * @param odds the chances of each battle by its territory, before any was fought
+   * @param aiLog what the AI logged, with a line where each step starts
    */
-  record Result(GameData data, Turn turn, List<String> actions, List<String> odds) {
+  record Result(
+      GameData data,
+      Turn turn,
+      List<String> actions,
+      Map<String, String> odds,
+      List<String> aiLog) {
     boolean refused() {
       return actions.stream().anyMatch(action -> action.contains(ScriptedAi.FAILED));
     }
@@ -77,17 +86,19 @@ final class PlayTurn {
   }
 
   /**
-   * Plays the turn and prints it. Writes it to {@code to}, unless that is null (a dry run) or the
-   * engine refused something in the script and {@code force} is off; false if so.
+   * Plays the turn and prints it. Writes it to {@code to}, with the AI's log next to it, unless
+   * that is null (a dry run) or the engine refused something in the script and {@code force} is
+   * off; false if so.
    */
   static boolean run(
       final Path save, @Nullable final Path to, @Nullable final Path script, final boolean force)
       throws IOException {
-    if (to != null && Files.exists(to) && Files.isSameFile(save, to)) {
-      throw new IllegalArgumentException("Would overwrite the save it plays from: " + to);
+    if (to != null && Files.exists(to) && (!force || Files.isSameFile(save, to))) {
+      throw new IllegalArgumentException("Already exists, name another file: " + to);
     }
-    // The same save rolls the same dice each time, so a refused script can't be used to roll again.
-    // A dry run rolls others, so it doesn't show them.
+    // The same save rolls the same dice each time, so playing it again isn't a second roll, and two
+    // builds have the same luck until their battles differ. A dry run rolls others, so it doesn't
+    // show them.
     final var dice =
         to == null
             ? new PlainRandomSource()
@@ -97,18 +108,20 @@ final class PlayTurn {
     System.out.printf(
         "TURN %s, round %d%n", result.turn().player().getName(), result.turn().round());
     result.actions().forEach(System.out::println);
-    System.out.println("\nODDS before the battles");
-    result.odds().forEach(System.out::println);
     if (to != null && result.refused() && !force) {
+      result.odds().forEach((place, odds) -> System.out.println("attack " + place + ": " + odds));
       System.out.println("\nREFUSED, nothing written: fix the FAILED lines, or pass force=true");
       return false;
     }
-    System.out.println(to == null ? "\nDRY RUN, with dice of its own" : "\nPLAYED");
-    SaveSummary.turn(result.data(), result.turn().player()).forEach(System.out::println);
+    if (to == null) {
+      System.out.println("DRY RUN, with dice of its own");
+    }
+    SaveSummary.account(result).forEach(System.out::println);
     if (to != null) {
       Files.createDirectories(to.toAbsolutePath().getParent());
       GameDataManager.saveGame(Files.newOutputStream(to), result.data());
-      System.out.println("\nSAVED " + to);
+      Files.write(Path.of(to + ".log"), result.aiLog());
+      System.out.println("\nSAVED " + to + " and the AI's reasons in " + to + ".log");
     }
     return true;
   }
@@ -124,7 +137,11 @@ final class PlayTurn {
     final Map<GamePlayer, String> playedBy = new HashMap<>();
     data.getPlayerList().getPlayers().forEach(p -> playedBy.put(p, p.getWhoAmI()));
     final List<ScriptedAi> scripted = new ArrayList<>();
-    final List<String> odds = new ArrayList<>();
+    final Map<String, String> odds = new LinkedHashMap<>();
+    // The AI also logs from its calculator threads
+    final List<String> aiLog = Collections.synchronizedList(new ArrayList<>());
+    ProLogUi.setLogSink(aiLog::add);
+    aiLog.add(header(data));
     final var ai = AiRegistry.type(AI);
     // Also plays the step that a save from the middle of a game stands at.
     final ServerGame game =
@@ -140,8 +157,9 @@ final class PlayTurn {
     try {
       while (!game.isGameOver() && Turn.next(data).equals(turn)) {
         if (GameStep.isBattleStepName(data.getSequence().getStep().getName())) {
-          odds.addAll(odds(data, turn.player()));
+          odds.putAll(odds(data, turn.player()));
         }
+        aiLog.add(header(data));
         game.runNextStep();
       }
     } catch (final GameOverException e) {
@@ -150,12 +168,17 @@ final class PlayTurn {
     if (!game.isGameOver()) {
       game.stopGame();
     }
+    ProLogUi.setLogSink(null);
     playedBy.forEach(GamePlayer::setWhoAmI);
-    return new Result(data, turn, scripted.get(0).log(), odds);
+    return new Result(data, turn, scripted.get(0).log(), odds, List.copyOf(aiLog));
+  }
+
+  private static String header(final GameData data) {
+    return "=== " + data.getSequence().getStep().getName();
   }
 
   /** The chances of each battle the player is about to fight, if fought to the end. */
-  private static List<String> odds(final GameData data, final GamePlayer player) {
+  private static Map<String, String> odds(final GameData data, final GamePlayer player) {
     final var proData = new ProData();
     // The calculator never calls back into the AI, so no live ProAi is needed.
     proData.initializeSimulation(null, data, player);
@@ -164,13 +187,11 @@ final class PlayTurn {
     final var calculator = new ProOddsCalculator(simulator);
     final BattleTracker tracker = data.getBattleDelegate().getBattleTracker();
     final Set<Unit> bombarding = new HashSet<>();
-    final List<String> lines = new ArrayList<>();
+    final Map<String, String> odds = new LinkedHashMap<>();
     for (final Territory place : tracker.getPendingBattleSitesWithBombing()) {
-      lines.add(
-          "bombing raid on "
-              + place.getName()
-              + ": "
-              + units(tracker.getPendingBombingBattle(place).getAttackingUnits()));
+      odds.put(
+          "raid on " + place.getName(),
+          units(tracker.getPendingBombingBattle(place).getAttackingUnits()));
     }
     for (final Territory place : tracker.getPendingBattleSitesWithoutBombing()) {
       final IBattle battle = tracker.getPendingNonBombingBattle(place);
@@ -179,10 +200,10 @@ final class PlayTurn {
       final ProBattleResult result =
           calculator.calculateBattleResults(
               proData, place, battle.getAttackingUnits(), defenders, ships);
-      lines.add(
+      odds.put(
+          place.getName(),
           String.format(
-              "%s: %.0f%% win, TUV swing %+.1f; %s%s against %s",
-              place.getName(),
+              "%.0f%% win, TUV swing %+.1f; %s%s against %s",
               result.getWinPercentage(),
               result.getTuvSwing(),
               units(battle.getAttackingUnits()),
@@ -190,7 +211,7 @@ final class PlayTurn {
               units(defenders)));
     }
     simulator.setGameData(null);
-    return lines;
+    return odds;
   }
 
   /**

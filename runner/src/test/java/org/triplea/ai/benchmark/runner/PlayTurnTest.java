@@ -56,6 +56,7 @@ class PlayTurnTest {
 
     assertThat(PlayTurn.run(start, after, script(TAKE_EAST_POLAND), false)).isTrue();
 
+    assertThat(dir.resolve("after.tsvg.log")).content().contains("=== germanCombatMove");
     final GameData data = PlayTurn.load(after);
     assertThat(PlayTurn.Turn.next(data).player().getName()).isEqualTo("Russians");
     assertThat(data.getSequence().getStep().getName()).isEqualTo("russianTech");
@@ -108,7 +109,42 @@ class PlayTurnTest {
     assertThat(result.refused()).isTrue();
     assertThat(result.actions())
         .anyMatch(line -> line.endsWith("FAILED: done with only 2 of 3 armour"));
-    assertThat(result.odds()).singleElement().asString().startsWith("East Poland: ");
+    assertThat(result.odds()).containsOnlyKeys("East Poland");
+  }
+
+  @Test
+  void comparesTwoPlaysOfTheSameTurn() throws Exception {
+    final Path all = dir.resolve("all.tsvg");
+    final Path again = dir.resolve("again.tsvg");
+    final Path fewer = dir.resolve("fewer.tsvg");
+    PlayTurn.run(start, all, script(TAKE_EAST_POLAND), false);
+    PlayTurn.run(start, again, script(TAKE_EAST_POLAND), false);
+    PlayTurn.run(
+        start, fewer, script(TAKE_EAST_POLAND.replace("\"armour\": 2", "\"armour\": 1")), false);
+
+    assertThat(SaveSummary.compare(PlayTurn.load(all), PlayTurn.load(again)))
+        .as("the same save rolls the same dice")
+        .isEmpty();
+    assertThat(SaveSummary.compare(PlayTurn.load(all), PlayTurn.load(fewer)))
+        .contains(
+            "attack move Poland -> East Poland"
+                + "\n  1: armour 2, artillery 1, infantry 4"
+                + "\n  2: armour 1, artillery 1, infantry 4")
+        .noneMatch(line -> line.startsWith("buy") || line.startsWith("place"));
+  }
+
+  @Test
+  void theAccountTellsTheOddsAndHowEachBattleEnded() throws Exception {
+    final PlayTurn.Result result =
+        PlayTurn.play(
+            PlayTurn.load(start),
+            KataScript.read(script(TAKE_EAST_POLAND)),
+            new PlainRandomSource(1));
+
+    assertThat(SaveSummary.account(result))
+        .contains("buy: 1 infantry", "place Germany: infantry 1")
+        .anyMatch(line -> line.matches("battle East Poland: Germans win, .*\\(before: 100% win.*"))
+        .anyMatch(line -> line.startsWith("* East Poland 1: "));
   }
 
   @Test
