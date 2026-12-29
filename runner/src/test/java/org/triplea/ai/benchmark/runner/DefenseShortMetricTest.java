@@ -107,6 +107,29 @@ class DefenseShortMetricTest {
     assertThat(shortOnRussia() - forty).isEqualTo(40 * 3 * 0.75);
   }
 
+  @Test
+  void landThreatenedIsFirepowerTimesProduction() {
+    put("East Poland", "Germans", "infantry", 6);
+
+    // One expected hit a round on Baltic States, Belorussia and Eastern Ukraine, worth 1 each, and
+    // on Ukraine, worth 2.
+    assertThat(landThreatenedOnRussia()).isEqualTo(5);
+  }
+
+  @Test
+  void shipsAddNothingToLandThreatened() {
+    put("East Poland", "Germans", "infantry", 6);
+    final double alone = landThreatenedOnRussia();
+
+    put("5 Sea Zone", "Germans", "cruiser", 3);
+
+    assertThat(landThreatenedOnRussia()).isEqualTo(alone);
+  }
+
+  private double landThreatenedOnRussia() {
+    return Metrics.byId("land_threatened").value(data, List.of(player("Russians")));
+  }
+
   private double shortOnRussia() {
     return Metrics.byId("defense_short_land").value(data, List.of(player("Russians")));
   }

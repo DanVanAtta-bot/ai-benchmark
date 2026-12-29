@@ -31,6 +31,7 @@ public final class Metrics {
         ThreatMetric.transportsExposed(),
         ThreatMetric.navyExposed(),
         new DefenseShortMetric(),
+        ThreatMetric.landThreatened(),
         new HistoryMetric("bought_tuv", history, GameHistory::bought),
         new HistoryMetric("lost_tuv", history, GameHistory::lost),
         new HistoryMetric("captures", history, GameHistory::captures),

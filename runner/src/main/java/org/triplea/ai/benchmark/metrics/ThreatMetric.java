@@ -71,6 +71,31 @@ final class ThreatMetric implements Metric {
         });
   }
 
+  /**
+   * The land threat projected at the player: for each of its territories, the firepower (expected
+   * hits a round) of the strongest enemy attack on it, times its production.
+   */
+  static ThreatMetric landThreatened() {
+    return new ThreatMetric(
+        "land_threatened",
+        (data, player, threats) ->
+            threats.entrySet().stream()
+                .filter(e -> !e.getKey().isWater() && e.getKey().isOwnedBy(player))
+                .mapToDouble(
+                    e ->
+                        firepower(data, e.getValue().attackers())
+                            * TerritoryAttachment.getProduction(e.getKey()))
+                .sum());
+  }
+
+  private static double firepower(final GameData data, final Collection<Unit> attackers) {
+    return attackers.stream()
+            .filter(Matches.unitCanBeInBattle(true, true, 1, true))
+            .mapToInt(unit -> unit.getUnitAttachment().getAttack(unit.getOwner()))
+            .sum()
+        / (double) data.getDiceSides();
+  }
+
   private static Predicate<Unit> warshipOf(final GamePlayer player) {
     return Matches.unitIsOwnedBy(player)
         .and(Matches.unitIsSea())
