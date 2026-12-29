@@ -22,7 +22,7 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   firepower that reaches them, times their value (production plus the TUV standing there); and, for
   every place we leave standing, the TUV the enemy's best attack on it is expected to win. A measure
   that works drops when we get punished for a blunder, not in a fair fight. First check, 60 games:
-  the first does; the second had named the place of 112 of 136 lopsided battles beforehand.
+  the first does; the second had named the place of 117 of 136 lopsided battles beforehand.
 - **Kill the fast units first.** Without tanks and fighters, Germany's infantry rebuilds too slowly
   to threaten anything, and it is contained.
 - **Units far from home are worth more dead**, since replacements take turns to arrive.
