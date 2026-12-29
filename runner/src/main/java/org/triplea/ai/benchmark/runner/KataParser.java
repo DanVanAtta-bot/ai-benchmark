@@ -41,7 +41,8 @@ public final class KataParser {
           "scripts",
           "goal");
   private static final Set<String> START_KEYS = Set.of("map", "save", "human", "position");
-  private static final Set<String> POSITION_KEYS = Set.of("round", "player", "pus", "territories");
+  private static final String TUV_SWING = "tuv_swing";
+  private static final Set<String> POSITION_KEYS = Set.of("round", "player", "clear", "pus", "territories");
   private static final Set<String> TERRITORY_KEYS = Set.of("owner", "units", "cargo");
   private static final Set<String> SCRIPT_KEYS = Set.of("player", "round", "file");
   private static final Set<String> LIMIT_KEYS =
@@ -141,10 +142,12 @@ public final class KataParser {
         primaryMetric,
         metrics,
         props(root.getOrDefault("props", Map.of())),
-        detail(root.get("detail"), parsedLimits.stopAfter() != null),
+        // Per-step territory state and AI logs default on for focused, stop_after runs.
+        bool(root.getOrDefault("detail", parsedLimits.stopAfter() != null), "detail"),
         root.containsKey("bid") ? inside(kataDir, root.get("bid"), "bid") : null,
         withAnswer(kataDir, start, scripts(kataDir, root.getOrDefault("scripts", List.of()))),
-        goal(root.getOrDefault("goal", Map.of())));
+        goal(root.getOrDefault("goal", Map.of())),
+        minTuvSwing(asMap(root.getOrDefault("goal", Map.of()), "goal").get(TUV_SWING)));
   }
 
   private List<Kata.Script> withAnswer(
@@ -173,8 +176,22 @@ public final class KataParser {
   private static Map<String, List<String>> goal(final Object value) {
     final Map<String, List<String>> goal = new TreeMap<>();
     asMap(value, "goal")
-        .forEach((player, names) -> goal.put(player, stringList(names, "goal." + player)));
+        .forEach(
+            (player, names) -> {
+              if (!player.equals(TUV_SWING)) {
+                goal.put(player, stringList(names, "goal." + player));
+              }
+            });
     return goal;
+  }
+
+  /** The least a game's {@link Goal#tuvSwing} may be, or null when the goal doesn't ask. */
+  @Nullable
+  private static Integer minTuvSwing(@Nullable final Object value) {
+    if (value == null || value instanceof Integer) {
+      return (Integer) value;
+    }
+    throw new IllegalArgumentException("goal.tuv_swing must be a whole number: " + value);
   }
 
   private static List<Kata.Script> scripts(final Path kataDir, final Object value) {
@@ -264,6 +281,7 @@ public final class KataParser {
     return new Kata.Position(
         positiveInt(position.getOrDefault("round", 1), "start.position.round"),
         string(require(position, "player"), "start.position.player"),
+        bool(position.getOrDefault("clear", false), "start.position.clear"),
         territories);
   }
 
@@ -330,13 +348,9 @@ public final class KataParser {
     return name;
   }
 
-  /** Detail (per-step territory state and AI logs) defaults on for focused, stop_after runs. */
-  private static boolean detail(@Nullable final Object value, final boolean defaultValue) {
-    if (value == null) {
-      return defaultValue;
-    }
+  private static boolean bool(final Object value, final String key) {
     if (!(value instanceof Boolean b)) {
-      throw new IllegalArgumentException("detail must be true or false");
+      throw new IllegalArgumentException(key + " must be true or false");
     }
     return b;
   }

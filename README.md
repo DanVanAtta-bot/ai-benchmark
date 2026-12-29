@@ -162,7 +162,15 @@ just ai=Hard watch-position sealion-hold  # watch an AI play all sides
 A position is a folder with a `kata.yaml` as below and two scripted turns, `good.json` and
 `bad.json` (see Scripted turns). It names only what differs from the map's own setup; a territory it
 names holds exactly the units listed, so `{}` empties it. `cargo` lists each loaded transport's load,
-whose units are also counted in `units`. `goal` says who must own what when the game stops.
+whose units are also counted in `units`. `clear: true` starts from an empty board instead: a
+territory the position doesn't name keeps its owner but no units, so name every capital and factory
+the AIs should care about.
+
+`goal` says who must own what when the game stops. `tuv_swing: <n>` in it asks that the game's battles
+won the seat at least that many TUV net: what the enemy lost minus what the seat lost, the enemy's
+reply included, without factories and AA guns. Use it for a blunder that costs units and not land.
+`just positions` prints the mean swing next to the passes, which tells two builds apart sooner than
+the passes do.
 
 ```yaml
 description: Germany can land six units in London next turn. London must be reinforced now
@@ -276,7 +284,8 @@ The runner never analyses; the tabulator reads only these files.
   now), `status` (`ok`, `timeout`, `crash`), `winner` (alliances joined by
   `+`, or null), `winners` (players), `rounds`, `capped`, `stopped` (ended by `stop_after`),
   `end` (`won`, `decisive`, `stop`, `cap`, `timeout`; null on a crash), `error`, `wall_seconds`,
-  `cpu_seconds`, `goal_met` (null without a goal), for a human start `human_missing` (what the map lacked), and with scripts
+  `cpu_seconds`, `goal_met` (null without a goal), `tuv_swing` (the enemy's `lost_tuv` minus the seat's, over
+  `battles`), for a human start `human_missing` (what the map lacked), and with scripts
   `script_log`. `battles` lists every battle, read from the save's history: `round`, `place`, `water`,
   `attacker`, `seat_attacks`, and for the `seat` and the `enemy` what they lost (`lost_tuv`, `lost`) and
   how the `power` that lost the most stood: its TUV before the battle (`power_tuv`) and at the start

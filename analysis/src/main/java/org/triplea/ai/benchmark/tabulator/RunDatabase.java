@@ -35,7 +35,7 @@ public final class RunDatabase {
           """
           create table games (run int, kata text, seat text, game text, reference_ai text,
             status text, end text, winner text, score real, rounds int, wall_seconds real, goal_met int,
-            save text,
+            tuv_swing int, save text,
             primary key (run, game))""",
           """
           create table rounds (run int, kata text, seat text, game text, round int, metric text,
@@ -136,6 +136,7 @@ public final class RunDatabase {
                 text(game, "rounds"),
                 text(game, "wall_seconds"),
                 text(game, "goal_met"),
+                text(game, "tuv_swing"),
                 save(dir, text(game, "game"))
               });
         }

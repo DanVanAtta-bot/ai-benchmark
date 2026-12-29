@@ -48,7 +48,7 @@ class PositionsTest {
     assertThat(positions).isNotEmpty();
     for (final Kata kata : positions) {
       final GameData data = HeadlessEngine.load(kata);
-      assertThat(kata.goal()).as(kata.name()).isNotEmpty();
+      assertThat(kata.minTuvSwing() != null || !kata.goal().isEmpty()).as(kata.name()).isTrue();
       Goal.check(kata, data);
       for (final Kata.Script script : kata.scripts()) {
         assertThat(KataScript.read(script.file()).unknownNames(data))
@@ -75,6 +75,22 @@ class PositionsTest {
     assertThat(data.getSequence().getStep().getPlayerId().getName()).isEqualTo("Japanese");
     assertThat(Goal.met(kata.goal(), data)).isTrue();
     assertThat(Goal.met(Map.of("Americans", List.of("Japan")), data)).isFalse();
+    game.stopGame();
+  }
+
+  @Test
+  void aClearBoardHoldsOnlyWhatThePositionNames() {
+    final Kata kata = catalog("").named("fighters-hold-the-west");
+    final GameData data = HeadlessEngine.load(kata);
+    final var ai = AiRegistry.type("Hard");
+    final var game = HeadlessEngine.newGame(data, List.of(), ai, ai, Map.of());
+
+    StartPosition.of(kata.start().position()).apply(game);
+
+    assertThat(unitsIn(data, "Western Europe")).hasSize(1);
+    assertThat(unitsIn(data, "Norway")).isEmpty();
+    assertThat(data.getMap().getTerritoryOrNull("Norway").getOwner().getName())
+        .isEqualTo("Germans");
     game.stopGame();
   }
 

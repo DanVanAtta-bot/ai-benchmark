@@ -22,7 +22,8 @@ public record Kata(
     boolean detail,
     @Nullable Path bid,
     List<Script> scripts,
-    Map<String, List<String>> goal) {
+    Map<String, List<String>> goal,
+    @Nullable Integer minTuvSwing) {
 
   /** A player's turn in a round played from a {@link KataScript} file, whichever AI plays it. */
   public record Script(String player, int round, Path file) {}
@@ -41,9 +42,9 @@ public record Kata(
 
   /**
    * A hand-made position at the player's turn start: only the territories that differ from the
-   * map's own setup, in the forum-save export's format.
+   * map's own setup, or from an empty board when {@code clear}, in the forum-save export's format.
    */
-  public record Position(int round, String player, JsonObject territories) {}
+  public record Position(int round, String player, boolean clear, JsonObject territories) {}
 
   /** A player's turn start in a forum-save export: {@code <export.jsonl>@<round>@<player>}. */
   public record Human(Path export, int round, String player) {
@@ -111,6 +112,7 @@ public record Kata(
                         "file", dir.relativize(s.file()).toString()))
             .toList());
     json.put("goal", goal);
+    json.put("min_tuv_swing", minTuvSwing);
     return json;
   }
 }

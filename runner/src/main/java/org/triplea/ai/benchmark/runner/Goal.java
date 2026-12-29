@@ -5,7 +5,10 @@ import games.strategy.engine.data.Territory;
 import java.util.List;
 import java.util.Map;
 
-/** A position's pass or fail: which player must own which territories when the game stops. */
+/**
+ * A position's pass or fail: which player must own which territories when the game stops, and the
+ * least TUV its battles must have won.
+ */
 final class Goal {
   private Goal() {}
 
@@ -16,6 +19,15 @@ final class Goal {
                 e.getValue().stream()
                     .map(name -> data.getMap().getTerritoryOrNull(name))
                     .allMatch(t -> t.getOwner().getName().equals(e.getKey())));
+  }
+
+  /** What the enemy lost in a game's {@link BattleLog} battles minus what the seat lost. */
+  static int tuvSwing(final List<Map<String, Object>> battles) {
+    return battles.stream().mapToInt(b -> lostTuv(b, "enemy") - lostTuv(b, "seat")).sum();
+  }
+
+  private static int lostTuv(final Map<String, Object> battle, final String side) {
+    return (Integer) ((Map<?, ?>) battle.get(side)).get("lost_tuv");
   }
 
   /** Fails on a player or territory the map lacks, before any game starts. */

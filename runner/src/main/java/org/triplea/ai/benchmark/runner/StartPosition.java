@@ -31,28 +31,35 @@ import org.triplea.java.collections.IntegerMap;
  * loading the save reaches the 1.x-era saves the current engine can't deserialize. It sets owners,
  * units with hits, transport cargo, unplaced units and resources; tech advances, v3 factory damage
  * and per-unit flags are not in the export. A territory the position doesn't name keeps the map's
- * own setup.
+ * own setup, or only its owner when the position starts from a clear board.
  */
 final class StartPosition {
   private final int round;
   private final String player;
+  private final boolean clear;
   private final JsonObject options;
   private final JsonObject territories;
 
   private StartPosition(
       final int round,
       final String player,
+      final boolean clear,
       final JsonObject options,
       final JsonObject territories) {
     this.round = round;
     this.player = player;
+    this.clear = clear;
     this.options = options;
     this.territories = territories;
   }
 
   static StartPosition of(final Kata.Position position) {
     return new StartPosition(
-        position.round(), position.player(), new JsonObject(), position.territories());
+        position.round(),
+        position.player(),
+        position.clear(),
+        new JsonObject(),
+        position.territories());
   }
 
   static StartPosition read(final Kata.Human spec) {
@@ -106,6 +113,7 @@ final class StartPosition {
     return new StartPosition(
         spec.round(),
         spec.player(),
+        false,
         meta.getAsJsonObject("options"),
         position.getAsJsonObject("territories"));
   }
@@ -179,6 +187,13 @@ final class StartPosition {
 
   private CompositeChange inject(final GameData data, final List<String> missing) {
     final CompositeChange change = new CompositeChange();
+    if (clear) {
+      for (final Territory t : data.getMap().getTerritories()) {
+        if (!territories.has(t.getName())) {
+          change.add(ChangeFactory.removeUnits(t, new ArrayList<>(t.getUnits())));
+        }
+      }
+    }
     for (final Map.Entry<String, JsonElement> te : territories.entrySet()) {
       final JsonObject tj = te.getValue().getAsJsonObject();
       if (te.getKey().startsWith("@")) {

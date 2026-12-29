@@ -47,6 +47,7 @@ class KataParserTest {
                   position:
                     round: 2
                     player: British
+                    clear: true
                     pus: {British: 30}
                     territories:
                       London: {owner: British, units: {British: {infantry: 2}}}
@@ -54,7 +55,7 @@ class KataParserTest {
                         units: {British: {transport: 1, infantry: 1}}
                         cargo: {British: [{infantry: 1}]}
                 seats: [Allies]
-                goal: {British: [London]}
+                goal: {British: [London], tuv_swing: -3}
                 limits: {rounds: 2}
                 """);
 
@@ -66,7 +67,9 @@ class KataParserTest {
                 + "\"7 Sea Zone\":{\"u\":{\"British|transport\":1,\"British|infantry\":1},"
                 + "\"cargo\":[{\"by\":\"British|transport\",\"u\":{\"British|infantry\":1}}]},"
                 + "\"@British\":{\"u\":{\"res|PUs\":30}}}");
+    assertThat(kata.start().position().clear()).isTrue();
     assertThat(kata.goal()).isEqualTo(Map.of("British", List.of("London")));
+    assertThat(kata.minTuvSwing()).isEqualTo(-3);
     assertThat(kata.scripts())
         .containsExactly(new Kata.Script("British", 2, KATA_DIR.resolve("good.json")));
   }

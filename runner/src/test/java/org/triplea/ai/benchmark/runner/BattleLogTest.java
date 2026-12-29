@@ -52,6 +52,11 @@ class BattleLogTest {
             (Map<String, Object>) BattleLog.read(save, "Allies", eventsAtStart).get(0).get("enemy"))
         .as("the same battle from the other seat")
         .isEqualTo(battle.get("seat"));
+    // Berlin's one infantry, less what the Russians lost to it.
+    final int russiansLost = (Integer) ((Map<String, Object>) battle.get("enemy")).get("lost_tuv");
+    assertThat(Goal.tuvSwing(battles)).isEqualTo(russiansLost - 3);
+    assertThat(Goal.tuvSwing(BattleLog.read(save, "Allies", eventsAtStart)))
+        .isEqualTo(3 - russiansLost);
   }
 
   @Test
