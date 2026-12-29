@@ -161,6 +161,8 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
   adds value and turning back wastes it. Japan's is Asia toward Russia and India: islands and Japan
   feed Asia, and troops already in Asia drive deeper. Taking them back to Alaska, which has no next
   target, wastes their travel and the transport's load. The islands, Hawaii too, are fine on the way.
+- **A fleet gains something with its move every turn.** Dan, playing the US: "movement points are a resource, I'm
+  going to use it and not lose it". Standing still or pulling back wastes the turn unless it saves the fleet.
 - **A unit's value has several dimensions: PUs, the factory slot, and movement.** Don't convert one into
   another. Movement points are a budget: so many per unit and turn, and what isn't used is gone. A unit on
   an island loses them every turn, a tank there loses twice as many. Ask where to spend them: three
