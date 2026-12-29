@@ -55,6 +55,21 @@ Before believing a difference:
 - A `WARNING` about the reference AI means the runs can't be compared at all; about the round cap,
   that only the rounds both played can.
 
+## Scenarios first, full games to validate
+
+Dan, Dec 28: small scenarios made from real blunders are the main loop. Full games are for validation
+and overnight: a run takes half an hour and can't see less than about 3%. An AI that fails a small
+tactical scenario won't win on a whole map either.
+
+1. A blunder found in a game becomes a scenario (`positions/`, see "Hand-made positions" in
+   `README.md`), and a new rule has to pass the ones it is about before it plays full games.
+2. Every scenario gets a twin where the opposite move is right, so that no rule passes by always doing
+   the same thing.
+3. About a third is held back: report them, never tune on them. October's rules worked on the games
+   they were tuned on and failed on others.
+4. Passing is needed, not enough. The cheaper trades of Dec 28 saved two tanks a game for Germany and
+   still lost, because its big attacks got weaker. So full games judge several rules together.
+
 ## When to keep a change
 
 **No worse is the bar** (Dan, Dec 27). Small gains add up, and a run of 120 games can't show them: its
