@@ -43,7 +43,8 @@ public final class KataParser {
   private static final Set<String> START_KEYS = Set.of("map", "save", "human", "position");
   private static final String TUV_SWING = "tuv_swing";
   private static final String MAX_LOST = "max_lost";
-  private static final Set<String> POSITION_KEYS = Set.of("round", "player", "clear", "pus", "territories");
+  private static final Set<String> POSITION_KEYS =
+      Set.of("round", "player", "clear", "pus", "territories");
   private static final Set<String> TERRITORY_KEYS = Set.of("owner", "units", "cargo");
   private static final Set<String> SCRIPT_KEYS = Set.of("player", "round", "file");
   private static final Set<String> LIMIT_KEYS =

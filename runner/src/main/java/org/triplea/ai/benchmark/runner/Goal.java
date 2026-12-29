@@ -7,8 +7,8 @@ import java.util.Map;
 import javax.annotation.Nullable;
 
 /**
- * A position's pass or fail: which player must own which territories when the game stops, the
- * least TUV its battles must have won, and the most units of a type the seat may lose in them.
+ * A position's pass or fail: which player must own which territories when the game stops, the least
+ * TUV its battles must have won, and the most units of a type the seat may lose in them.
  */
 final class Goal {
   private Goal() {}
