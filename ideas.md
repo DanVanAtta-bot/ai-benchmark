@@ -323,7 +323,7 @@ WW2v3 1941 and 1942, where main scored -61 ±36 TUV.
 | A bid pays for transports and then drops them, since only the cargo is added to a bid's sea zone | sea session, Dec 27 | **idea**, bug; the fix changes the AI's bids, so measure it |
 | Free carrier deck counts allied carriers but only our own planes | October notes | **idea**, bug |
 | Buy a carrier once there is a set number of fighters, or enough to fill it? | question to Dan, Nov 2 | **idea**; Dan, Dec 27: a carrier always has its fighters |
-| Count carrier planes in a strike when their carriers can follow to catch them | live game, Japan round 3 | **idea**; Beta counted 3 of 7 planes and gave up a strike that wins 100%, +28 TUV (checked in the engine). Scenario draft: `japan-strikes-the-lone-carrier-group` |
+| Count carrier planes in a strike when their carriers can follow to catch them | live game, Japan round 3 | **built and played, worse**: `strikes with planes that carriers follow` 9eeb06740a on the opening build, 120 games of 8 rounds: TUV gap -57 ±27 at round 5 against the same build without it. The strikes gain nothing extra at sea, Beta makes 0.8 fewer land attacks a game in rounds 1 to 3, and its fleets lose 7 TUV more to enemy attacks. Missing detail: what the planes and the carrier would have done where they were has to be weighed against the strike. The case it came from: Beta counted 3 of 7 planes and gave up a strike that wins 100%, +28 TUV (checked in the engine). Scenario draft: `japan-strikes-the-lone-carrier-group` |
 
 ## Seeing attacks coming
 
