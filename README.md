@@ -208,7 +208,7 @@ A blunder seen in a saved game becomes a position with one command. It plays a f
 ```
 just build=<name> cut-position <save> <round> <player> <name> '<goal>'
 just build=main cut-position game.tsvg 5 Americans empty-carriers '{place: 51 Sea Zone, attacked: true, max_lost: {carrier: 0}}'
-just kata_dir=drafts build=main kata=empty-carriers play    # play the result
+just kata_dir=drafts build=main kata=empty-carriers run   # play the result
 ```
 
 Name the turn that made the mistake, not the one that paid for it, and a `goal` the saved game missed:

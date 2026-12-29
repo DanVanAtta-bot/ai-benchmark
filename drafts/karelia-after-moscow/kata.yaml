@@ -1,0 +1,11 @@
+# How often Hard Beta missed the goal, build plane-rules-pr:
+#   full board: 13 of 20, 7.8 s a play
+#   cut:        17 of 20, 6.1 s a play (9 of 10 regions emptied, 18 territories left as they were)
+#   Low Luck:   10 of 10, 6.2 s a play
+description: "Germans round 4, cut from ww2v3-1942-Axis-9.tsvg; not reviewed yet"
+start:
+  map: ../../kata/ww2v3-1942/WW2v3-1942.xml
+  human: "position.jsonl@4@Germans"
+seats: ["Axis"]
+goal: {place: Karelia S.S.R., attacked: true, max_lost: {armour: 1}}
+limits: {rounds: 4, stop_after: "British", min_games: 10, max_games: 10}

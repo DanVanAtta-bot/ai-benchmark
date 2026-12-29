@@ -217,7 +217,10 @@ final class PositionCutter {
   private boolean survives(final Set<Set<String>> regions, final int needed) {
     final Set<String> names = flatten(regions);
     final Tally first = play(names.size() + " emptied", names, BATCH, false);
-    if (first.blunders() >= needed || first.blunders() + BATCH < needed) {
+    // A batch with under half the needed rate isn't bad luck: about 1 in 100 for a cut that's fine.
+    if (first.blunders() >= needed
+        || first.blunders() + BATCH < needed
+        || first.blunders() < needed / 4.0) {
       return first.blunders() >= needed;
     }
     return first.blunders() + play("  again", names, BATCH, false).blunders() >= needed;

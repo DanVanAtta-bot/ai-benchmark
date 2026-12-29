@@ -1,0 +1,11 @@
+# How often Hard Beta missed the goal, build plane-rules-pr:
+#   full board: 17 of 20, 9.0 s a play
+#   cut:        16 of 20, 5.6 s a play (4 of 6 regions emptied, 28 territories left as they were)
+#   Low Luck:   2 of 10, 5.3 s a play
+description: "Americans round 2, cut from lhtr-Allies-9.tsvg; not reviewed yet"
+start:
+  map: ../../kata/lhtr/lhtr.xml
+  human: "position.jsonl@2@Americans"
+seats: ["Allies"]
+goal: {place: Western Canada, max_lost: {fighter: 0}}
+limits: {rounds: 3, stop_after: "Japanese", min_games: 10, max_games: 10}
