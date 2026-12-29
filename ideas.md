@@ -260,11 +260,11 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 | Weaken any blocker for an ally's next move ("can opener"), not only capitals and factories | forum | **idea**, partly in main |
 | Ask of pins together whether one stack can cover every threatened place | strategy review, Oct 26 | **idea**, large; simple pins were neutral in October |
 | Use the estimate of fighters shooting at escorts when choosing raids; respect the LHTR damage limit | October notes | **idea** |
-| Base and branches: one big stack one space out, new units keep flowing to it, the territories beside it get secured, then it steps forward | Dan, live game, Dec 28 | open; its test: the base steps only once its branches are secured |
-| Cheap holders: one infantry takes a branch and is meant to die, as long as nothing valuable stands behind it (it stops land units, not planes) | Dan, live game, Dec 28 | open |
-| Branches as a tax: a base with five neighbors costs the enemy units every turn to retake them, about two infantry each, or one with planes | Dan, live game, Dec 28 | open; count: 1 infantry against 1 captures 25%, 2 infantry 68%, 2 with a fighter 93% |
-| Value a captured factory by the turns it saves the queue | Dan, live game, Dec 28 | open |
-| Value a threat: prefer the move that makes the enemy add the most defense, ships and transports counted; threaten two places one army can't both cover | Claude, on Dan's movement rule, live game, Dec 28 | open; not discussed on its own |
+| Base and branches: one big stack one space out, new units keep flowing to it, the territories beside it get secured, then it steps forward | Dan, live game, Dec 28 | **idea**; its test: the base steps only once its branches are secured |
+| Cheap holders: one infantry takes a branch and is meant to die, as long as nothing valuable stands behind it (it stops land units, not planes) | Dan, live game, Dec 28 | **idea** |
+| Branches as a tax: a base with five neighbors costs the enemy units every turn to retake them, about two infantry each, or one with planes | Dan, live game, Dec 28 | **idea**; count: 1 infantry against 1 captures 25%, 2 infantry 68%, 2 with a fighter 93% |
+| Value a captured factory by the turns it saves the queue | Dan, live game, Dec 28 | **idea** |
+| Value a threat: prefer the move that makes the enemy add the most defense, ships and transports counted; threaten two places one army can't both cover | Claude, on Dan's movement rule, live game, Dec 28 | **idea**; not discussed on its own |
 
 ## Purchases
 
@@ -293,9 +293,9 @@ judged as in `CLAUDE.md`), **shipped** (PR), **dropped** (why).
 | Score support units such as headquarters by what they give, also to AA guns | forum p81500 | **idea** |
 | Look at Classic round 5, where the UK bought tanks for London and no transports, and Oztea, where Germany spent 65% on planes. Both codes changed since; kata `classic-r5-british` and `oztea-r9-germans` | forum, Nov | **idea**, replay first |
 | The US buys no transports on No Man's Land Navalland, so its infantry stays home | AI session, Dec 22 | **idea** |
-| Buy for the arrival date: infantry and artillery first, tanks timed to meet them, the late choice made once the enemy has answered | Dan and Claude, live game, Dec 28 | being built as Hard Q (land purchases timed by arrival). In a one-lane count over 4 steps, slow units first and then tanks is never behind and leads from turn 5; Germany bought 35 tanks and 3 infantry in rounds 2 to 5 |
-| Losing well: when a front can't be matched, buy hits, delay, take what still pays; note per map which countries are meant to fall (France on World at War) | Dan, live game, Dec 28 | open; retreat or fight is part of it |
-| Spend everything before the capital falls: the captor gets what is left | Claude, live game, Dec 28 | open; unverified per map |
+| Buy for the arrival date: infantry and artillery first, tanks timed to meet them, the late choice made once the enemy has answered | Dan and Claude, live game, Dec 28 | **building** as Hard Q (land purchases timed by arrival). In a one-lane count over 4 steps, slow units first and then tanks is never behind and leads from turn 5; Germany bought 35 tanks and 3 infantry in rounds 2 to 5 |
+| Losing well: when a front can't be matched, buy hits, delay, take what still pays; note per map which countries are meant to fall (France on World at War) | Dan, live game, Dec 28 | **idea**; retreat or fight is part of it |
+| Spend everything before the capital falls: the captor gets what is left | Claude, live game, Dec 28 | **idea**; unverified per map |
 
 ## Sea and transports
 
@@ -323,7 +323,7 @@ WW2v3 1941 and 1942, where main scored -61 ±36 TUV.
 | A bid pays for transports and then drops them, since only the cargo is added to a bid's sea zone | sea session, Dec 27 | **idea**, bug; the fix changes the AI's bids, so measure it |
 | Free carrier deck counts allied carriers but only our own planes | October notes | **idea**, bug |
 | Buy a carrier once there is a set number of fighters, or enough to fill it? | question to Dan, Nov 2 | **idea**; Dan, Dec 27: a carrier always has its fighters |
-| Count carrier planes in a strike when their carriers can follow to catch them | live game, Japan round 3 | open; Beta counted 3 of 7 planes and gave up a strike that wins 100%, +28 TUV (checked in the engine). Scenario draft: `japan-strikes-the-lone-carrier-group` |
+| Count carrier planes in a strike when their carriers can follow to catch them | live game, Japan round 3 | **idea**; Beta counted 3 of 7 planes and gave up a strike that wins 100%, +28 TUV (checked in the engine). Scenario draft: `japan-strikes-the-lone-carrier-group` |
 
 ## Seeing attacks coming
 
@@ -341,9 +341,9 @@ WW2v3 1941 and 1942, where main scored -61 ±36 TUV.
 | Count enemy armies that attack in turn also outside capitals and factories | October notes | **idea**; nobody showed it costs games |
 | Look two turns ahead for the capital only from round 5 or when enemy stacks are one move away | October notes | **idea**; the general version turtled |
 | If a copy of the board fails, the planner treats all attackers as dead, or an enemy as harmless, without a word (`ProSimulateTurnUtils`, `ProBidPlanner`) | code reading | **idea**, bug, never seen in a game |
-| End-of-turn guard: price each stack against the enemies' best replies after the noncombat moves, then cover it, pull back or leave one infantry | Dan and Claude, live game, Dec 28 | being built as Hard Delta. Offline on one game, flags of 4+ TUV on Beta that were attacked expected 165 TUV and cost 158; each enemy unit attacking once keeps every real hit and halves the false flags. Flags alone aren't blunders: it must weigh what the position gains |
-| Allies in sequence: one enemy's capture gives the next one's planes a landing place | Claude, live game, Dec 28 | open; the one costly miss of that detector (Yunnan round 4, 25 TUV) |
-| The most the enemy could send two or more turns ahead, per front | Dan and Claude, live game, Dec 28 | failed offline: says the same every round, and wrongly that Russia can't hold in rounds 4 and 5. It needs what each side must keep on its other fronts, or what is really on its way |
+| End-of-turn guard: price each stack against the enemies' best replies after the noncombat moves, then cover it, pull back or leave one infantry | Dan and Claude, live game, Dec 28 | **building** as Hard Delta. Offline on one game, flags of 4+ TUV on Beta that were attacked expected 165 TUV and cost 158; each enemy unit attacking once keeps every real hit and halves the false flags. Flags alone aren't blunders: it must weigh what the position gains |
+| Allies in sequence: one enemy's capture gives the next one's planes a landing place | Claude, live game, Dec 28 | **idea**; the one costly miss of that detector (Yunnan round 4, 25 TUV) |
+| The most the enemy could send two or more turns ahead, per front | Dan and Claude, live game, Dec 28 | **dropped**, failed offline: says the same every round, and wrongly that Russia can't hold in rounds 4 and 5. It needs what each side must keep on its other fronts, or what is really on its way |
 
 These were scored on 565 recorded games, as warnings only; no AI plays with them yet.
 
